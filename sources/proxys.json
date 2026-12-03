@@ -1,368 +1,98 @@
 {
   "http": [
     {
-      "ip": "1.10.248.249:80",
-      "score": 2.5,
-      "type": "Residential",
-      "country": "TH"
-    },
-    {
-      "ip": "1.20.101.22:80",
-      "score": 2.5,
-      "type": "Residential",
-      "country": "TH"
-    },
-    {
-      "ip": "1.20.101.27:80",
+      "ip": "1.10.248.239:80",
       "score": 2.5,
       "type": "Unknown",
       "country": "TH"
     },
     {
-      "ip": "1.20.101.35:80",
-      "score": 4,
+      "ip": "1.20.101.18:80",
+      "score": 2.5,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "1.20.178.221:80",
-      "score": 2.5,
-      "type": "Residential",
-      "country": "TH"
-    },
-    {
-      "ip": "101.96.98.138:8080",
-      "score": 3.5,
-      "type": "Residential",
-      "country": "VN"
-    },
-    {
-      "ip": "102.0.13.38:8080",
-      "score": 4.5,
+      "ip": "1.4.167.208:3128",
+      "score": 5,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "102.0.20.92:8080",
+      "ip": "101.255.209.158:8181",
       "score": 3,
-      "type": "Residential",
+      "type": "Unknown",
+      "country": "ID"
+    },
+    {
+      "ip": "102.0.16.226:8080",
+      "score": 3.5,
+      "type": "Unknown",
       "country": "KE"
     },
     {
-      "ip": "102.0.21.136:8080",
+      "ip": "102.214.104.58:8080",
       "score": 3,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "102.165.120.111:3128",
-      "score": 4,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "102.203.101.155:8080",
-      "score": 4,
-      "type": "Corporate",
-      "country": "KE"
-    },
-    {
-      "ip": "102.210.154.235:8080",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "102.210.40.125:8080",
-      "score": 4,
-      "type": "Residential",
-      "country": "RU"
-    },
-    {
-      "ip": "102.218.41.98:8082",
-      "score": 3,
-      "type": "Residential",
-      "country": "ZA"
-    },
-    {
-      "ip": "102.23.234.93:8080",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "102.68.128.215:8080",
-      "score": 3.5,
       "type": "Unknown",
       "country": "LY"
     },
     {
-      "ip": "102.68.76.247:5566",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "KE"
-    },
-    {
-      "ip": "102.69.196.5:8080",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "ZA"
-    },
-    {
-      "ip": "103.101.219.118:8080",
-      "score": 3.5,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "103.102.12.105:8080",
-      "score": 3.5,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "103.105.76.10:3125",
-      "score": 4,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "103.120.76.46:8080",
+      "ip": "103.110.10.166:8181",
       "score": 3,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "103.124.136.219:8080",
-      "score": 3,
-      "type": "Unknown",
-      "country": "ID"
-    },
-    {
-      "ip": "103.125.116.126:8080",
-      "score": 4,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "103.130.63.13:1080",
-      "score": 4,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "103.133.25.119:8080",
-      "score": 4,
-      "type": "Unknown",
-      "country": "ID"
-    },
-    {
-      "ip": "103.136.200.129:8080",
-      "score": 3,
-      "type": "Unknown",
-      "country": "BD"
-    },
-    {
-      "ip": "103.142.170.22:3128",
+      "ip": "103.132.52.48:8080",
       "score": 3,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "103.142.69.169:8885",
+      "ip": "103.151.20.131:80",
+      "score": 2.5,
+      "type": "Unknown",
+      "country": "ID"
+    },
+    {
+      "ip": "103.153.134.62:1111",
       "score": 3,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "103.144.102.60:8181",
+      "ip": "103.154.146.74:8080",
       "score": 3,
       "type": "Unknown",
       "country": "ID"
     },
     {
-      "ip": "103.144.54.43:8082",
-      "score": 4,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "103.146.38.113:1111",
-      "score": 4,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "103.146.38.119:1111",
-      "score": 3.5,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "103.146.38.121:8086",
-      "score": 3,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "103.147.134.37:8082",
-      "score": 5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "103.147.135.32:8082",
+      "ip": "103.157.78.102:8080",
       "score": 3.5,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "103.15.140.121:44759",
-      "score": 3,
-      "type": "Residential",
-      "country": "BD"
-    },
-    {
-      "ip": "103.150.152.27:83",
+      "ip": "103.157.78.117:7777",
       "score": 4,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "103.150.152.27:84",
+      "ip": "103.162.54.26:1111",
       "score": 3,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "103.151.22.130:8082",
-      "score": 3.5,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "103.154.25.56:3125",
-      "score": 4,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "103.154.53.67:1111",
-      "score": 3,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "103.154.76.18:8080",
-      "score": 3,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "103.154.77.205:1111",
-      "score": 3,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "103.155.168.97:8299",
-      "score": 4,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "103.155.196.83:8082",
-      "score": 4,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "103.156.71.57:8099",
-      "score": 4,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "103.157.79.17:8080",
-      "score": 3.5,
-      "type": "Residential",
-      "country": "RU"
-    },
-    {
-      "ip": "103.158.155.125:8080",
-      "score": 3.5,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "103.158.210.80:8082",
-      "score": 3,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "103.159.96.117:80",
-      "score": 3,
-      "type": "Residential",
-      "country": "RU"
-    },
-    {
-      "ip": "103.160.40.250:8080",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "ID"
-    },
-    {
-      "ip": "103.160.41.8:8080",
-      "score": 4,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "103.163.13.14:1111",
-      "score": 3,
-      "type": "Unknown",
-      "country": "ID"
-    },
-    {
-      "ip": "103.164.222.116:8080",
-      "score": 3,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "103.165.157.241:8090",
-      "score": 3.5,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "103.165.41.114:3128",
-      "score": 5,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "103.169.133.118:8080",
-      "score": 3,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "103.169.254.45:6080",
+      "ip": "103.169.189.174:3125",
       "score": 3.5,
       "type": "Unknown",
-      "country": "XX"
+      "country": "ID"
     },
     {
-      "ip": "103.172.254.145:84",
+      "ip": "103.171.182.80:8080",
       "score": 3,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "103.172.42.147:1111",
-      "score": 4,
       "type": "Unknown",
       "country": "XX"
     },
@@ -373,178 +103,70 @@
       "country": "ID"
     },
     {
-      "ip": "103.174.161.6:8082",
-      "score": 3,
-      "type": "Residential",
-      "country": "IN"
+      "ip": "103.173.139.118:8080",
+      "score": 3.5,
+      "type": "Unknown",
+      "country": "XX"
     },
     {
-      "ip": "103.175.202.190:8090",
+      "ip": "103.173.162.39:8818",
       "score": 3,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "103.175.84.2:80",
-      "score": 2.5,
+      "ip": "103.176.96.180:8090",
+      "score": 3,
       "type": "Unknown",
       "country": "ID"
     },
     {
-      "ip": "103.176.97.202:8082",
+      "ip": "103.176.96.220:8082",
       "score": 4,
       "type": "Unknown",
       "country": "ID"
     },
     {
-      "ip": "103.176.97.208:8082",
+      "ip": "103.176.96.225:8082",
+      "score": 3.5,
+      "type": "Unknown",
+      "country": "ID"
+    },
+    {
+      "ip": "103.176.96.32:8082",
       "score": 4,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "103.176.97.221:8082",
-      "score": 4.5,
+      "ip": "103.176.96.92:8082",
+      "score": 3,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "103.176.97.34:8082",
+      "ip": "103.189.223.38:8080",
+      "score": 3.5,
+      "type": "Unknown",
+      "country": "ID"
+    },
+    {
+      "ip": "103.189.97.113:8087",
+      "score": 3.5,
+      "type": "Unknown",
+      "country": "ID"
+    },
+    {
+      "ip": "103.228.74.75:8080",
       "score": 5,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "103.176.97.62:8082",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "103.177.235.194:83",
-      "score": 3,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "103.179.117.230:8080",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "103.179.183.129:8090",
-      "score": 3.5,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "103.179.218.14:8080",
-      "score": 3.5,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "103.18.79.197:8085",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "103.180.118.207:1080",
-      "score": 3,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "103.180.119.77:8090",
-      "score": 4,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "103.188.87.7:3128",
-      "score": 3,
-      "type": "Residential",
-      "country": "PH"
-    },
-    {
-      "ip": "103.190.120.79:10001",
-      "score": 4,
-      "type": "Residential",
-      "country": "US"
-    },
-    {
-      "ip": "103.191.169.126:8080",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "103.191.218.212:3128",
-      "score": 3.5,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "103.193.145.231:8080",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "RU"
-    },
-    {
-      "ip": "103.195.65.170:80",
-      "score": 3,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "103.208.102.93:1080",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "ID"
-    },
-    {
-      "ip": "103.208.103.41:80",
-      "score": 3,
-      "type": "Unknown",
-      "country": "ID"
-    },
-    {
-      "ip": "103.211.82.92:8080",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "103.214.189.41:80",
-      "score": 3,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "103.239.41.185:8080",
-      "score": 3,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
       "ip": "103.244.243.155:3128",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "IN"
-    },
-    {
-      "ip": "103.245.97.228:8889",
       "score": 4,
       "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "103.247.15.103:9090",
-      "score": 3,
-      "type": "Residential",
-      "country": "ID"
+      "country": "IN"
     },
     {
       "ip": "103.25.220.26:8082",
@@ -553,106 +175,82 @@
       "country": "XX"
     },
     {
-      "ip": "103.250.128.8:8082",
+      "ip": "103.31.232.179:1080",
       "score": 3.5,
-      "type": "Residential",
+      "type": "Unknown",
       "country": "ID"
     },
     {
-      "ip": "103.255.146.238:8080",
-      "score": 4,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "103.27.118.138:8080",
-      "score": 4,
-      "type": "Residential",
-      "country": "MM"
-    },
-    {
-      "ip": "103.39.70.68:1452",
-      "score": 3,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "103.41.97.225:83",
-      "score": 3,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "103.48.68.30:83",
-      "score": 3,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "103.48.71.126:83",
+      "ip": "103.39.70.5:8181",
       "score": 3.5,
       "type": "Unknown",
+      "country": "ID"
+    },
+    {
+      "ip": "103.48.68.68:83",
+      "score": 4,
+      "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "103.51.223.133:8080",
-      "score": 4.5,
+      "ip": "103.48.69.25:83",
+      "score": 3,
       "type": "Unknown",
-      "country": "IN"
+      "country": "XX"
+    },
+    {
+      "ip": "103.66.44.34:8080",
+      "score": 3,
+      "type": "Unknown",
+      "country": "ID"
     },
     {
       "ip": "103.67.49.117:8080",
-      "score": 3.5,
+      "score": 3,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "103.68.215.123:8080",
+      "ip": "103.76.91.110:8080",
       "score": 5,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "103.72.89.22:8097",
+      "ip": "103.80.214.107:8181",
       "score": 3.5,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "103.80.88.77:8080",
+      "ip": "103.86.135.98:8080",
       "score": 3,
-      "type": "Residential",
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "103.88.234.239:40004",
+      "score": 3,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "103.88.234.239:40010",
+      "score": 3.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "103.88.234.239:40017",
+      "score": 3,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "103.97.141.137:8082",
+      "score": 3.5,
+      "type": "Unknown",
       "country": "ID"
-    },
-    {
-      "ip": "103.85.183.240:4995",
-      "score": 3,
-      "type": "Residential",
-      "country": "BD"
-    },
-    {
-      "ip": "103.87.202.19:8181",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "103.88.237.97:84",
-      "score": 3,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "104.168.133.113:3128",
-      "score": 4,
-      "type": "Corporate",
-      "country": "US"
-    },
-    {
-      "ip": "109.110.227.231:32810",
-      "score": 3.5,
-      "type": "Residential",
-      "country": "CY"
     },
     {
       "ip": "109.199.119.160:80",
@@ -661,226 +259,250 @@
       "country": "BG"
     },
     {
-      "ip": "109.224.242.151:8080",
+      "ip": "109.236.45.95:8989",
       "score": 3,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "110.164.128.124:8080",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "110.39.173.100:8080",
-      "score": 3,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "110.76.147.31:8080",
+      "ip": "110.76.147.22:3128",
       "score": 3,
       "type": "Unknown",
       "country": "ID"
     },
     {
-      "ip": "111.119.162.248:10912",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "111.119.162.248:10925",
+      "ip": "111.119.162.248:10923",
       "score": 4,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "111.119.162.248:10931",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "111.119.162.248:10944",
-      "score": 4,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "113.160.155.121:19132",
-      "score": 3.5,
-      "type": "Residential",
-      "country": "VN"
-    },
-    {
-      "ip": "113.192.48.82:8080",
-      "score": 4,
-      "type": "Unknown",
-      "country": "ZZ"
-    },
-    {
-      "ip": "113.23.86.40:3128",
-      "score": 3,
-      "type": "Residential",
-      "country": "VN"
-    },
-    {
-      "ip": "113.53.29.135:80",
-      "score": 4,
-      "type": "Residential",
-      "country": "RU"
-    },
-    {
-      "ip": "113.53.29.143:443",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "TH"
-    },
-    {
-      "ip": "113.53.29.176:80",
+      "ip": "113.53.29.115:80",
       "score": 2.5,
       "type": "Unknown",
       "country": "TH"
     },
     {
-      "ip": "113.53.29.204:80",
-      "score": 2.5,
-      "type": "Residential",
-      "country": "TH"
-    },
-    {
-      "ip": "113.53.29.212:443",
-      "score": 3,
-      "type": "Residential",
-      "country": "TH"
-    },
-    {
-      "ip": "113.53.29.245:80",
-      "score": 2.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "113.53.29.74:8080",
-      "score": 3,
-      "type": "Residential",
-      "country": "TH"
-    },
-    {
-      "ip": "115.127.31.66:8080",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "BD"
-    },
-    {
-      "ip": "115.78.135.4:3334",
-      "score": 4,
-      "type": "Residential",
-      "country": "VN"
-    },
-    {
-      "ip": "116.104.52.124:2109",
+      "ip": "113.53.29.135:8080",
       "score": 3,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "116.104.55.217:2061",
-      "score": 4,
-      "type": "Residential",
-      "country": "VN"
-    },
-    {
-      "ip": "119.194.72.67:80",
-      "score": 5,
-      "type": "Residential",
-      "country": "KR"
-    },
-    {
-      "ip": "119.73.110.51:8080",
+      "ip": "113.53.29.48:80",
       "score": 3.5,
-      "type": "Residential",
+      "type": "Unknown",
+      "country": "TH"
+    },
+    {
+      "ip": "113.53.29.68:80",
+      "score": 3,
+      "type": "Unknown",
+      "country": "TH"
+    },
+    {
+      "ip": "115.178.50.125:8080",
+      "score": 3,
+      "type": "Unknown",
+      "country": "ID"
+    },
+    {
+      "ip": "116.104.52.124:2028",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "116.104.52.124:2029",
+      "score": 3,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "116.104.52.124:2036",
+      "score": 4,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "116.104.52.124:2054",
+      "score": 4,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "116.104.52.124:2060",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "116.104.52.124:2063",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "116.104.52.124:2077",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "116.104.52.124:2086",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "116.104.52.124:2089",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "116.104.52.124:2093",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "116.104.52.124:2103",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "116.104.52.124:2110",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "116.104.52.124:2111",
+      "score": 3.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "116.104.52.124:2114",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "116.104.52.124:2120",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "116.204.166.148:8080",
+      "score": 4,
+      "type": "Unknown",
       "country": "PK"
     },
     {
-      "ip": "12.50.107.221:80",
-      "score": 5,
-      "type": "Unknown",
-      "country": "US"
-    },
-    {
-      "ip": "120.136.23.176:8800",
+      "ip": "118.175.201.100:8080",
       "score": 3,
-      "type": "Corporate",
-      "country": "HK"
-    },
-    {
-      "ip": "122.176.158.103:80",
-      "score": 2.5,
       "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "122.54.141.104:5050",
-      "score": 4,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "123.58.199.232:8168",
-      "score": 4,
-      "type": "Corporate",
-      "country": "VN"
-    },
-    {
-      "ip": "124.121.6.222:8080",
-      "score": 3,
-      "type": "Residential",
       "country": "TH"
     },
     {
-      "ip": "124.83.103.89:8082",
-      "score": 4.5,
-      "type": "Residential",
+      "ip": "121.101.130.135:8181",
+      "score": 3,
+      "type": "Unknown",
+      "country": "ID"
+    },
+    {
+      "ip": "122.52.171.26:3128",
+      "score": 3,
+      "type": "Unknown",
       "country": "PH"
     },
     {
-      "ip": "125.25.167.135:80",
-      "score": 4.5,
+      "ip": "123.231.252.218:8080",
+      "score": 3,
+      "type": "Unknown",
+      "country": "ID"
+    },
+    {
+      "ip": "123.253.96.213:3214",
+      "score": 3,
+      "type": "Unknown",
+      "country": "BD"
+    },
+    {
+      "ip": "124.83.126.61:8085",
+      "score": 4,
+      "type": "Unknown",
+      "country": "PH"
+    },
+    {
+      "ip": "125.25.167.132:80",
+      "score": 2.5,
       "type": "Unknown",
       "country": "XX"
     },
     {
       "ip": "125.25.167.199:80",
-      "score": 3,
+      "score": 3.5,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "125.25.167.202:80",
+      "ip": "125.25.167.208:80",
       "score": 3,
       "type": "Unknown",
       "country": "TH"
     },
     {
-      "ip": "125.27.141.50:8080",
-      "score": 3.5,
+      "ip": "125.27.218.12:8080",
+      "score": 4,
       "type": "Unknown",
-      "country": "TH"
+      "country": "XX"
     },
     {
-      "ip": "128.201.30.222:8666",
-      "score": 3,
-      "type": "Residential",
-      "country": "BR"
-    },
-    {
-      "ip": "129.153.97.250:9443",
+      "ip": "129.203.131.251:3128",
       "score": 4.5,
-      "type": "Corporate",
-      "country": "US"
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "129.203.131.251:8118",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "129.203.152.24:3128",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "129.203.152.24:9050",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "129.203.193.157:8118",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "129.203.193.157:9050",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "13.233.172.115:12298",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
     },
     {
       "ip": "13.233.172.115:20940",
@@ -895,19 +517,7 @@
       "country": "XX"
     },
     {
-      "ip": "13.233.172.115:29354",
-      "score": 5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "13.233.172.115:32736",
-      "score": 5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "13.233.172.115:36155",
+      "ip": "13.233.172.115:3541",
       "score": 5,
       "type": "Unknown",
       "country": "XX"
@@ -919,14 +529,32 @@
       "country": "XX"
     },
     {
+      "ip": "13.233.172.115:38590",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "13.233.172.115:42153",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "13.233.172.115:42765",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
       "ip": "13.233.172.115:4496",
       "score": 5,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "13.233.172.115:45378",
-      "score": 5,
+      "ip": "13.233.172.115:5423",
+      "score": 4.5,
       "type": "Unknown",
       "country": "XX"
     },
@@ -943,968 +571,470 @@
       "country": "XX"
     },
     {
-      "ip": "131.100.50.158:3128",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "131.196.50.128:8080",
-      "score": 3,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "131.221.42.249:4040",
-      "score": 3,
-      "type": "Unknown",
-      "country": "CO"
-    },
-    {
-      "ip": "131.221.43.162:4040",
-      "score": 3,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "131.221.43.249:8080",
+      "ip": "137.66.1.45:80",
       "score": 5,
       "type": "Unknown",
-      "country": "XX"
+      "country": "US"
     },
     {
-      "ip": "137.131.173.3:3128",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "138.0.143.120:8080",
-      "score": 3,
-      "type": "Residential",
-      "country": "BR"
-    },
-    {
-      "ip": "138.122.184.167:999",
-      "score": 3.5,
-      "type": "Residential",
-      "country": "MX"
-    },
-    {
-      "ip": "138.59.10.112:999",
-      "score": 3,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "139.135.79.91:8082",
-      "score": 3,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "139.255.94.122:39635",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "ID"
-    },
-    {
-      "ip": "14.177.151.158:3128",
-      "score": 3,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "14.224.181.172:8080",
+      "ip": "138.118.51.137:8080",
       "score": 3.5,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "144.79.241.254:3128",
+      "ip": "144.79.181.39:8090",
       "score": 3,
-      "type": "Residential",
-      "country": "ID"
+      "type": "Unknown",
+      "country": "XX"
     },
     {
-      "ip": "149.18.81.114:7890",
+      "ip": "154.59.56.76:999",
+      "score": 3.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "154.62.127.129:999",
       "score": 4,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "150.158.47.232:7890",
-      "score": 4,
-      "type": "Unknown",
-      "country": "CN"
-    },
-    {
-      "ip": "150.95.26.146:7080",
-      "score": 3,
-      "type": "Residential",
-      "country": "TH"
-    },
-    {
-      "ip": "151.158.100.106:8080",
-      "score": 3,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "151.158.133.129:8080",
+      "ip": "157.15.139.103:8080",
       "score": 3,
       "type": "Unknown",
       "country": "ZZ"
     },
     {
-      "ip": "151.158.133.143:8080",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "151.158.133.157:8080",
-      "score": 3,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "151.242.156.243:1080",
-      "score": 3,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "151.242.173.217:8080",
-      "score": 4,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "152.67.191.232:6800",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "154.18.255.25:1111",
-      "score": 3,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "154.19.39.69:8080",
+      "ip": "157.20.121.131:3128",
       "score": 3.5,
-      "type": "Residential",
-      "country": "RU"
-    },
-    {
-      "ip": "157.100.52.7:999",
-      "score": 3,
       "type": "Unknown",
-      "country": "EC"
+      "country": "ZZ"
     },
     {
-      "ip": "157.15.212.38:8080",
+      "ip": "157.20.35.39:9090",
       "score": 3.5,
       "type": "Unknown",
       "country": "XX"
-    },
-    {
-      "ip": "157.66.16.45:7789",
-      "score": 3,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "157.66.16.68:8686",
-      "score": 3,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "158.101.152.7:7890",
-      "score": 4.5,
-      "type": "Corporate",
-      "country": "JP"
     },
     {
       "ip": "158.58.187.50:3128",
-      "score": 5,
+      "score": 3,
       "type": "Unknown",
-      "country": "XX"
+      "country": "IR"
     },
     {
       "ip": "158.58.187.50:8080",
       "score": 5,
       "type": "Unknown",
-      "country": "XX"
+      "country": "IR"
     },
     {
-      "ip": "16.163.88.228:80",
-      "score": 5,
-      "type": "Corporate",
-      "country": "HK"
-    },
-    {
-      "ip": "160.19.146.82:2022",
-      "score": 4,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "160.19.16.148:8181",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "ZZ"
-    },
-    {
-      "ip": "160.19.203.241:999",
-      "score": 4,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "160.19.41.47:80",
-      "score": 2.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "160.191.130.130:8080",
-      "score": 3,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "160.22.192.76:8082",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "160.22.206.23:8082",
-      "score": 4,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "160.22.45.66:8080",
-      "score": 3.5,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "160.22.45.74:8097",
+      "ip": "160.19.176.3:8181",
       "score": 3,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "160.248.7.177:80",
-      "score": 2.5,
-      "type": "Unknown",
-      "country": "JP"
-    },
-    {
-      "ip": "160.25.196.31:8080",
+      "ip": "160.22.207.13:8082",
       "score": 3.5,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "160.251.176.185:3128",
+      "ip": "160.22.207.73:8082",
       "score": 3,
-      "type": "Residential",
-      "country": "JP"
-    },
-    {
-      "ip": "160.30.104.170:1256",
-      "score": 4,
-      "type": "Residential",
-      "country": "PK"
-    },
-    {
-      "ip": "160.30.83.10:83",
-      "score": 3.5,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "161.22.33.150:999",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "161.248.168.28:8082",
+      "ip": "160.22.65.129:4004",
       "score": 3,
       "type": "Unknown",
       "country": "ZZ"
     },
     {
-      "ip": "161.248.176.2:8080",
-      "score": 3,
-      "type": "Residential",
-      "country": "IN"
-    },
-    {
-      "ip": "161.49.97.9:8095",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "PH"
-    },
-    {
-      "ip": "162.240.19.30:80",
-      "score": 2.5,
-      "type": "Unknown",
-      "country": "US"
-    },
-    {
-      "ip": "163.223.117.175:1080",
+      "ip": "161.22.33.29:999",
       "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "163.47.25.26:3128",
+      "score": 3,
       "type": "Unknown",
       "country": "ZZ"
     },
     {
-      "ip": "163.223.150.31:8080",
-      "score": 4,
-      "type": "Residential",
-      "country": "RU"
-    },
-    {
-      "ip": "163.61.112.247:8080",
-      "score": 4,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "163.61.187.18:7777",
-      "score": 3.5,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "163.61.224.34:8080",
-      "score": 3,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "163.61.245.26:1452",
-      "score": 4,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "165.99.102.66:1452",
-      "score": 4,
-      "type": "Unknown",
-      "country": "ZZ"
-    },
-    {
-      "ip": "165.99.239.7:3125",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "171.253.90.204:2049",
+      "ip": "163.61.55.113:7777",
       "score": 3.5,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "171.253.91.148:2099",
+      "ip": "165.16.17.189:8080",
+      "score": 3,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "165.16.2.234:9999",
+      "score": 3,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "165.16.27.43:1981",
+      "score": 3,
+      "type": "Unknown",
+      "country": "LY"
+    },
+    {
+      "ip": "165.225.66.38:11588",
       "score": 4.5,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "171.253.93.127:2026",
+      "ip": "167.249.29.105:999",
       "score": 3,
       "type": "Unknown",
-      "country": "XX"
+      "country": "CL"
     },
     {
-      "ip": "171.253.93.127:2105",
+      "ip": "167.250.50.53:999",
       "score": 3,
       "type": "Unknown",
-      "country": "XX"
+      "country": "VE"
     },
     {
-      "ip": "171.253.93.127:2109",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "171.253.93.127:2113",
-      "score": 4,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "171.5.23.152:8080",
-      "score": 5,
-      "type": "Residential",
-      "country": "RU"
-    },
-    {
-      "ip": "173.205.202.241:8181",
-      "score": 4,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "173.212.207.102:1214",
-      "score": 5,
-      "type": "Corporate",
-      "country": "FR"
-    },
-    {
-      "ip": "173.212.234.174:3128",
-      "score": 4,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "175.106.14.126:3128",
-      "score": 3,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "175.119.50.166:3128",
+      "ip": "168.110.39.149:3128",
       "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "168.110.39.149:8118",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "168.110.58.62:8118",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "168.197.104.45:8080",
+      "score": 3,
+      "type": "Unknown",
+      "country": "BR"
+    },
+    {
+      "ip": "171.246.242.76:3128",
+      "score": 4,
+      "type": "Unknown",
+      "country": "VN"
+    },
+    {
+      "ip": "171.253.93.127:2044",
+      "score": 3,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "172.105.18.249:10001",
+      "score": 3,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "172.105.18.249:10006",
+      "score": 3,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "172.105.18.249:20028",
+      "score": 3,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "172.105.18.249:30002",
+      "score": 3,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "172.105.18.249:40002",
+      "score": 3,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "172.105.18.249:40018",
+      "score": 3,
       "type": "Unknown",
       "country": "XX"
     },
     {
       "ip": "175.138.231.145:80",
       "score": 5,
-      "type": "Residential",
+      "type": "Unknown",
       "country": "MY"
     },
     {
-      "ip": "176.106.241.50:80",
-      "score": 5,
-      "type": "Unknown",
-      "country": "RU"
-    },
-    {
-      "ip": "176.110.140.181:888",
+      "ip": "175.145.12.9:3128",
       "score": 3,
       "type": "Unknown",
-      "country": "RU"
+      "country": "MY"
     },
     {
       "ip": "176.111.37.5:39811",
       "score": 5,
-      "type": "Residential",
-      "country": "RU"
-    },
-    {
-      "ip": "176.191.124.3:80",
-      "score": 2.5,
-      "type": "Residential",
-      "country": "FR"
-    },
-    {
-      "ip": "176.88.168.109:8080",
-      "score": 3,
-      "type": "Residential",
-      "country": "TR"
-    },
-    {
-      "ip": "177.130.104.118:33333",
-      "score": 3,
       "type": "Unknown",
-      "country": "BR"
+      "country": "UA"
     },
     {
-      "ip": "177.229.193.69:999",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "RU"
+      "ip": "176.122.135.99:3128",
+      "score": 5,
+      "type": "Unknown",
+      "country": "US"
+    },
+    {
+      "ip": "177.184.199.36:80",
+      "score": 2.5,
+      "type": "Unknown",
+      "country": "XX"
     },
     {
       "ip": "177.234.217.46:999",
-      "score": 3,
-      "type": "Residential",
+      "score": 4,
+      "type": "Unknown",
       "country": "EC"
     },
     {
-      "ip": "177.234.217.83:999",
-      "score": 3,
-      "type": "Residential",
-      "country": "EC"
-    },
-    {
-      "ip": "177.234.217.84:999",
-      "score": 3.5,
-      "type": "Residential",
-      "country": "RU"
-    },
-    {
-      "ip": "177.244.44.78:3128",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "177.53.154.217:999",
-      "score": 3,
-      "type": "Residential",
-      "country": "PE"
-    },
-    {
-      "ip": "178.140.3.161:5678",
-      "score": 5,
-      "type": "Residential",
-      "country": "RU"
-    },
-    {
-      "ip": "179.1.131.142:8080",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "179.1.203.98:999",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "179.48.10.1:8088",
-      "score": 3.5,
+      "ip": "177.3.207.6:80",
+      "score": 4.5,
       "type": "Unknown",
       "country": "BR"
     },
     {
-      "ip": "18.217.248.118:8050",
+      "ip": "179.1.221.26:3128",
+      "score": 4,
+      "type": "Unknown",
+      "country": "CO"
+    },
+    {
+      "ip": "18.135.96.241:80",
+      "score": 5,
+      "type": "Unknown",
+      "country": "GB"
+    },
+    {
+      "ip": "18.217.248.118:1453",
       "score": 5,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "18.217.248.118:8158",
-      "score": 5,
+      "ip": "180.190.76.170:8082",
+      "score": 4,
       "type": "Unknown",
-      "country": "US"
-    },
-    {
-      "ip": "180.180.156.53:80",
-      "score": 2.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "180.191.121.151:8080",
-      "score": 3.5,
-      "type": "Mobile",
       "country": "PH"
     },
     {
-      "ip": "180.191.142.132:3128",
-      "score": 5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "180.191.143.101:8081",
+      "ip": "180.190.81.126:5050",
       "score": 3,
       "type": "Unknown",
       "country": "PH"
     },
     {
-      "ip": "180.211.93.104:8080",
-      "score": 3.5,
-      "type": "Corporate",
-      "country": "US"
+      "ip": "180.191.136.92:8082",
+      "score": 3,
+      "type": "Unknown",
+      "country": "PH"
     },
     {
-      "ip": "180.211.93.111:8080",
+      "ip": "180.191.140.185:8082",
+      "score": 4,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "181.115.67.3:999",
+      "score": 3,
+      "type": "Unknown",
+      "country": "HN"
+    },
+    {
+      "ip": "181.188.203.40:999",
+      "score": 4,
+      "type": "Unknown",
+      "country": "EC"
+    },
+    {
+      "ip": "181.209.122.115:999",
       "score": 3.5,
-      "type": "Corporate",
+      "type": "Unknown",
+      "country": "AR"
+    },
+    {
+      "ip": "181.209.122.117:999",
+      "score": 3,
+      "type": "Unknown",
+      "country": "AR"
+    },
+    {
+      "ip": "181.78.94.157:999",
+      "score": 3,
+      "type": "Unknown",
+      "country": "PY"
+    },
+    {
+      "ip": "182.253.25.184:9091",
+      "score": 3,
+      "type": "Unknown",
       "country": "ID"
     },
     {
-      "ip": "181.174.231.139:999",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "181.225.73.104:999",
-      "score": 3.5,
-      "type": "Residential",
-      "country": "CO"
-    },
-    {
-      "ip": "181.225.75.99:4040",
-      "score": 3.5,
-      "type": "Residential",
-      "country": "CO"
-    },
-    {
-      "ip": "181.78.172.141:999",
-      "score": 3,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "181.78.175.66:999",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "181.78.27.38:999",
-      "score": 3,
-      "type": "Residential",
-      "country": "PY"
-    },
-    {
-      "ip": "181.78.94.22:9991",
-      "score": 3,
-      "type": "Unknown",
-      "country": "PY"
-    },
-    {
-      "ip": "182.52.102.134:3128",
-      "score": 4,
-      "type": "Residential",
-      "country": "TH"
-    },
-    {
-      "ip": "182.52.113.106:80",
-      "score": 3,
-      "type": "Residential",
-      "country": "RU"
-    },
-    {
-      "ip": "182.52.136.46:80",
-      "score": 3,
-      "type": "Residential",
-      "country": "TH"
-    },
-    {
-      "ip": "182.52.136.73:8080",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
       "ip": "182.52.149.68:80",
-      "score": 3.5,
-      "type": "Residential",
+      "score": 4,
+      "type": "Unknown",
       "country": "TH"
     },
     {
-      "ip": "182.52.229.165:8080",
+      "ip": "182.53.202.228:80",
+      "score": 2.5,
+      "type": "Unknown",
+      "country": "TH"
+    },
+    {
+      "ip": "183.89.202.45:8081",
       "score": 3.5,
       "type": "Unknown",
-      "country": "XX"
+      "country": "TH"
     },
     {
-      "ip": "182.53.197.41:3128",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "TH"
+      "ip": "185.100.45.93:8080",
+      "score": 3.5,
+      "type": "Unknown",
+      "country": "IR"
     },
     {
       "ip": "185.118.51.163:3128",
       "score": 4,
-      "type": "Residential",
-      "country": "AZ"
-    },
-    {
-      "ip": "185.142.156.203:80",
-      "score": 3,
-      "type": "Residential",
-      "country": "IR"
-    },
-    {
-      "ip": "185.167.120.183:8080",
-      "score": 3,
-      "type": "Residential",
-      "country": "RU"
-    },
-    {
-      "ip": "185.191.239.248:3128",
-      "score": 5,
-      "type": "Residential",
-      "country": "RU"
-    },
-    {
-      "ip": "185.191.239.248:8080",
-      "score": 5,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "185.222.30.155:31623",
-      "score": 4,
+      "ip": "185.155.15.199:8080",
+      "score": 3,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "185.225.43.248:8080",
+      "ip": "185.204.168.184:8090",
+      "score": 3,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "185.225.41.228:7890",
       "score": 3,
       "type": "Unknown",
       "country": "SY"
     },
     {
-      "ip": "185.238.236.226:58080",
-      "score": 4,
+      "ip": "185.88.177.40:80",
+      "score": 5,
       "type": "Unknown",
-      "country": "PL"
+      "country": "IR"
     },
     {
-      "ip": "185.238.238.137:58080",
+      "ip": "186.233.119.183:3128",
       "score": 3.5,
       "type": "Unknown",
-      "country": "PL"
-    },
-    {
-      "ip": "185.238.238.49:58080",
-      "score": 4,
-      "type": "Unknown",
-      "country": "PL"
-    },
-    {
-      "ip": "185.247.141.86:3128",
-      "score": 5,
-      "type": "Corporate",
-      "country": "FI"
-    },
-    {
-      "ip": "185.40.7.196:80",
-      "score": 5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "185.73.103.23:3128",
-      "score": 4,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "186.148.180.131:999",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "187.102.211.244:999",
-      "score": 3,
-      "type": "Unknown",
-      "country": "PE"
-    },
-    {
-      "ip": "187.245.202.245:999",
-      "score": 5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "187.49.83.166:53000",
-      "score": 3,
-      "type": "Residential",
       "country": "BR"
     },
     {
-      "ip": "187.94.16.59:39665",
-      "score": 3,
-      "type": "Residential",
-      "country": "BR"
-    },
-    {
-      "ip": "188.119.98.126:9999",
-      "score": 3.5,
-      "type": "Residential",
-      "country": "CZ"
-    },
-    {
-      "ip": "188.136.154.199:7060",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "189.196.45.158:999",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "190.110.34.20:999",
+      "ip": "186.96.72.102:999",
       "score": 3,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "190.110.35.60:999",
-      "score": 5,
+      "ip": "187.102.219.34:999",
+      "score": 3.5,
+      "type": "Unknown",
+      "country": "AR"
+    },
+    {
+      "ip": "189.124.85.233:7171",
+      "score": 3,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "190.144.238.66:8080",
-      "score": 4,
+      "ip": "190.188.131.87:8080",
+      "score": 3,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "190.60.39.198:999",
+      "score": 3,
       "type": "Unknown",
       "country": "CO"
     },
     {
-      "ip": "190.216.163.198:999",
-      "score": 4,
-      "type": "Unknown",
-      "country": "PE"
-    },
-    {
-      "ip": "190.61.57.101:999",
+      "ip": "190.8.165.192:999",
       "score": 3.5,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "190.61.57.97:999",
-      "score": 4,
+      "ip": "190.94.232.3:999",
+      "score": 3.5,
       "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "190.7.19.110:8080",
-      "score": 3,
-      "type": "Residential",
-      "country": "AR"
-    },
-    {
-      "ip": "190.94.213.244:999",
-      "score": 3,
-      "type": "Residential",
       "country": "VE"
-    },
-    {
-      "ip": "190.97.226.226:999",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "191.5.38.6:54121",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "192.232.48.66:8181",
-      "score": 4,
-      "type": "Unknown",
-      "country": "XX"
     },
     {
       "ip": "192.73.244.36:80",
       "score": 5,
-      "type": "Corporate",
+      "type": "Unknown",
       "country": "US"
     },
     {
       "ip": "193.124.33.31:2052",
-      "score": 4.5,
-      "type": "Residential",
+      "score": 5,
+      "type": "Unknown",
       "country": "RU"
     },
     {
-      "ip": "193.33.157.21:8080",
-      "score": 4,
-      "type": "Residential",
-      "country": "RU"
-    },
-    {
-      "ip": "193.33.157.4:8080",
-      "score": 3.5,
-      "type": "Residential",
-      "country": "SY"
-    },
-    {
-      "ip": "194.14.207.87:80",
-      "score": 2.5,
-      "type": "Residential",
-      "country": "SE"
-    },
-    {
-      "ip": "194.14.207.87:8001",
-      "score": 3,
-      "type": "Residential",
-      "country": "SE"
-    },
-    {
-      "ip": "195.142.250.46:8080",
+      "ip": "194.31.107.138:3128",
       "score": 3,
       "type": "Unknown",
-      "country": "TR"
+      "country": "XX"
     },
     {
-      "ip": "195.62.50.98:8080",
+      "ip": "195.72.143.238:8080",
       "score": 3,
       "type": "Unknown",
       "country": "XX"
     },
     {
       "ip": "196.1.97.198:80",
-      "score": 3,
-      "type": "Residential",
+      "score": 2.5,
+      "type": "Unknown",
       "country": "SN"
     },
     {
-      "ip": "196.223.129.21:80",
-      "score": 3.5,
-      "type": "Residential",
-      "country": "ZA"
-    },
-    {
-      "ip": "197.164.101.10:1976",
-      "score": 5,
-      "type": "Residential",
-      "country": "RU"
-    },
-    {
-      "ip": "197.164.101.10:1981",
-      "score": 5,
-      "type": "Residential",
-      "country": "EG"
-    },
-    {
-      "ip": "197.164.101.14:1976",
-      "score": 5,
-      "type": "Residential",
-      "country": "RU"
-    },
-    {
-      "ip": "197.221.249.196:80",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "ZW"
-    },
-    {
-      "ip": "197.232.25.204:8080",
-      "score": 3,
-      "type": "Residential",
-      "country": "KE"
-    },
-    {
-      "ip": "2.237.63.228:80",
-      "score": 5,
-      "type": "Unknown",
-      "country": "IT"
-    },
-    {
       "ip": "20.235.56.94:8080",
-      "score": 5,
+      "score": 4.5,
       "type": "Unknown",
       "country": "IN"
     },
@@ -1915,16 +1045,16 @@
       "country": "US"
     },
     {
-      "ip": "200.39.152.161:999",
-      "score": 3.5,
+      "ip": "200.59.191.146:999",
+      "score": 4.5,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "200.59.191.27:999",
-      "score": 3.5,
+      "ip": "200.60.102.51:8080",
+      "score": 3,
       "type": "Unknown",
-      "country": "VE"
+      "country": "PE"
     },
     {
       "ip": "200.70.35.2:8080",
@@ -1933,70 +1063,34 @@
       "country": "AR"
     },
     {
-      "ip": "201.139.180.34:999",
-      "score": 4,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "201.139.183.210:999",
-      "score": 4,
-      "type": "Unknown",
-      "country": "MX"
-    },
-    {
-      "ip": "201.165.162.194:999",
-      "score": 3,
-      "type": "Unknown",
-      "country": "MX"
-    },
-    {
-      "ip": "201.28.86.18:61804",
-      "score": 3,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "201.4.65.103:8080",
-      "score": 4,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "201.4.65.174:8080",
-      "score": 3,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "201.4.68.80:8080",
+      "ip": "201.150.148.226:8080",
       "score": 3,
       "type": "Unknown",
       "country": "BR"
     },
     {
-      "ip": "201.71.137.90:5128",
+      "ip": "201.4.69.43:8080",
       "score": 4,
       "type": "Unknown",
       "country": "BR"
     },
     {
-      "ip": "201.77.108.25:999",
+      "ip": "201.7.31.179:8080",
       "score": 3.5,
-      "type": "Residential",
-      "country": "MX"
+      "type": "Unknown",
+      "country": "BR"
     },
     {
       "ip": "202.159.35.84:9933",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "202.180.21.213:80",
-      "score": 4,
+      "score": 3,
       "type": "Unknown",
       "country": "ID"
+    },
+    {
+      "ip": "202.164.220.226:1111",
+      "score": 3,
+      "type": "Unknown",
+      "country": "XX"
     },
     {
       "ip": "202.5.58.74:3128",
@@ -2005,2731 +1099,115 @@
       "country": "XX"
     },
     {
-      "ip": "203.174.15.83:8080",
-      "score": 5,
-      "type": "Unknown",
-      "country": "ID"
-    },
-    {
-      "ip": "203.175.102.169:3125",
+      "ip": "202.73.27.154:8080",
       "score": 3,
-      "type": "Corporate",
+      "type": "Unknown",
       "country": "ID"
     },
     {
-      "ip": "203.177.220.122:8080",
-      "score": 4,
-      "type": "Unknown",
-      "country": "PH"
-    },
-    {
-      "ip": "203.19.38.114:1080",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "HK"
-    },
-    {
-      "ip": "203.20.42.90:8082",
+      "ip": "203.175.103.179:3125",
       "score": 4,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "203.28.53.54:8090",
-      "score": 3.5,
+      "ip": "203.201.190.67:8080",
+      "score": 3,
       "type": "Unknown",
       "country": "ZZ"
     },
     {
-      "ip": "203.86.122.227:3128",
-      "score": 5,
-      "type": "Residential",
-      "country": "RU"
-    },
-    {
-      "ip": "206.42.19.65:8080",
+      "ip": "204.199.201.133:999",
       "score": 3,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "207.177.122.144:8080",
+      "ip": "205.234.123.109:8080",
       "score": 3,
-      "type": "Unknown",
-      "country": "US"
-    },
-    {
-      "ip": "209.14.112.97:999",
-      "score": 3,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "210.87.124.59:1111",
-      "score": 5,
-      "type": "Unknown",
-      "country": "ZZ"
-    },
-    {
-      "ip": "218.252.100.222:80",
-      "score": 5,
-      "type": "Residential",
-      "country": "HK"
-    },
-    {
-      "ip": "219.93.101.62:80",
-      "score": 3,
-      "type": "Residential",
-      "country": "MY"
-    },
-    {
-      "ip": "219.94.75.2:8080",
-      "score": 3,
-      "type": "Residential",
-      "country": "MY"
-    },
-    {
-      "ip": "23.132.28.60:3128",
-      "score": 4.5,
-      "type": "Corporate",
-      "country": "CA"
-    },
-    {
-      "ip": "23.132.28.60:3129",
-      "score": 4,
-      "type": "Corporate",
-      "country": "CA"
-    },
-    {
-      "ip": "23.185.192.66:8181",
-      "score": 3,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "3.134.245.77:3118",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "3.134.245.77:57240",
-      "score": 4.5,
-      "type": "Corporate",
-      "country": "US"
-    },
-    {
-      "ip": "3.21.156.147:20303",
-      "score": 5,
-      "type": "Unknown",
-      "country": "US"
-    },
-    {
-      "ip": "3.21.156.147:21128",
-      "score": 5,
-      "type": "Unknown",
-      "country": "US"
-    },
-    {
-      "ip": "3.21.247.154:3484",
-      "score": 5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "3.96.141.200:11997",
-      "score": 5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "3.96.141.200:8989",
-      "score": 5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "34.122.187.196:80",
-      "score": 3,
-      "type": "Corporate",
-      "country": "US"
-    },
-    {
-      "ip": "34.194.41.221:80",
-      "score": 5,
-      "type": "Corporate",
-      "country": "US"
-    },
-    {
-      "ip": "35.43.85.195:27951",
-      "score": 5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "35.43.85.195:53325",
-      "score": 3,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "36.255.85.33:83",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "36.50.184.90:8080",
-      "score": 4,
-      "type": "Residential",
-      "country": "RU"
-    },
-    {
-      "ip": "36.89.56.169:8080",
-      "score": 3,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "36.94.39.146:8080",
-      "score": 3,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "36.95.223.193:8080",
-      "score": 3,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "37.151.124.215:3128",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "38.134.224.179:999",
-      "score": 3,
-      "type": "Residential",
-      "country": "VE"
-    },
-    {
-      "ip": "38.156.137.160:999",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "38.156.95.58:8080",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "38.172.130.240:999",
-      "score": 3,
-      "type": "Residential",
-      "country": "PE"
-    },
-    {
-      "ip": "38.183.183.114:999",
-      "score": 3,
-      "type": "Residential",
-      "country": "PE"
-    },
-    {
-      "ip": "38.19.42.177:999",
-      "score": 3,
-      "type": "Residential",
-      "country": "CO"
-    },
-    {
-      "ip": "38.19.43.138:999",
-      "score": 3,
-      "type": "Unknown",
-      "country": "US"
-    },
-    {
-      "ip": "38.19.43.188:999",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "US"
-    },
-    {
-      "ip": "38.196.221.146:999",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "38.211.76.153:999",
-      "score": 3.5,
-      "type": "Residential",
-      "country": "CO"
-    },
-    {
-      "ip": "38.224.153.30:999",
-      "score": 4,
-      "type": "Residential",
-      "country": "VE"
-    },
-    {
-      "ip": "38.43.158.7:8080",
-      "score": 4,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "38.47.185.111:8080",
-      "score": 3,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "38.75.83.173:999",
-      "score": 4,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "38.76.9.1:999",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "38.9.184.177:999",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "4.144.146.21:80",
-      "score": 5,
-      "type": "Unknown",
-      "country": "SG"
-    },
-    {
-      "ip": "41.220.131.48:8040",
-      "score": 4,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "41.220.16.211:80",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "ZW"
-    },
-    {
-      "ip": "41.220.22.7:80",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "ZW"
-    },
-    {
-      "ip": "41.254.48.188:1970",
-      "score": 4,
-      "type": "Residential",
-      "country": "LY"
-    },
-    {
-      "ip": "41.57.35.211:6060",
-      "score": 3,
-      "type": "Residential",
-      "country": "ZA"
-    },
-    {
-      "ip": "41.90.103.85:8080",
-      "score": 3.5,
-      "type": "Residential",
-      "country": "KE"
-    },
-    {
-      "ip": "42.112.14.230:2113",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "42.119.72.191:3128",
-      "score": 3.5,
-      "type": "Residential",
-      "country": "VN"
-    },
-    {
-      "ip": "42.96.18.62:1311",
-      "score": 4,
-      "type": "Residential",
-      "country": "RU"
-    },
-    {
-      "ip": "43.156.27.20:80",
-      "score": 4.5,
-      "type": "Corporate",
-      "country": "SG"
-    },
-    {
-      "ip": "43.247.33.60:8080",
-      "score": 4,
-      "type": "Unknown",
-      "country": "ID"
-    },
-    {
-      "ip": "43.252.107.106:9020",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "43.252.238.57:8080",
-      "score": 3.5,
-      "type": "Corporate",
-      "country": "ID"
-    },
-    {
-      "ip": "45.120.115.247:3128",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "45.143.109.137:8080",
-      "score": 5,
-      "type": "Residential",
-      "country": "GE"
-    },
-    {
-      "ip": "45.149.24.147:8080",
-      "score": 3,
-      "type": "Unknown",
-      "country": "UA"
-    },
-    {
-      "ip": "45.155.226.177:3128",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "RU"
-    },
-    {
-      "ip": "45.172.142.34:999",
-      "score": 3,
-      "type": "Residential",
-      "country": "AR"
-    },
-    {
-      "ip": "45.174.76.182:999",
-      "score": 3,
-      "type": "Residential",
-      "country": "RU"
-    },
-    {
-      "ip": "45.177.16.133:999",
-      "score": 3,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "45.177.16.136:999",
-      "score": 4,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "45.177.16.137:999",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "45.181.122.195:999",
-      "score": 4,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "45.185.206.115:999",
-      "score": 3.5,
-      "type": "Residential",
-      "country": "AR"
-    },
-    {
-      "ip": "45.194.41.43:8080",
-      "score": 5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "45.195.104.6:80",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "CO"
-    },
-    {
-      "ip": "45.198.11.162:9191",
-      "score": 3,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "45.198.20.166:8080",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "ID"
-    },
-    {
-      "ip": "45.198.20.246:8080",
-      "score": 3,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "45.198.32.137:8080",
-      "score": 3,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "45.225.207.162:999",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "45.229.9.130:8402",
-      "score": 3,
-      "type": "Residential",
-      "country": "BR"
-    },
-    {
-      "ip": "45.230.170.13:999",
-      "score": 3.5,
-      "type": "Residential",
-      "country": "RU"
-    },
-    {
-      "ip": "45.232.152.2:8080",
-      "score": 3,
-      "type": "Residential",
-      "country": "AR"
-    },
-    {
-      "ip": "45.5.94.243:999",
-      "score": 4,
-      "type": "Residential",
-      "country": "RU"
-    },
-    {
-      "ip": "45.71.114.149:999",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "46.173.211.221:12880",
-      "score": 3,
-      "type": "Corporate",
-      "country": "RU"
-    },
-    {
-      "ip": "46.209.30.11:8080",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "IR"
-    },
-    {
-      "ip": "46.23.61.97:8080",
-      "score": 3.5,
-      "type": "Residential",
-      "country": "CZ"
-    },
-    {
-      "ip": "47.236.86.147:443",
-      "score": 2.5,
-      "type": "Corporate",
-      "country": "SG"
-    },
-    {
-      "ip": "47.238.203.220:3128",
-      "score": 4.5,
-      "type": "Corporate",
-      "country": "HK"
-    },
-    {
-      "ip": "47.52.223.161:5872",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "47.79.33.142:3128",
-      "score": 5,
-      "type": "Residential",
-      "country": "RU"
-    },
-    {
-      "ip": "47.85.161.37:3128",
-      "score": 5,
-      "type": "Corporate",
-      "country": "US"
-    },
-    {
-      "ip": "49.0.26.97:8080",
-      "score": 3,
-      "type": "Unknown",
-      "country": "ID"
-    },
-    {
-      "ip": "49.146.233.166:8081",
-      "score": 4,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "49.213.59.106:8082",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "49.228.44.126:8080",
-      "score": 5,
-      "type": "Residential",
-      "country": "RU"
-    },
-    {
-      "ip": "52.56.143.248:3128",
-      "score": 5,
-      "type": "Corporate",
-      "country": "GB"
-    },
-    {
-      "ip": "54.117.6.131:15002",
-      "score": 5,
-      "type": "Unknown",
-      "country": "US"
-    },
-    {
-      "ip": "54.117.6.131:31167",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "54.117.6.131:41029",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "54.117.6.131:5687",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "54.117.6.131:8274",
-      "score": 5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "58.187.171.24:3128",
-      "score": 4,
-      "type": "Residential",
-      "country": "VN"
-    },
-    {
-      "ip": "58.69.182.53:8085",
-      "score": 4,
-      "type": "Unknown",
-      "country": "PH"
-    },
-    {
-      "ip": "59.15.44.65:3128",
-      "score": 5,
-      "type": "Residential",
-      "country": "KR"
-    },
-    {
-      "ip": "61.111.251.68:80",
-      "score": 3.5,
-      "type": "Residential",
-      "country": "RU"
-    },
-    {
-      "ip": "62.213.13.54:3128",
-      "score": 3,
-      "type": "Residential",
-      "country": "RU"
-    },
-    {
-      "ip": "64.188.29.191:8080",
-      "score": 5,
-      "type": "Corporate",
-      "country": "US"
-    },
-    {
-      "ip": "71.14.23.121:8080",
-      "score": 3,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "72.56.73.23:80",
-      "score": 5,
-      "type": "Unknown",
-      "country": "US"
-    },
-    {
-      "ip": "79.98.32.68:8080",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "GB"
-    },
-    {
-      "ip": "8.219.97.248:80",
-      "score": 5,
-      "type": "Unknown",
-      "country": "SG"
-    },
-    {
-      "ip": "8.243.167.51:999",
-      "score": 3,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "80.191.46.61:1090",
-      "score": 4,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "81.17.146.38:8080",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "RU"
-    },
-    {
-      "ip": "81.8.59.178:8080",
-      "score": 3,
-      "type": "Residential",
-      "country": "TR"
-    },
-    {
-      "ip": "82.213.29.53:19000",
-      "score": 3,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "82.41.42.130:8181",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "SG"
-    },
-    {
-      "ip": "82.41.42.159:8080",
-      "score": 4,
-      "type": "Residential",
-      "country": "SG"
-    },
-    {
-      "ip": "83.168.74.163:8080",
-      "score": 5,
-      "type": "Unknown",
-      "country": "PL"
-    },
-    {
-      "ip": "84.22.48.28:8080",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "XK"
-    },
-    {
-      "ip": "84.8.248.36:8686",
-      "score": 4,
-      "type": "Residential",
-      "country": "IT"
-    },
-    {
-      "ip": "85.104.3.232:3310",
-      "score": 5,
-      "type": "Unknown",
-      "country": "TR"
-    },
-    {
-      "ip": "85.117.56.117:8080",
-      "score": 3,
-      "type": "Residential",
-      "country": "GE"
-    },
-    {
-      "ip": "85.117.56.42:8080",
-      "score": 4,
-      "type": "Unknown",
-      "country": "GE"
-    },
-    {
-      "ip": "85.30.219.207:8080",
-      "score": 4,
-      "type": "Residential",
-      "country": "RU"
-    },
-    {
-      "ip": "89.106.84.72:1081",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "US"
-    },
-    {
-      "ip": "89.126.195.243:3128",
-      "score": 3,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "89.188.242.243:80",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "RU"
-    },
-    {
-      "ip": "89.237.33.225:37647",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "RU"
-    },
-    {
-      "ip": "89.43.133.116:8080",
-      "score": 3,
-      "type": "Unknown",
-      "country": "HU"
-    },
-    {
-      "ip": "89.45.209.131:8080",
-      "score": 3,
-      "type": "Residential",
-      "country": "MX"
-    },
-    {
-      "ip": "90.146.196.18:8080",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "AT"
-    },
-    {
-      "ip": "91.150.189.122:30389",
-      "score": 3,
-      "type": "Residential",
-      "country": "PL"
-    },
-    {
-      "ip": "91.202.185.69:80",
-      "score": 5,
-      "type": "Residential",
-      "country": "RU"
-    },
-    {
-      "ip": "92.39.129.50:1256",
-      "score": 4,
-      "type": "Residential",
-      "country": "RU"
-    },
-    {
-      "ip": "97.74.87.226:80",
-      "score": 5,
-      "type": "Corporate",
-      "country": "JP"
-    }
-  ],
-  "https": [
-    {
-      "ip": "38.47.185.111:443",
-      "score": 2.5,
-      "type": "Unknown",
-      "country": "ID"
-    },
-    {
-      "ip": "54.117.6.131:46670",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "US"
-    },
-    {
-      "ip": "54.117.6.131:48533",
-      "score": 5,
-      "type": "Unknown",
-      "country": "US"
-    }
-  ],
-  "socks4": [
-    {
-      "ip": "102.0.36.166:1080",
-      "score": 5,
-      "type": "Residential",
-      "country": "KE"
-    },
-    {
-      "ip": "102.0.41.42:1080",
-      "score": 3,
-      "type": "Residential",
-      "country": "KE"
-    },
-    {
-      "ip": "102.0.42.14:1080",
-      "score": 4,
-      "type": "Residential",
-      "country": "KE"
-    },
-    {
-      "ip": "102.0.42.178:1080",
-      "score": 4,
-      "type": "Residential",
-      "country": "KE"
-    },
-    {
-      "ip": "103.102.142.98:4145",
-      "score": 4,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "103.105.79.18:1080",
-      "score": 5,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "103.114.97.59:80",
-      "score": 2.5,
-      "type": "Residential",
-      "country": "BD"
-    },
-    {
-      "ip": "103.143.8.126:51951",
-      "score": 4,
-      "type": "Unknown",
-      "country": "IN"
-    },
-    {
-      "ip": "103.146.170.244:5678",
-      "score": 5,
-      "type": "Residential",
-      "country": "IN"
-    },
-    {
-      "ip": "103.154.47.205:1080",
-      "score": 3,
-      "type": "Residential",
-      "country": "NP"
-    },
-    {
-      "ip": "103.157.116.179:10810",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "ID"
-    },
-    {
-      "ip": "103.162.184.251:1088",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "BD"
-    },
-    {
-      "ip": "103.162.91.78:1080",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "PK"
-    },
-    {
-      "ip": "103.167.156.88:1080",
-      "score": 4,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "103.167.156.92:1080",
-      "score": 4,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "103.167.40.54:1080",
-      "score": 4,
-      "type": "Residential",
-      "country": "BD"
-    },
-    {
-      "ip": "103.173.171.178:4153",
-      "score": 4,
-      "type": "Unknown",
-      "country": "IN"
-    },
-    {
-      "ip": "103.196.7.38:4153",
-      "score": 5,
-      "type": "Unknown",
-      "country": "IN"
-    },
-    {
-      "ip": "103.216.50.210:1080",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "KH"
-    },
-    {
-      "ip": "103.229.47.120:4153",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "BD"
-    },
-    {
-      "ip": "103.23.100.9:1080",
-      "score": 4,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "103.25.167.177:4153",
-      "score": 5,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "103.26.209.206:1080",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "ID"
-    },
-    {
-      "ip": "103.43.128.123:5678",
-      "score": 5,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "103.87.81.86:5678",
-      "score": 5,
-      "type": "Unknown",
-      "country": "ID"
-    },
-    {
-      "ip": "103.88.204.70:1080",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "103.97.225.145:80",
-      "score": 4,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "105.23.242.198:1080",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "ZA"
-    },
-    {
-      "ip": "105.27.180.194:1080",
-      "score": 4,
-      "type": "Residential",
-      "country": "ZA"
-    },
-    {
-      "ip": "105.30.248.241:1080",
-      "score": 3,
-      "type": "Residential",
-      "country": "ZA"
-    },
-    {
-      "ip": "109.160.97.49:4145",
-      "score": 5,
-      "type": "Unknown",
-      "country": "BG"
-    },
-    {
-      "ip": "110.34.2.186:1080",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "NP"
-    },
-    {
-      "ip": "110.34.8.100:1080",
-      "score": 4,
-      "type": "Residential",
-      "country": "NP"
-    },
-    {
-      "ip": "112.208.1.3:1080",
-      "score": 4,
-      "type": "Residential",
-      "country": "PH"
-    },
-    {
-      "ip": "113.161.185.160:1080",
-      "score": 5,
-      "type": "Residential",
-      "country": "VN"
-    },
-    {
-      "ip": "114.108.177.104:60984",
-      "score": 3,
-      "type": "Residential",
-      "country": "KR"
-    },
-    {
-      "ip": "116.100.218.113:1080",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "VN"
-    },
-    {
-      "ip": "117.4.26.246:1080",
-      "score": 4,
-      "type": "Residential",
-      "country": "VN"
-    },
-    {
-      "ip": "119.18.156.242:1080",
-      "score": 5,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "119.63.95.3:4153",
-      "score": 4,
-      "type": "Residential",
-      "country": "TH"
-    },
-    {
-      "ip": "119.93.123.229:4145",
-      "score": 4,
-      "type": "Residential",
-      "country": "PH"
-    },
-    {
-      "ip": "122.252.179.66:5678",
-      "score": 3,
-      "type": "Residential",
-      "country": "KH"
-    },
-    {
-      "ip": "123.231.230.58:31196",
-      "score": 5,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "124.41.213.174:5678",
-      "score": 3,
-      "type": "Unknown",
-      "country": "NP"
-    },
-    {
-      "ip": "124.41.252.48:1080",
-      "score": 4,
-      "type": "Unknown",
-      "country": "NP"
-    },
-    {
-      "ip": "125.25.57.57:4153",
-      "score": 5,
-      "type": "Unknown",
-      "country": "TH"
-    },
-    {
-      "ip": "125.26.4.197:4145",
-      "score": 4,
-      "type": "Residential",
-      "country": "TH"
-    },
-    {
-      "ip": "130.193.123.34:5678",
-      "score": 5,
-      "type": "Residential",
-      "country": "AM"
-    },
-    {
-      "ip": "14.241.242.177:1080",
-      "score": 4,
-      "type": "Residential",
-      "country": "VN"
-    },
-    {
-      "ip": "154.236.176.51:1080",
-      "score": 5,
-      "type": "Residential",
-      "country": "EG"
-    },
-    {
-      "ip": "157.15.63.238:1080",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "158.101.152.7:7890",
-      "score": 4.5,
-      "type": "Corporate",
-      "country": "JP"
-    },
-    {
-      "ip": "160.119.159.98:1080",
-      "score": 5,
-      "type": "Residential",
-      "country": "MZ"
-    },
-    {
-      "ip": "160.191.45.29:1080",
-      "score": 3,
-      "type": "Residential",
-      "country": "IN"
-    },
-    {
-      "ip": "160.30.104.170:1080",
-      "score": 5,
-      "type": "Residential",
-      "country": "PK"
-    },
-    {
-      "ip": "162.255.108.254:5678",
-      "score": 4,
-      "type": "Residential",
-      "country": "US"
-    },
-    {
-      "ip": "165.16.99.209:1080",
-      "score": 4,
-      "type": "Residential",
-      "country": "LY"
-    },
-    {
-      "ip": "168.110.106.228:20202",
-      "score": 4.5,
-      "type": "Corporate",
-      "country": "HK"
-    },
-    {
-      "ip": "170.150.1.253:4145",
-      "score": 3,
-      "type": "Residential",
-      "country": "BR"
-    },
-    {
-      "ip": "170.247.43.142:32812",
-      "score": 4,
-      "type": "Residential",
-      "country": "BR"
-    },
-    {
-      "ip": "170.254.173.6:1080",
-      "score": 4,
-      "type": "Unknown",
-      "country": "VE"
-    },
-    {
-      "ip": "170.81.141.254:61437",
-      "score": 4,
-      "type": "Residential",
-      "country": "MX"
-    },
-    {
-      "ip": "171.242.14.54:1080",
-      "score": 3,
-      "type": "Residential",
-      "country": "VN"
-    },
-    {
-      "ip": "171.247.247.113:1080",
-      "score": 5,
-      "type": "Residential",
-      "country": "VN"
-    },
-    {
-      "ip": "171.247.247.25:1080",
-      "score": 5,
-      "type": "Residential",
-      "country": "VN"
-    },
-    {
-      "ip": "171.248.209.191:1080",
-      "score": 5,
-      "type": "Residential",
-      "country": "VN"
-    },
-    {
-      "ip": "172.99.187.33:4145",
-      "score": 3,
-      "type": "Residential",
-      "country": "PR"
-    },
-    {
-      "ip": "175.100.37.171:1080",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "KH"
-    },
-    {
-      "ip": "175.139.201.193:4153",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "MY"
-    },
-    {
-      "ip": "177.125.144.94:1080",
-      "score": 4.5,
       "type": "Unknown",
       "country": "BR"
     },
     {
-      "ip": "177.207.247.189:4153",
-      "score": 3,
-      "type": "Residential",
-      "country": "BR"
-    },
-    {
-      "ip": "177.253.226.210:1080",
-      "score": 5,
-      "type": "Residential",
-      "country": "CO"
-    },
-    {
-      "ip": "177.26.112.65:5678",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "BR"
-    },
-    {
-      "ip": "177.54.239.13:4145",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "BR"
-    },
-    {
-      "ip": "177.66.43.189:4145",
-      "score": 4,
-      "type": "Residential",
-      "country": "BR"
-    },
-    {
-      "ip": "177.68.149.141:1080",
-      "score": 4,
-      "type": "Residential",
-      "country": "BR"
-    },
-    {
-      "ip": "177.92.78.137:1080",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "BR"
-    },
-    {
-      "ip": "179.108.153.128:4145",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "BR"
-    },
-    {
-      "ip": "179.189.246.129:5432",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "BR"
-    },
-    {
-      "ip": "179.189.249.61:5432",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "BR"
-    },
-    {
-      "ip": "180.148.208.30:1080",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "BD"
-    },
-    {
-      "ip": "180.190.80.200:1080",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "PH"
-    },
-    {
-      "ip": "181.115.75.102:5678",
-      "score": 3,
-      "type": "Residential",
-      "country": "HN"
-    },
-    {
-      "ip": "181.143.31.242:1080",
-      "score": 3,
-      "type": "Residential",
-      "country": "CO"
-    },
-    {
-      "ip": "181.143.37.11:32767",
-      "score": 5,
-      "type": "Unknown",
-      "country": "CO"
-    },
-    {
-      "ip": "181.236.221.138:4145",
-      "score": 5,
-      "type": "Unknown",
-      "country": "CO"
-    },
-    {
-      "ip": "182.16.171.65:51459",
-      "score": 3,
-      "type": "Unknown",
-      "country": "ID"
-    },
-    {
-      "ip": "182.93.75.162:1080",
-      "score": 5,
-      "type": "Residential",
-      "country": "NP"
-    },
-    {
-      "ip": "183.88.219.206:34676",
-      "score": 4,
-      "type": "Residential",
-      "country": "TH"
-    },
-    {
-      "ip": "183.88.240.139:4153",
-      "score": 5,
-      "type": "Unknown",
-      "country": "TH"
-    },
-    {
-      "ip": "184.178.172.28:15294",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "US"
-    },
-    {
-      "ip": "184.181.217.210:4145",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "US"
-    },
-    {
-      "ip": "184.185.2.12:4145",
-      "score": 4,
-      "type": "Unknown",
-      "country": "US"
-    },
-    {
-      "ip": "185.157.111.3:5678",
-      "score": 4,
-      "type": "Unknown",
-      "country": "EE"
-    },
-    {
-      "ip": "185.196.178.238:60606",
-      "score": 4,
-      "type": "Residential",
-      "country": "AT"
-    },
-    {
-      "ip": "186.47.213.158:5678",
-      "score": 4,
-      "type": "Residential",
-      "country": "EC"
-    },
-    {
-      "ip": "187.19.127.246:8011",
-      "score": 3,
-      "type": "Residential",
-      "country": "BR"
-    },
-    {
-      "ip": "189.202.204.53:1080",
-      "score": 4,
-      "type": "Residential",
-      "country": "MX"
-    },
-    {
-      "ip": "190.104.26.227:33638",
-      "score": 4,
-      "type": "Mobile",
-      "country": "BO"
-    },
-    {
-      "ip": "190.108.57.211:1085",
-      "score": 3,
-      "type": "Residential",
-      "country": "AR"
-    },
-    {
-      "ip": "190.122.144.23:5678",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "AR"
-    },
-    {
-      "ip": "190.14.5.164:5678",
-      "score": 5,
-      "type": "Unknown",
-      "country": "GT"
-    },
-    {
-      "ip": "190.220.1.173:35376",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "AR"
-    },
-    {
-      "ip": "193.158.12.140:4153",
-      "score": 5,
-      "type": "Unknown",
-      "country": "DE"
-    },
-    {
-      "ip": "193.158.12.141:4153",
-      "score": 5,
-      "type": "Residential",
-      "country": "DE"
-    },
-    {
-      "ip": "195.138.65.34:5678",
-      "score": 4,
-      "type": "Residential",
-      "country": "UA"
-    },
-    {
-      "ip": "196.0.113.10:31651",
-      "score": 4,
-      "type": "Unknown",
-      "country": "UG"
-    },
-    {
-      "ip": "197.157.195.154:1080",
-      "score": 3,
-      "type": "Residential",
-      "country": "BI"
-    },
-    {
-      "ip": "198.50.17.177:4145",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "AR"
-    },
-    {
-      "ip": "200.125.40.38:5678",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "UY"
-    },
-    {
-      "ip": "202.142.169.142:1080",
-      "score": 3,
-      "type": "Residential",
-      "country": "PK"
-    },
-    {
-      "ip": "202.162.197.57:4145",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "ID"
-    },
-    {
-      "ip": "202.166.196.105:48293",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "NP"
-    },
-    {
-      "ip": "203.189.159.241:1080",
-      "score": 3,
-      "type": "Residential",
-      "country": "KH"
-    },
-    {
-      "ip": "212.39.114.139:5678",
-      "score": 5,
-      "type": "Unknown",
-      "country": "BA"
-    },
-    {
-      "ip": "212.5.132.74:5678",
-      "score": 3,
-      "type": "Residential",
-      "country": "BG"
-    },
-    {
-      "ip": "212.50.19.150:4153",
-      "score": 5,
-      "type": "Unknown",
-      "country": "BG"
-    },
-    {
-      "ip": "213.149.154.213:5678",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "BG"
-    },
-    {
-      "ip": "213.149.156.87:5678",
-      "score": 4,
-      "type": "Unknown",
-      "country": "BG"
-    },
-    {
-      "ip": "213.6.68.210:4145",
-      "score": 5,
-      "type": "Unknown",
-      "country": "PS"
-    },
-    {
-      "ip": "27.68.168.105:1080",
-      "score": 5,
-      "type": "Residential",
-      "country": "VN"
-    },
-    {
-      "ip": "27.72.80.145:1080",
-      "score": 5,
-      "type": "Residential",
-      "country": "VN"
-    },
-    {
-      "ip": "27.77.232.125:1080",
-      "score": 5,
-      "type": "Residential",
-      "country": "VN"
-    },
-    {
-      "ip": "27.77.234.21:1080",
-      "score": 5,
-      "type": "Residential",
-      "country": "VN"
-    },
-    {
-      "ip": "31.170.17.225:4153",
-      "score": 5,
-      "type": "Corporate",
-      "country": "LV"
-    },
-    {
-      "ip": "36.64.40.173:5678",
-      "score": 5,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "36.88.242.103:1080",
-      "score": 3,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "36.89.126.123:1080",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "37.193.125.68:1090",
-      "score": 4,
-      "type": "Residential",
-      "country": "RU"
-    },
-    {
-      "ip": "37.237.205.235:1080",
-      "score": 5,
-      "type": "Residential",
-      "country": "IQ"
-    },
-    {
-      "ip": "37.26.86.206:4145",
-      "score": 4,
-      "type": "Unknown",
-      "country": "AL"
-    },
-    {
-      "ip": "41.216.186.68:80",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "41.75.84.86:4153",
-      "score": 5,
-      "type": "Residential",
-      "country": "NG"
-    },
-    {
-      "ip": "45.116.230.79:4673",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "IN"
-    },
-    {
-      "ip": "45.198.12.52:1080",
-      "score": 5,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "46.151.118.108:5678",
-      "score": 5,
-      "type": "Residential",
-      "country": "PL"
-    },
-    {
-      "ip": "46.21.186.252:1080",
-      "score": 5,
-      "type": "Unknown",
-      "country": "IT"
-    },
-    {
-      "ip": "49.0.156.20:32000",
-      "score": 4,
-      "type": "Residential",
-      "country": "MN"
-    },
-    {
-      "ip": "49.0.26.31:1080",
-      "score": 5,
-      "type": "Corporate",
-      "country": "ID"
-    },
-    {
-      "ip": "49.0.85.207:1080",
-      "score": 5,
-      "type": "Residential",
-      "country": "TH"
-    },
-    {
-      "ip": "49.207.177.65:5678",
-      "score": 5,
-      "type": "Unknown",
-      "country": "IN"
-    },
-    {
-      "ip": "49.229.36.170:4153",
-      "score": 5,
-      "type": "Mobile",
-      "country": "TH"
-    },
-    {
-      "ip": "5.78.181.0:9052",
-      "score": 4.5,
-      "type": "Corporate",
-      "country": "US"
-    },
-    {
-      "ip": "59.153.81.234:5678",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "61.7.147.227:4145",
-      "score": 4,
-      "type": "Residential",
-      "country": "TH"
-    },
-    {
-      "ip": "62.201.233.59:4145",
-      "score": 5,
-      "type": "Unknown",
-      "country": "IQ"
-    },
-    {
-      "ip": "67.201.33.10:25283",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "US"
-    },
-    {
-      "ip": "70.60.132.130:5678",
-      "score": 5,
-      "type": "Residential",
-      "country": "US"
-    },
-    {
-      "ip": "77.65.50.118:34159",
-      "score": 3,
-      "type": "Residential",
-      "country": "PL"
-    },
-    {
-      "ip": "79.110.118.15:1080",
-      "score": 5,
-      "type": "Residential",
-      "country": "BG"
-    },
-    {
-      "ip": "80.191.46.61:1099",
-      "score": 5,
-      "type": "Residential",
-      "country": "IR"
-    },
-    {
-      "ip": "81.16.9.222:3629",
-      "score": 5,
-      "type": "Residential",
-      "country": "AM"
-    },
-    {
-      "ip": "83.218.186.22:5678",
-      "score": 5,
-      "type": "Unknown",
-      "country": "AT"
-    },
-    {
-      "ip": "84.236.185.247:61710",
-      "score": 4,
-      "type": "Corporate",
-      "country": "ES"
-    },
-    {
-      "ip": "85.117.32.166:4153",
-      "score": 4,
-      "type": "Residential",
-      "country": "GE"
-    },
-    {
-      "ip": "87.107.74.39:1028",
-      "score": 5,
-      "type": "Residential",
-      "country": "IR"
-    },
-    {
-      "ip": "88.247.31.164:4153",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "TR"
-    },
-    {
-      "ip": "88.87.79.18:3629",
-      "score": 5,
-      "type": "Unknown",
-      "country": "RU"
-    },
-    {
-      "ip": "91.211.100.35:44744",
-      "score": 5,
-      "type": "Residential",
-      "country": "PL"
-    },
-    {
-      "ip": "93.184.7.26:1080",
-      "score": 5,
-      "type": "Residential",
-      "country": "PS"
-    },
-    {
-      "ip": "98.170.57.249:4145",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "US"
-    }
-  ],
-  "socks5": [
-    {
-      "ip": "1.53.40.240:1080",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "VN"
-    },
-    {
-      "ip": "103.110.80.238:1081",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "CN"
-    },
-    {
-      "ip": "103.119.60.219:1080",
-      "score": 4,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "103.125.148.146:1080",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "103.142.255.32:1080",
-      "score": 4,
-      "type": "Unknown",
-      "country": "ID"
-    },
-    {
-      "ip": "103.163.244.106:1080",
-      "score": 4,
-      "type": "Residential",
-      "country": "IN"
-    },
-    {
-      "ip": "103.174.122.197:8199",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "103.190.120.79:10000",
-      "score": 4,
-      "type": "Residential",
-      "country": "US"
-    },
-    {
-      "ip": "103.190.120.79:10001",
-      "score": 4,
-      "type": "Residential",
-      "country": "US"
-    },
-    {
-      "ip": "103.206.68.241:1080",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "KH"
-    },
-    {
-      "ip": "103.233.207.34:1080",
-      "score": 3.5,
-      "type": "Residential",
-      "country": "MM"
-    },
-    {
-      "ip": "103.25.209.202:2021",
-      "score": 4,
-      "type": "Unknown",
-      "country": "ID"
-    },
-    {
-      "ip": "103.36.11.18:8199",
-      "score": 4,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "103.39.49.101:1082",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "103.66.62.187:1080",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "103.74.93.217:10808",
-      "score": 5,
-      "type": "Unknown",
-      "country": "IN"
-    },
-    {
-      "ip": "103.75.55.67:1080",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "ID"
-    },
-    {
-      "ip": "103.82.246.255:1080",
-      "score": 3,
-      "type": "Unknown",
-      "country": "ID"
-    },
-    {
-      "ip": "103.88.234.239:40002",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "MX"
-    },
-    {
-      "ip": "104.222.245.104:20000",
-      "score": 4,
-      "type": "Residential",
-      "country": "US"
-    },
-    {
-      "ip": "107.173.130.60:1080",
-      "score": 5,
-      "type": "Unknown",
-      "country": "US"
-    },
-    {
-      "ip": "109.95.175.64:1080",
-      "score": 3,
-      "type": "Residential",
-      "country": "PL"
-    },
-    {
-      "ip": "111.119.162.248:10904",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "111.119.162.248:10912",
-      "score": 4,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "111.119.162.248:10929",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "111.119.162.248:10936",
+      "ip": "210.87.74.189:3125",
       "score": 3,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "111.119.162.248:10942",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "PK"
-    },
-    {
-      "ip": "111.119.162.248:10944",
-      "score": 4,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "111.119.162.248:10947",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "111.119.162.248:10949",
-      "score": 4,
-      "type": "Unknown",
-      "country": "PK"
-    },
-    {
-      "ip": "111.119.162.248:10950",
-      "score": 4,
-      "type": "Unknown",
-      "country": "PK"
-    },
-    {
-      "ip": "111.119.162.248:10981",
+      "ip": "211.20.1.58:3128",
       "score": 4.5,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "111.119.162.248:10983",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "116.104.52.124:1093",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "116.104.52.59:1081",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "116.147.56.246:7890",
-      "score": 5,
-      "type": "Unknown",
-      "country": "CN"
-    },
-    {
-      "ip": "117.20.17.201:1080",
-      "score": 4,
-      "type": "Unknown",
-      "country": "PK"
-    },
-    {
-      "ip": "118.179.27.153:1080",
-      "score": 4,
-      "type": "Unknown",
-      "country": "BD"
-    },
-    {
-      "ip": "118.179.93.24:9090",
-      "score": 4,
-      "type": "Residential",
-      "country": "BD"
-    },
-    {
-      "ip": "118.70.151.55:1080",
-      "score": 5,
-      "type": "Residential",
-      "country": "VN"
-    },
-    {
-      "ip": "123.203.138.220:1080",
-      "score": 5,
-      "type": "Unknown",
-      "country": "HK"
-    },
-    {
-      "ip": "124.248.177.43:1080",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "KH"
-    },
-    {
-      "ip": "13.233.172.115:12298",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "13.233.172.115:20940",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "13.233.172.115:24183",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "13.233.172.115:29354",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "13.233.172.115:32736",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "13.233.172.115:3541",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "13.233.172.115:36155",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "13.233.172.115:36557",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "13.233.172.115:38590",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "13.233.172.115:4496",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "13.233.172.115:45378",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "13.233.172.115:56277",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "13.233.172.115:56652",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "138.3.218.141:54261",
-      "score": 4,
-      "type": "Unknown",
-      "country": "JP"
-    },
-    {
-      "ip": "140.238.43.53:54322",
-      "score": 3,
-      "type": "Unknown",
-      "country": "JP"
-    },
-    {
-      "ip": "144.24.72.155:20202",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "KR"
-    },
-    {
-      "ip": "149.40.242.118:1080",
-      "score": 4,
-      "type": "Residential",
-      "country": "PK"
-    },
-    {
-      "ip": "149.88.72.174:5555",
-      "score": 4.5,
-      "type": "Corporate",
-      "country": "HK"
-    },
-    {
-      "ip": "150.228.188.60:1080",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "US"
-    },
-    {
-      "ip": "152.67.221.233:8008",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "KR"
-    },
-    {
-      "ip": "158.101.152.7:7890",
-      "score": 4.5,
-      "type": "Corporate",
-      "country": "JP"
-    },
-    {
-      "ip": "160.191.49.84:1080",
-      "score": 3,
-      "type": "Residential",
-      "country": "VN"
-    },
-    {
-      "ip": "160.251.176.185:1080",
-      "score": 3,
-      "type": "Residential",
-      "country": "JP"
-    },
-    {
-      "ip": "163.172.80.153:1080",
-      "score": 5,
-      "type": "Unknown",
-      "country": "FR"
-    },
-    {
-      "ip": "168.110.106.228:20202",
-      "score": 4.5,
-      "type": "Corporate",
-      "country": "HK"
-    },
-    {
-      "ip": "168.253.92.93:10808",
-      "score": 3,
-      "type": "Residential",
-      "country": "ZA"
-    },
-    {
-      "ip": "171.253.90.204:1041",
-      "score": 4,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "171.253.90.204:1049",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "171.253.90.204:1057",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "171.253.90.204:1058",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "171.253.90.204:1065",
-      "score": 4,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "171.253.90.204:1075",
-      "score": 4,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "171.253.90.204:1080",
+      "ip": "212.252.73.13:8080",
       "score": 3,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "171.253.91.148:1069",
-      "score": 3,
-      "type": "Mobile",
-      "country": "VN"
-    },
-    {
-      "ip": "171.253.91.148:1081",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "171.253.91.148:1093",
-      "score": 4,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "171.253.91.148:1100",
-      "score": 4,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "171.253.93.127:1057",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "171.253.93.127:1075",
-      "score": 4,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "171.253.93.127:1102",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "173.254.204.118:7890",
-      "score": 4,
-      "type": "Unknown",
-      "country": "US"
-    },
-    {
-      "ip": "174.75.211.193:4145",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "US"
-    },
-    {
-      "ip": "178.206.231.147:1080",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "RU"
-    },
-    {
-      "ip": "18.217.248.118:1453",
-      "score": 5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "18.217.248.118:29626",
-      "score": 5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "18.217.248.118:33446",
-      "score": 5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "18.217.248.118:49676",
-      "score": 5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "18.217.248.118:57113",
-      "score": 5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "18.217.248.118:8050",
-      "score": 5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "18.217.248.118:9445",
-      "score": 5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "180.110.238.46:6666",
-      "score": 4,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "182.18.83.37:7890",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "CN"
-    },
-    {
-      "ip": "183.60.148.6:20000",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "HK"
-    },
-    {
-      "ip": "184.178.172.28:15294",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "US"
-    },
-    {
-      "ip": "184.181.217.210:4145",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "US"
-    },
-    {
-      "ip": "184.185.2.12:4145",
-      "score": 4,
-      "type": "Unknown",
-      "country": "US"
-    },
-    {
-      "ip": "185.100.85.64:1080",
-      "score": 5,
-      "type": "Corporate",
-      "country": "RO"
-    },
-    {
-      "ip": "185.20.47.94:1080",
-      "score": 5,
-      "type": "Residential",
-      "country": "RU"
-    },
-    {
-      "ip": "185.247.141.86:1080",
-      "score": 5,
-      "type": "Corporate",
-      "country": "FI"
-    },
-    {
-      "ip": "188.127.224.164:2080",
-      "score": 5,
-      "type": "Unknown",
-      "country": "RU"
-    },
-    {
-      "ip": "188.187.3.75:1080",
-      "score": 5,
-      "type": "Unknown",
-      "country": "RU"
-    },
-    {
-      "ip": "188.226.27.24:1080",
-      "score": 3,
-      "type": "Corporate",
-      "country": "NL"
-    },
-    {
-      "ip": "194.180.158.62:1080",
-      "score": 4,
-      "type": "Corporate",
-      "country": "GB"
-    },
-    {
-      "ip": "195.14.112.144:1080",
-      "score": 4,
-      "type": "Residential",
-      "country": "PL"
-    },
-    {
-      "ip": "195.170.193.170:10808",
-      "score": 5,
-      "type": "Unknown",
-      "country": "RU"
-    },
-    {
-      "ip": "195.239.90.115:1080",
+      "ip": "218.60.0.214:80",
       "score": 3,
       "type": "Unknown",
-      "country": "RU"
-    },
-    {
-      "ip": "195.245.238.86:1080",
-      "score": 4,
-      "type": "Unknown",
-      "country": "RU"
-    },
-    {
-      "ip": "195.91.129.101:1337",
-      "score": 4,
-      "type": "Unknown",
-      "country": "RU"
-    },
-    {
-      "ip": "202.142.153.220:1080",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "PK"
-    },
-    {
-      "ip": "202.4.101.249:9090",
-      "score": 3,
-      "type": "Residential",
-      "country": "BD"
-    },
-    {
-      "ip": "202.74.203.17:1080",
-      "score": 4,
-      "type": "Unknown",
-      "country": "NZ"
-    },
-    {
-      "ip": "203.189.135.73:1080",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "KH"
-    },
-    {
-      "ip": "203.189.153.170:1080",
-      "score": 4,
-      "type": "Residential",
-      "country": "KH"
-    },
-    {
-      "ip": "203.99.63.97:1080",
-      "score": 4,
-      "type": "Residential",
-      "country": "PK"
-    },
-    {
-      "ip": "204.194.54.68:1080",
-      "score": 4.5,
-      "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "204.8.189.118:1080",
-      "score": 3,
-      "type": "Unknown",
-      "country": "US"
-    },
-    {
-      "ip": "206.246.26.65:1080",
-      "score": 3,
-      "type": "Residential",
-      "country": "US"
-    },
-    {
-      "ip": "209.250.236.82:10801",
-      "score": 3.5,
-      "type": "Corporate",
-      "country": "DE"
-    },
-    {
-      "ip": "209.250.236.82:10805",
-      "score": 3.5,
-      "type": "Corporate",
-      "country": "DE"
-    },
-    {
-      "ip": "212.115.59.74:1080",
-      "score": 3,
-      "type": "Residential",
-      "country": "RU"
-    },
-    {
-      "ip": "212.33.250.53:1080",
-      "score": 4,
-      "type": "Unknown",
-      "country": "RU"
-    },
-    {
-      "ip": "213.176.74.119:1080",
+      "ip": "220.93.174.187:3128",
       "score": 5,
       "type": "Unknown",
-      "country": "IR"
+      "country": "XX"
     },
     {
-      "ip": "217.173.31.28:1080",
-      "score": 5,
-      "type": "Unknown",
-      "country": "RU"
-    },
-    {
-      "ip": "218.77.50.79:6666",
+      "ip": "223.25.106.206:8181",
       "score": 3,
-      "type": "Residential",
-      "country": "CN"
+      "type": "Unknown",
+      "country": "XX"
     },
     {
-      "ip": "219.79.192.18:5001",
+      "ip": "27.69.71.254:2079",
+      "score": 3,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.134.245.77:1205",
       "score": 4.5,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "23.254.196.69:8888",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "US"
-    },
-    {
-      "ip": "27.69.70.18:1028",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "3.134.245.77:3118",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "3.134.245.77:35143",
+      "ip": "3.134.245.77:28173",
       "score": 4.5,
       "type": "Unknown",
       "country": "XX"
     },
     {
       "ip": "3.134.245.77:39076",
-      "score": 4,
+      "score": 3.5,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "3.134.245.77:47173",
+      "ip": "3.134.245.77:57240",
       "score": 5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "3.134.245.77:59931",
-      "score": 3,
       "type": "Unknown",
       "country": "XX"
     },
     {
       "ip": "3.134.245.77:59985",
-      "score": 4.5,
+      "score": 3.5,
       "type": "Unknown",
       "country": "XX"
     },
     {
       "ip": "3.134.245.77:6666",
-      "score": 4,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "3.134.245.77:9226",
       "score": 5,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "3.21.156.147:10803",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "3.21.156.147:14612",
-      "score": 5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "3.21.156.147:19914",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "3.21.156.147:22600",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "3.21.156.147:2317",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "3.21.156.147:27919",
-      "score": 5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "3.21.156.147:43434",
-      "score": 5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "3.21.156.147:45841",
-      "score": 5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "3.21.156.147:56287",
-      "score": 5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "3.21.156.147:8000",
-      "score": 5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "3.21.156.147:8088",
-      "score": 5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "3.21.156.147:9934",
-      "score": 5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "3.21.247.154:14430",
+      "ip": "3.21.156.147:20303",
       "score": 5,
       "type": "Unknown",
       "country": "XX"
@@ -4747,12 +1225,6 @@
       "country": "XX"
     },
     {
-      "ip": "3.21.247.154:3484",
-      "score": 5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
       "ip": "3.21.247.154:39122",
       "score": 5,
       "type": "Unknown",
@@ -4765,13 +1237,13 @@
       "country": "XX"
     },
     {
-      "ip": "3.21.247.154:54188",
+      "ip": "3.21.247.154:4761",
       "score": 5,
       "type": "Unknown",
-      "country": "XX"
+      "country": "US"
     },
     {
-      "ip": "3.21.247.154:55867",
+      "ip": "3.21.247.154:54188",
       "score": 5,
       "type": "Unknown",
       "country": "XX"
@@ -4789,76 +1261,52 @@
       "country": "XX"
     },
     {
-      "ip": "3.26.99.240:1080",
-      "score": 4,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "3.96.141.200:1080",
-      "score": 5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "3.96.141.200:11997",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "3.96.141.200:17731",
-      "score": 5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "3.96.141.200:18006",
-      "score": 5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "3.96.141.200:30914",
-      "score": 5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "3.96.141.200:31209",
-      "score": 5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "3.96.141.200:47210",
-      "score": 5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "3.96.141.200:48500",
-      "score": 5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
       "ip": "3.96.141.200:49327",
       "score": 5,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "3.96.141.200:808",
+      "ip": "3.96.141.200:49547",
       "score": 5,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "3.96.141.200:8989",
+      "ip": "3.96.141.200:55479",
       "score": 5,
       "type": "Unknown",
       "country": "XX"
+    },
+    {
+      "ip": "3.96.141.200:9147",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "31.131.248.48:3129",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "34.122.187.196:80",
+      "score": 3,
+      "type": "Unknown",
+      "country": "US"
+    },
+    {
+      "ip": "34.140.137.151:80",
+      "score": 2.5,
+      "type": "Unknown",
+      "country": "BE"
+    },
+    {
+      "ip": "34.194.41.221:80",
+      "score": 5,
+      "type": "Unknown",
+      "country": "US"
     },
     {
       "ip": "35.43.246.3:11079",
@@ -4897,14 +1345,1814 @@
       "country": "XX"
     },
     {
-      "ip": "35.43.246.3:46106",
+      "ip": "35.43.246.3:49095",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "35.43.246.3:50321",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "35.43.246.3:7801",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "35.43.246.3:934",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "35.43.85.195:14078",
+      "score": 5,
+      "type": "Unknown",
+      "country": "US"
+    },
+    {
+      "ip": "35.43.85.195:3629",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "35.43.85.195:39650",
+      "score": 5,
+      "type": "Unknown",
+      "country": "US"
+    },
+    {
+      "ip": "35.43.85.195:41582",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "35.43.85.195:443",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "35.43.85.195:46393",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "35.43.85.195:53325",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "35.43.85.195:53884",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "36.64.18.91:80",
+      "score": 4,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "36.64.195.242:8080",
+      "score": 4,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "36.93.56.58:8080",
+      "score": 3,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "38.19.43.107:999",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "38.210.179.115:999",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "38.211.68.74:999",
+      "score": 3,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "38.211.76.177:999",
+      "score": 3,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "38.252.228.2:999",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "38.253.240.153:8080",
+      "score": 3,
+      "type": "Unknown",
+      "country": "ID"
+    },
+    {
+      "ip": "38.43.88.187:999",
+      "score": 3.5,
+      "type": "Unknown",
+      "country": "YE"
+    },
+    {
+      "ip": "38.47.185.111:8080",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "ID"
+    },
+    {
+      "ip": "4.144.146.21:80",
+      "score": 3,
+      "type": "Unknown",
+      "country": "SG"
+    },
+    {
+      "ip": "41.33.203.238:1975",
+      "score": 3,
+      "type": "Unknown",
+      "country": "EG"
+    },
+    {
+      "ip": "43.135.98.93:80",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "43.156.27.20:80",
+      "score": 5,
+      "type": "Unknown",
+      "country": "SG"
+    },
+    {
+      "ip": "44.251.163.66:21553",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "44.251.163.66:32497",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "44.251.163.66:7405",
+      "score": 5,
+      "type": "Unknown",
+      "country": "US"
+    },
+    {
+      "ip": "45.153.165.86:999",
+      "score": 4,
+      "type": "Unknown",
+      "country": "DO"
+    },
+    {
+      "ip": "45.155.226.177:3128",
+      "score": 5,
+      "type": "Unknown",
+      "country": "HK"
+    },
+    {
+      "ip": "45.167.126.42:999",
+      "score": 3,
+      "type": "Unknown",
+      "country": "CO"
+    },
+    {
+      "ip": "45.171.129.0:8080",
+      "score": 4,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "45.174.76.182:999",
+      "score": 4,
+      "type": "Unknown",
+      "country": "MX"
+    },
+    {
+      "ip": "45.177.16.129:999",
+      "score": 3.5,
+      "type": "Unknown",
+      "country": "PY"
+    },
+    {
+      "ip": "45.195.104.6:80",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "MU"
+    },
+    {
+      "ip": "45.195.90.142:8080",
+      "score": 5,
+      "type": "Unknown",
+      "country": "PE"
+    },
+    {
+      "ip": "45.198.20.252:8080",
+      "score": 3,
+      "type": "Unknown",
+      "country": "ID"
+    },
+    {
+      "ip": "45.225.207.162:999",
+      "score": 3.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "45.225.89.145:999",
+      "score": 3.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "45.226.227.217:999",
+      "score": 3,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "45.229.17.3:999",
+      "score": 3.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "46.209.30.11:8080",
+      "score": 3,
+      "type": "Unknown",
+      "country": "IR"
+    },
+    {
+      "ip": "47.236.86.147:443",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "SG"
+    },
+    {
+      "ip": "47.243.240.62:3128",
+      "score": 4,
+      "type": "Unknown",
+      "country": "HK"
+    },
+    {
+      "ip": "49.0.26.148:1080",
+      "score": 3,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "49.48.86.13:8080",
+      "score": 3,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "49.51.252.36:3128",
+      "score": 3,
+      "type": "Unknown",
+      "country": "US"
+    },
+    {
+      "ip": "52.56.143.248:3128",
+      "score": 5,
+      "type": "Unknown",
+      "country": "GB"
+    },
+    {
+      "ip": "58.187.97.254:2036",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "58.187.97.254:2041",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "58.187.97.254:2042",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "58.187.97.254:2045",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "58.187.97.254:2049",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "58.187.97.254:2056",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "58.187.97.254:2074",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "58.187.97.254:2083",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "58.187.97.254:2086",
+      "score": 4,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "58.187.97.254:2089",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "58.187.97.254:2093",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "58.187.97.254:2116",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "58.187.97.254:2118",
+      "score": 3.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "58.187.97.254:2119",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "58.187.97.254:2120",
+      "score": 3.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "61.111.251.68:80",
+      "score": 4,
+      "type": "Unknown",
+      "country": "KR"
+    },
+    {
+      "ip": "64.188.29.191:8080",
+      "score": 5,
+      "type": "Unknown",
+      "country": "US"
+    },
+    {
+      "ip": "72.56.73.23:80",
+      "score": 5,
+      "type": "Unknown",
+      "country": "US"
+    },
+    {
+      "ip": "79.170.161.138:3128",
+      "score": 3.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "8.213.37.17:8888",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "SA"
+    },
+    {
+      "ip": "81.90.144.170:9000",
+      "score": 3,
+      "type": "Unknown",
+      "country": "IR"
+    },
+    {
+      "ip": "83.168.74.163:8080",
+      "score": 5,
+      "type": "Unknown",
+      "country": "PL"
+    },
+    {
+      "ip": "84.8.248.36:8686",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "SE"
+    },
+    {
+      "ip": "85.104.3.232:3310",
+      "score": 5,
+      "type": "Unknown",
+      "country": "TR"
+    },
+    {
+      "ip": "85.137.90.190:80",
+      "score": 5,
+      "type": "Unknown",
+      "country": "ES"
+    },
+    {
+      "ip": "89.216.117.200:3128",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "89.43.132.219:8080",
+      "score": 3,
+      "type": "Unknown",
+      "country": "HU"
+    },
+    {
+      "ip": "91.122.216.160:8080",
+      "score": 3.5,
+      "type": "Unknown",
+      "country": "RU"
+    },
+    {
+      "ip": "91.193.238.172:10809",
+      "score": 5,
+      "type": "Unknown",
+      "country": "RU"
+    },
+    {
+      "ip": "92.39.129.50:1256",
+      "score": 5,
+      "type": "Unknown",
+      "country": "RU"
+    },
+    {
+      "ip": "95.0.15.137:8080",
+      "score": 3,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "97.74.87.226:80",
+      "score": 5,
+      "type": "Unknown",
+      "country": "SG"
+    }
+  ],
+  "https": [
+    {
+      "ip": "18.217.248.118:21175",
+      "score": 5,
+      "type": "Unknown",
+      "country": "US"
+    },
+    {
+      "ip": "18.217.248.118:29782",
+      "score": 5,
+      "type": "Unknown",
+      "country": "US"
+    },
+    {
+      "ip": "18.217.248.118:9635",
+      "score": 5,
+      "type": "Unknown",
+      "country": "US"
+    },
+    {
+      "ip": "3.21.156.147:14846",
+      "score": 4,
+      "type": "Unknown",
+      "country": "US"
+    },
+    {
+      "ip": "35.43.246.3:8470",
+      "score": 5,
+      "type": "Unknown",
+      "country": "US"
+    },
+    {
+      "ip": "35.43.85.195:46619",
+      "score": 5,
+      "type": "Unknown",
+      "country": "US"
+    }
+  ],
+  "socks4": [
+    {
+      "ip": "102.0.5.116:1080",
+      "score": 4,
+      "type": "Unknown",
+      "country": "KE"
+    },
+    {
+      "ip": "102.203.101.103:1080",
+      "score": 4,
+      "type": "Unknown",
+      "country": "KE"
+    },
+    {
+      "ip": "103.142.170.22:1080",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "BD"
+    },
+    {
+      "ip": "103.143.8.126:51951",
+      "score": 4,
+      "type": "Unknown",
+      "country": "IN"
+    },
+    {
+      "ip": "103.185.250.136:1080",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "BD"
+    },
+    {
+      "ip": "103.26.209.206:1080",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "ID"
+    },
+    {
+      "ip": "109.61.117.11:1080",
+      "score": 4,
+      "type": "Unknown",
+      "country": "HU"
+    },
+    {
+      "ip": "110.34.1.212:1080",
+      "score": 4,
+      "type": "Unknown",
+      "country": "NP"
+    },
+    {
+      "ip": "110.34.2.225:1080",
+      "score": 3,
+      "type": "Unknown",
+      "country": "NP"
+    },
+    {
+      "ip": "110.34.3.194:1080",
+      "score": 4,
+      "type": "Unknown",
+      "country": "NP"
+    },
+    {
+      "ip": "113.22.140.197:1080",
+      "score": 4,
+      "type": "Unknown",
+      "country": "VN"
+    },
+    {
+      "ip": "119.93.82.236:1080",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "PH"
+    },
+    {
+      "ip": "12.109.102.86:64312",
+      "score": 4,
+      "type": "Unknown",
+      "country": "US"
+    },
+    {
+      "ip": "123.108.98.89:5678",
+      "score": 3,
+      "type": "Unknown",
+      "country": "ID"
+    },
+    {
+      "ip": "123.253.124.28:5678",
+      "score": 4,
+      "type": "Unknown",
+      "country": "IN"
+    },
+    {
+      "ip": "125.26.4.197:4145",
+      "score": 5,
+      "type": "Unknown",
+      "country": "TH"
+    },
+    {
+      "ip": "137.131.46.178:7890",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "US"
+    },
+    {
+      "ip": "144.24.72.155:20202",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "KR"
+    },
+    {
+      "ip": "171.248.222.178:1080",
+      "score": 5,
+      "type": "Unknown",
+      "country": "VN"
+    },
+    {
+      "ip": "171.253.90.204:1034",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "VN"
+    },
+    {
+      "ip": "171.253.93.127:1034",
+      "score": 4,
+      "type": "Unknown",
+      "country": "VN"
+    },
+    {
+      "ip": "177.3.207.6:80",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "BR"
+    },
+    {
+      "ip": "177.92.78.137:1080",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "BR"
+    },
+    {
+      "ip": "181.205.207.66:1080",
+      "score": 4,
+      "type": "Unknown",
+      "country": "CO"
+    },
+    {
+      "ip": "184.181.217.210:4145",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "US"
+    },
+    {
+      "ip": "184.185.2.12:4145",
+      "score": 3,
+      "type": "Unknown",
+      "country": "US"
+    },
+    {
+      "ip": "200.105.192.6:5678",
+      "score": 4,
+      "type": "Unknown",
+      "country": "BO"
+    },
+    {
+      "ip": "202.146.230.102:1080",
+      "score": 4,
+      "type": "Unknown",
+      "country": "ID"
+    },
+    {
+      "ip": "202.179.76.105:51951",
+      "score": 5,
+      "type": "Unknown",
+      "country": "IN"
+    },
+    {
+      "ip": "202.46.78.82:4145",
+      "score": 4,
+      "type": "Unknown",
+      "country": "ID"
+    },
+    {
+      "ip": "31.170.18.129:4153",
+      "score": 5,
+      "type": "Unknown",
+      "country": "LV"
+    },
+    {
+      "ip": "36.88.242.103:1080",
+      "score": 4,
+      "type": "Unknown",
+      "country": "ID"
+    },
+    {
+      "ip": "45.190.13.12:1080",
+      "score": 4,
+      "type": "Unknown",
+      "country": "HN"
+    },
+    {
+      "ip": "45.230.174.21:4153",
+      "score": 5,
+      "type": "Unknown",
+      "country": "MX"
+    },
+    {
+      "ip": "49.0.85.207:1080",
+      "score": 5,
+      "type": "Unknown",
+      "country": "TH"
+    },
+    {
+      "ip": "67.201.33.10:25283",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "US"
+    },
+    {
+      "ip": "79.110.118.15:1080",
+      "score": 5,
+      "type": "Unknown",
+      "country": "BG"
+    },
+    {
+      "ip": "85.117.32.166:4153",
+      "score": 5,
+      "type": "Unknown",
+      "country": "GE"
+    },
+    {
+      "ip": "88.247.31.164:4153",
+      "score": 3,
+      "type": "Unknown",
+      "country": "TR"
+    },
+    {
+      "ip": "93.183.175.6:5678",
+      "score": 4,
+      "type": "Unknown",
+      "country": "BG"
+    },
+    {
+      "ip": "98.170.57.249:4145",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "US"
+    }
+  ],
+  "socks5": [
+    {
+      "ip": "103.119.237.60:1080",
+      "score": 4,
+      "type": "Unknown",
+      "country": "ID"
+    },
+    {
+      "ip": "103.156.0.249:1080",
+      "score": 4,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "103.158.96.33:1080",
+      "score": 4,
+      "type": "Unknown",
+      "country": "ID"
+    },
+    {
+      "ip": "103.18.78.156:1080",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "ID"
+    },
+    {
+      "ip": "103.18.78.157:1080",
+      "score": 4,
+      "type": "Unknown",
+      "country": "ID"
+    },
+    {
+      "ip": "103.184.182.185:1080",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "ID"
+    },
+    {
+      "ip": "103.190.120.79:10000",
+      "score": 4,
+      "type": "Unknown",
+      "country": "VN"
+    },
+    {
+      "ip": "103.190.120.79:10001",
+      "score": 4,
+      "type": "Unknown",
+      "country": "VN"
+    },
+    {
+      "ip": "103.248.228.166:5555",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "SG"
+    },
+    {
+      "ip": "103.74.93.217:10808",
+      "score": 5,
+      "type": "Unknown",
+      "country": "IN"
+    },
+    {
+      "ip": "103.81.70.71:1080",
+      "score": 3.5,
+      "type": "Unknown",
+      "country": "BD"
+    },
+    {
+      "ip": "103.88.234.239:40002",
+      "score": 4,
+      "type": "Unknown",
+      "country": "MX"
+    },
+    {
+      "ip": "103.88.234.239:40013",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "103.88.234.239:40018",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "103.88.234.239:40019",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "104.129.17.158:1081",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "104.222.245.104:20000",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "US"
+    },
+    {
+      "ip": "109.195.215.208:1080",
+      "score": 5,
+      "type": "Unknown",
+      "country": "RU"
+    },
+    {
+      "ip": "110.93.199.114:1080",
+      "score": 4,
+      "type": "Unknown",
+      "country": "PK"
+    },
+    {
+      "ip": "111.119.162.248:10904",
+      "score": 4,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "111.119.162.248:10919",
+      "score": 3,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "111.119.162.248:10923",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "111.119.162.248:10926",
+      "score": 4,
+      "type": "Unknown",
+      "country": "PK"
+    },
+    {
+      "ip": "111.119.162.248:10942",
+      "score": 4,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "111.119.162.248:10943",
+      "score": 3.5,
+      "type": "Unknown",
+      "country": "PK"
+    },
+    {
+      "ip": "111.119.162.248:10950",
+      "score": 3.5,
+      "type": "Unknown",
+      "country": "PK"
+    },
+    {
+      "ip": "116.104.52.124:1068",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "116.104.52.124:1107",
+      "score": 4,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "116.104.52.124:1110",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "116.104.52.124:1111",
+      "score": 3,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "116.104.52.124:1113",
+      "score": 4,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "116.104.52.59:1027",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "116.104.52.59:1041",
+      "score": 3,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "116.104.52.59:1060",
+      "score": 3.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "116.104.55.217:1052",
+      "score": 4,
+      "type": "Unknown",
+      "country": "VN"
+    },
+    {
+      "ip": "116.147.56.246:7890",
+      "score": 5,
+      "type": "Unknown",
+      "country": "CN"
+    },
+    {
+      "ip": "117.20.17.210:1080",
+      "score": 3,
+      "type": "Unknown",
+      "country": "PK"
+    },
+    {
+      "ip": "118.179.155.202:9090",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "BD"
+    },
+    {
+      "ip": "118.70.151.55:1080",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "VN"
+    },
+    {
+      "ip": "129.203.131.251:3128",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "129.203.131.251:8118",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "129.203.152.24:3128",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "129.203.152.24:9050",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "129.203.193.157:8118",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "129.203.193.157:9050",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "13.233.172.115:12298",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "13.233.172.115:20940",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "13.233.172.115:24183",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "13.233.172.115:3541",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "13.233.172.115:36557",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "13.233.172.115:38590",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "13.233.172.115:42153",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "13.233.172.115:42765",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "13.233.172.115:4496",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "13.233.172.115:5423",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "13.233.172.115:56277",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "13.233.172.115:56652",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "131.222.244.3:9999",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "137.131.46.178:7890",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "US"
+    },
+    {
+      "ip": "137.59.195.198:1080",
+      "score": 4,
+      "type": "Unknown",
+      "country": "PK"
+    },
+    {
+      "ip": "144.24.72.155:20202",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "KR"
+    },
+    {
+      "ip": "149.88.72.174:5555",
+      "score": 3.5,
+      "type": "Unknown",
+      "country": "GB"
+    },
+    {
+      "ip": "151.145.63.243:1080",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "CA"
+    },
+    {
+      "ip": "158.179.171.148:1080",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "KR"
+    },
+    {
+      "ip": "160.191.49.84:1080",
+      "score": 3.5,
+      "type": "Unknown",
+      "country": "ZZ"
+    },
+    {
+      "ip": "160.22.197.58:1080",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "ZZ"
+    },
+    {
+      "ip": "160.251.176.185:1080",
+      "score": 3,
+      "type": "Unknown",
+      "country": "JP"
+    },
+    {
+      "ip": "162.254.178.133:1080",
+      "score": 4,
+      "type": "Unknown",
+      "country": "CA"
+    },
+    {
+      "ip": "163.172.80.153:1080",
+      "score": 5,
+      "type": "Unknown",
+      "country": "FR"
+    },
+    {
+      "ip": "163.5.53.209:1080",
+      "score": 5,
+      "type": "Unknown",
+      "country": "FR"
+    },
+    {
+      "ip": "163.53.204.178:9813",
+      "score": 4,
+      "type": "Unknown",
+      "country": "IN"
+    },
+    {
+      "ip": "168.110.106.228:20202",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "US"
+    },
+    {
+      "ip": "168.110.39.149:3128",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "168.110.39.149:8118",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "168.110.58.62:8118",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "168.138.9.147:1080",
+      "score": 3,
+      "type": "Unknown",
+      "country": "AU"
+    },
+    {
+      "ip": "170.233.72.43:1080",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "GP"
+    },
+    {
+      "ip": "171.253.90.204:1028",
+      "score": 3,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "171.253.90.204:1043",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "171.253.90.204:1050",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "171.253.90.204:1055",
+      "score": 4,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "171.253.90.204:1058",
+      "score": 4,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "171.253.91.148:1026",
+      "score": 4,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "171.253.91.148:1055",
+      "score": 4,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "173.254.204.118:7890",
+      "score": 4,
+      "type": "Unknown",
+      "country": "US"
+    },
+    {
+      "ip": "177.3.207.6:80",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "BR"
+    },
+    {
+      "ip": "178.46.158.212:10801",
+      "score": 3,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "18.217.248.118:1453",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "18.217.248.118:29626",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "18.217.248.118:33446",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "18.217.248.118:4619",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "18.217.248.118:49676",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "18.217.248.118:57113",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "18.217.248.118:8050",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "18.217.248.118:8158",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "18.217.248.118:9445",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "182.18.83.37:7890",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "CN"
+    },
+    {
+      "ip": "183.60.148.6:20000",
+      "score": 4,
+      "type": "Unknown",
+      "country": "CN"
+    },
+    {
+      "ip": "184.181.217.210:4145",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "US"
+    },
+    {
+      "ip": "184.185.2.12:4145",
+      "score": 3,
+      "type": "Unknown",
+      "country": "US"
+    },
+    {
+      "ip": "188.127.224.164:2080",
+      "score": 5,
+      "type": "Unknown",
+      "country": "RU"
+    },
+    {
+      "ip": "188.132.150.241:1080",
+      "score": 4,
+      "type": "Unknown",
+      "country": "TR"
+    },
+    {
+      "ip": "188.17.153.86:11080",
+      "score": 4,
+      "type": "Unknown",
+      "country": "RU"
+    },
+    {
+      "ip": "194.9.233.171:1080",
+      "score": 3,
+      "type": "Unknown",
+      "country": "RU"
+    },
+    {
+      "ip": "2.110.43.58:1080",
+      "score": 4,
+      "type": "Unknown",
+      "country": "DK"
+    },
+    {
+      "ip": "202.142.153.220:1080",
+      "score": 3,
+      "type": "Unknown",
+      "country": "PK"
+    },
+    {
+      "ip": "203.189.153.170:1080",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "KH"
+    },
+    {
+      "ip": "203.99.63.97:1080",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "PK"
+    },
+    {
+      "ip": "204.194.54.68:1080",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "209.250.236.82:10805",
+      "score": 4,
+      "type": "Unknown",
+      "country": "DE"
+    },
+    {
+      "ip": "212.220.113.31:1080",
+      "score": 5,
+      "type": "Unknown",
+      "country": "RU"
+    },
+    {
+      "ip": "217.154.13.220:1080",
+      "score": 5,
+      "type": "Unknown",
+      "country": "GB"
+    },
+    {
+      "ip": "217.173.31.28:1080",
+      "score": 5,
+      "type": "Unknown",
+      "country": "RU"
+    },
+    {
+      "ip": "217.67.182.6:1080",
+      "score": 5,
+      "type": "Unknown",
+      "country": "RU"
+    },
+    {
+      "ip": "219.79.192.18:5001",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "HK"
+    },
+    {
+      "ip": "27.69.70.18:1054",
+      "score": 4,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "27.69.70.18:1099",
+      "score": 4,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "27.69.71.254:1039",
+      "score": 3,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "27.69.71.254:1060",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "27.69.71.254:1099",
+      "score": 4,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.134.245.77:1205",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.134.245.77:28173",
+      "score": 4,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.134.245.77:3118",
+      "score": 4,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.134.245.77:35143",
+      "score": 3.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.134.245.77:39076",
+      "score": 3.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.134.245.77:47173",
+      "score": 3.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.134.245.77:57240",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.134.245.77:59985",
+      "score": 3.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.134.245.77:6666",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.134.245.77:9226",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.21.156.147:10803",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.21.156.147:14612",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.21.156.147:19914",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.21.156.147:20303",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.21.156.147:22600",
+      "score": 4,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.21.156.147:2317",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.21.156.147:27919",
+      "score": 4,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.21.156.147:8000",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.21.156.147:8088",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.21.156.147:9933",
+      "score": 4,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.21.156.147:9934",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.21.247.154:17006",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.21.247.154:21358",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.21.247.154:3484",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.21.247.154:39122",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.21.247.154:3927",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.21.247.154:40012",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.21.247.154:54188",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.21.247.154:58826",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.21.247.154:8086",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.26.99.240:1080",
+      "score": 4,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.96.141.200:11320",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.96.141.200:17731",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.96.141.200:18006",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.96.141.200:21350",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.96.141.200:30914",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.96.141.200:31209",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.96.141.200:48500",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.96.141.200:49327",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.96.141.200:49547",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.96.141.200:55479",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.96.141.200:808",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.96.141.200:83",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "3.96.141.200:9147",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "35.43.246.3:11079",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "35.43.246.3:16700",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "35.43.246.3:17420",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "35.43.246.3:18785",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "35.43.246.3:30523",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "35.43.246.3:32383",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "35.43.246.3:3351",
       "score": 5,
       "type": "Unknown",
       "country": "XX"
     },
     {
       "ip": "35.43.246.3:48783",
-      "score": 5,
+      "score": 4.5,
       "type": "Unknown",
       "country": "XX"
     },
@@ -4933,25 +3181,25 @@
       "country": "XX"
     },
     {
+      "ip": "35.43.85.195:15554",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
       "ip": "35.43.85.195:2080",
       "score": 5,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "35.43.85.195:26006",
+      "ip": "35.43.85.195:21888",
       "score": 5,
       "type": "Unknown",
       "country": "XX"
     },
     {
       "ip": "35.43.85.195:27951",
-      "score": 5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "35.43.85.195:35772",
       "score": 5,
       "type": "Unknown",
       "country": "XX"
@@ -4981,7 +3229,7 @@
       "country": "XX"
     },
     {
-      "ip": "35.43.85.195:47023",
+      "ip": "35.43.85.195:5059",
       "score": 5,
       "type": "Unknown",
       "country": "XX"
@@ -4999,40 +3247,52 @@
       "country": "XX"
     },
     {
-      "ip": "37.237.228.113:1080",
-      "score": 3,
-      "type": "Residential",
-      "country": "IQ"
-    },
-    {
-      "ip": "38.147.162.108:1082",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "HK"
-    },
-    {
-      "ip": "42.112.14.230:1041",
-      "score": 3,
+      "ip": "35.43.85.195:57928",
+      "score": 5,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "42.112.14.230:1044",
+      "ip": "37.9.4.101:1088",
+      "score": 5,
+      "type": "Unknown",
+      "country": "RU"
+    },
+    {
+      "ip": "42.112.14.230:1042",
       "score": 4,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "42.112.14.230:1068",
-      "score": 3,
+      "ip": "42.112.14.230:1062",
+      "score": 4,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "42.112.14.230:1075",
+      "score": 4,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "42.112.14.230:1077",
+      "score": 4,
       "type": "Unknown",
       "country": "XX"
     },
     {
       "ip": "43.108.84.178:1080",
       "score": 4.5,
-      "type": "Corporate",
-      "country": "KR"
+      "type": "Unknown",
+      "country": "SG"
+    },
+    {
+      "ip": "43.131.25.228:9000",
+      "score": 3,
+      "type": "Unknown",
+      "country": "DE"
     },
     {
       "ip": "43.135.145.201:10808",
@@ -5041,99 +3301,69 @@
       "country": "US"
     },
     {
-      "ip": "43.252.238.252:69",
-      "score": 4,
+      "ip": "44.251.163.66:20603",
+      "score": 4.5,
       "type": "Unknown",
-      "country": "ID"
+      "country": "XX"
+    },
+    {
+      "ip": "44.251.163.66:21553",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "44.251.163.66:32497",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "44.251.163.66:3960",
+      "score": 4.5,
+      "type": "Unknown",
+      "country": "XX"
     },
     {
       "ip": "44.251.163.66:8888",
       "score": 4.5,
-      "type": "Corporate",
-      "country": "US"
-    },
-    {
-      "ip": "45.143.94.111:1080",
-      "score": 4,
-      "type": "Residential",
-      "country": "RU"
-    },
-    {
-      "ip": "45.169.106.140:1086",
-      "score": 4.5,
-      "type": "Residential",
-      "country": "AR"
+      "type": "Unknown",
+      "country": "XX"
     },
     {
       "ip": "45.6.13.4:1080",
       "score": 4,
-      "type": "Residential",
+      "type": "Unknown",
       "country": "BR"
     },
     {
-      "ip": "45.77.27.98:10801",
-      "score": 3,
-      "type": "Residential",
-      "country": "DE"
-    },
-    {
-      "ip": "45.77.27.98:10802",
-      "score": 3,
-      "type": "Residential",
-      "country": "NL"
-    },
-    {
-      "ip": "45.77.27.98:10805",
-      "score": 3,
-      "type": "Residential",
-      "country": "DE"
-    },
-    {
-      "ip": "46.235.83.76:1080",
-      "score": 3,
+      "ip": "46.241.57.29:1080",
+      "score": 4,
       "type": "Unknown",
-      "country": "KZ"
-    },
-    {
-      "ip": "46.39.16.132:1080",
-      "score": 3,
-      "type": "Residential",
       "country": "RU"
     },
     {
-      "ip": "47.238.204.144:1080",
-      "score": 3.5,
-      "type": "Corporate",
-      "country": "HK"
-    },
-    {
-      "ip": "47.245.165.201:1080",
-      "score": 5,
-      "type": "Corporate",
-      "country": "DE"
-    },
-    {
-      "ip": "5.253.28.239:1089",
+      "ip": "5.140.110.96:1080",
       "score": 4.5,
       "type": "Unknown",
-      "country": "US"
+      "country": "RU"
     },
     {
-      "ip": "5.255.97.22:1080",
-      "score": 4.5,
-      "type": "Corporate",
+      "ip": "5.255.117.250:1080",
+      "score": 5,
+      "type": "Unknown",
       "country": "NL"
     },
     {
-      "ip": "5.78.108.236:5555",
-      "score": 4.5,
+      "ip": "5.255.97.22:1080",
+      "score": 4,
       "type": "Unknown",
-      "country": "US"
+      "country": "NL"
     },
     {
       "ip": "5.78.181.0:9052",
       "score": 4.5,
-      "type": "Corporate",
+      "type": "Unknown",
       "country": "US"
     },
     {
@@ -5143,20 +3373,14 @@
       "country": "XX"
     },
     {
-      "ip": "54.117.6.131:19892",
+      "ip": "54.117.6.131:31137",
       "score": 4.5,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "54.117.6.131:31137",
-      "score": 4,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
       "ip": "54.117.6.131:31167",
-      "score": 3.5,
+      "score": 4.5,
       "type": "Unknown",
       "country": "XX"
     },
@@ -5168,54 +3392,36 @@
     },
     {
       "ip": "54.117.6.131:45079",
-      "score": 3,
+      "score": 4,
       "type": "Unknown",
       "country": "XX"
     },
     {
       "ip": "54.117.6.131:53002",
-      "score": 4,
+      "score": 4.5,
       "type": "Unknown",
       "country": "XX"
     },
     {
       "ip": "54.117.6.131:8274",
+      "score": 3.5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "58.187.97.254:1103",
       "score": 4.5,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "58.187.97.254:1075",
-      "score": 4,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "58.187.97.254:1077",
+      "ip": "58.187.97.254:1108",
       "score": 4.5,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "58.187.97.254:1115",
-      "score": 4,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "59.37.168.32:2000",
-      "score": 4,
-      "type": "Unknown",
-      "country": "CN"
-    },
-    {
-      "ip": "62.148.143.229:1080",
-      "score": 4,
-      "type": "Unknown",
-      "country": "RU"
-    },
-    {
-      "ip": "62.220.49.246:1080",
+      "ip": "62.183.30.20:1080",
       "score": 5,
       "type": "Unknown",
       "country": "RU"
@@ -5223,295 +3429,175 @@
     {
       "ip": "67.201.33.10:25283",
       "score": 4.5,
-      "type": "Residential",
-      "country": "US"
-    },
-    {
-      "ip": "68.104.184.104:1080",
-      "score": 4,
       "type": "Unknown",
       "country": "US"
-    },
-    {
-      "ip": "68.233.127.229:1080",
-      "score": 5,
-      "type": "Corporate",
-      "country": "CA"
     },
     {
       "ip": "72.195.34.58:4145",
-      "score": 4,
-      "type": "Residential",
+      "score": 4.5,
+      "type": "Unknown",
       "country": "US"
     },
     {
-      "ip": "78.109.137.53:1080",
-      "score": 4,
-      "type": "Residential",
-      "country": "RU"
-    },
-    {
-      "ip": "78.187.157.235:1080",
+      "ip": "72.56.104.252:9058",
       "score": 3,
       "type": "Unknown",
-      "country": "TR"
+      "country": "US"
     },
     {
-      "ip": "79.98.32.62:1080",
-      "score": 4,
-      "type": "Residential",
-      "country": "TR"
+      "ip": "78.80.149.106:1080",
+      "score": 3,
+      "type": "Unknown",
+      "country": "CZ"
     },
     {
-      "ip": "8.217.103.13:8443",
-      "score": 4.5,
-      "type": "Corporate",
-      "country": "HK"
+      "ip": "79.137.207.45:1080",
+      "score": 5,
+      "type": "Unknown",
+      "country": "DE"
+    },
+    {
+      "ip": "79.19.165.134:1080",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
     },
     {
       "ip": "8.218.41.24:8099",
-      "score": 4,
-      "type": "Corporate",
+      "score": 4.5,
+      "type": "Unknown",
       "country": "HK"
     },
     {
       "ip": "8.218.48.35:8099",
       "score": 4.5,
-      "type": "Corporate",
+      "type": "Unknown",
       "country": "HK"
     },
     {
-      "ip": "80.225.224.2:10808",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "SE"
-    },
-    {
-      "ip": "80.82.54.243:1080",
-      "score": 3,
-      "type": "Unknown",
-      "country": "RU"
-    },
-    {
-      "ip": "81.23.187.118:1080",
-      "score": 3,
-      "type": "Unknown",
-      "country": "RU"
-    },
-    {
-      "ip": "82.116.60.184:1080",
-      "score": 5,
-      "type": "Residential",
-      "country": "RU"
-    },
-    {
-      "ip": "82.196.69.34:1080",
-      "score": 3,
-      "type": "Unknown",
-      "country": "RU"
-    },
-    {
-      "ip": "83.221.222.194:1080",
+      "ip": "80.82.40.129:1080",
       "score": 5,
       "type": "Unknown",
       "country": "RU"
     },
     {
-      "ip": "83.237.11.138:1080",
-      "score": 5,
-      "type": "Mobile",
-      "country": "RU"
-    },
-    {
-      "ip": "83.69.2.36:1080",
-      "score": 5,
-      "type": "Unknown",
-      "country": "RU"
-    },
-    {
-      "ip": "84.42.63.113:1080",
-      "score": 4,
-      "type": "Unknown",
-      "country": "RU"
-    },
-    {
-      "ip": "85.192.62.79:1080",
-      "score": 4,
-      "type": "Residential",
-      "country": "RU"
-    },
-    {
-      "ip": "87.76.138.36:1080",
-      "score": 5,
-      "type": "Unknown",
-      "country": "UA"
-    },
-    {
-      "ip": "88.198.69.51:1080",
-      "score": 4,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "88.198.69.51:1081",
-      "score": 4.5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "88.198.69.51:1082",
-      "score": 5,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "88.198.69.51:1083",
-      "score": 4,
-      "type": "Unknown",
-      "country": "XX"
-    },
-    {
-      "ip": "88.198.69.51:1095",
-      "score": 5,
-      "type": "Corporate",
-      "country": "EE"
-    },
-    {
-      "ip": "88.84.204.217:1080",
-      "score": 5,
-      "type": "Residential",
-      "country": "RU"
-    },
-    {
-      "ip": "89.188.124.8:1080",
-      "score": 5,
-      "type": "Residential",
-      "country": "RU"
-    },
-    {
-      "ip": "90.188.20.181:1080",
-      "score": 3,
-      "type": "Residential",
-      "country": "RU"
-    },
-    {
-      "ip": "91.107.179.68:10809",
-      "score": 5,
-      "type": "Residential",
-      "country": "DE"
-    },
-    {
-      "ip": "91.144.9.134:1080",
-      "score": 5,
-      "type": "Residential",
-      "country": "SY"
-    },
-    {
-      "ip": "91.151.195.138:1080",
-      "score": 4,
-      "type": "Residential",
-      "country": "RU"
-    },
-    {
-      "ip": "91.225.109.154:1080",
-      "score": 5,
-      "type": "Residential",
-      "country": "UA"
-    },
-    {
-      "ip": "92.101.193.58:1080",
-      "score": 5,
-      "type": "Unknown",
-      "country": "RU"
-    },
-    {
-      "ip": "92.43.166.54:1080",
-      "score": 5,
-      "type": "Unknown",
-      "country": "RU"
-    },
-    {
-      "ip": "92.5.95.105:1080",
+      "ip": "81.168.83.208:1080",
       "score": 3.5,
       "type": "Unknown",
       "country": "GB"
     },
     {
-      "ip": "93.100.74.173:8088",
-      "score": 5,
+      "ip": "82.116.60.184:1080",
+      "score": 4,
       "type": "Unknown",
       "country": "RU"
     },
     {
-      "ip": "94.103.90.107:1080",
-      "score": 5,
+      "ip": "85.175.219.236:1080",
+      "score": 4.5,
       "type": "Unknown",
       "country": "RU"
     },
     {
-      "ip": "94.141.178.82:1088",
-      "score": 5,
-      "type": "Residential",
+      "ip": "85.30.222.99:2080",
+      "score": 4,
+      "type": "Unknown",
       "country": "RU"
     },
     {
-      "ip": "94.191.78.239:1080",
-      "score": 3.5,
-      "type": "Unknown",
-      "country": "CN"
-    },
-    {
-      "ip": "95.216.8.124:1080",
+      "ip": "87.249.245.96:1080",
       "score": 5,
       "type": "Unknown",
       "country": "XX"
     },
     {
-      "ip": "95.216.8.124:1081",
+      "ip": "88.198.69.51:1080",
       "score": 5,
-      "type": "Corporate",
-      "country": "EE"
+      "type": "Unknown",
+      "country": "XX"
     },
     {
-      "ip": "95.31.115.101:9150",
-      "score": 4.5,
+      "ip": "88.198.69.51:1081",
+      "score": 5,
+      "type": "Unknown",
+      "country": "XX"
+    },
+    {
+      "ip": "88.215.162.59:1080",
+      "score": 3.5,
       "type": "Unknown",
       "country": "RU"
     },
     {
-      "ip": "95.31.19.190:1080",
+      "ip": "90.154.61.187:1080",
+      "score": 5,
+      "type": "Unknown",
+      "country": "RU"
+    },
+    {
+      "ip": "91.107.179.68:10809",
+      "score": 5,
+      "type": "Unknown",
+      "country": "DE"
+    },
+    {
+      "ip": "91.151.195.138:1080",
+      "score": 4,
+      "type": "Unknown",
+      "country": "RU"
+    },
+    {
+      "ip": "91.208.42.2:7890",
       "score": 3,
       "type": "Unknown",
       "country": "RU"
     },
     {
-      "ip": "95.64.184.238:1080",
+      "ip": "91.225.109.154:1080",
       "score": 4,
-      "type": "Mobile",
-      "country": "RU"
+      "type": "Unknown",
+      "country": "UA"
     },
     {
-      "ip": "95.78.118.172:1080",
-      "score": 4,
+      "ip": "92.101.193.58:1080",
+      "score": 3,
       "type": "Unknown",
       "country": "RU"
     },
     {
-      "ip": "95.83.152.62:1080",
-      "score": 3.5,
-      "type": "Residential",
+      "ip": "94.19.13.170:1080",
+      "score": 3,
+      "type": "Unknown",
       "country": "RU"
     },
     {
-      "ip": "95.83.154.186:1080",
+      "ip": "95.163.226.177:1080",
       "score": 5,
-      "type": "Residential",
+      "type": "Unknown",
+      "country": "RU"
+    },
+    {
+      "ip": "95.31.181.126:1080",
+      "score": 3,
+      "type": "Unknown",
+      "country": "RU"
+    },
+    {
+      "ip": "95.31.52.151:1080",
+      "score": 3,
+      "type": "Unknown",
+      "country": "RU"
+    },
+    {
+      "ip": "95.64.176.90:1080",
+      "score": 3,
+      "type": "Unknown",
       "country": "RU"
     },
     {
       "ip": "98.170.57.249:4145",
       "score": 4.5,
-      "type": "Residential",
+      "type": "Unknown",
       "country": "US"
     }
   ]

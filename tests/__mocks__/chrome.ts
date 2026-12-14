@@ -14,7 +14,16 @@ const storageChangeListeners: StorageChangeListener[] = [];
 // Мок chrome.storage.local (без строгой типизации для совместимости)
 const mockLocalStorage = {
     get: jest.fn((keys?: unknown, callback?: (items: Record<string, unknown>) => void) => {
-        const keysArray = typeof keys === 'string' ? [keys] : Array.isArray(keys) ? keys : Object.keys(keys || {});
+        let keysArray: string[];
+        if (keys === null || keys === undefined) {
+            keysArray = Object.keys(localStorageData);
+        } else if (typeof keys === 'string') {
+            keysArray = [keys];
+        } else if (Array.isArray(keys)) {
+            keysArray = keys;
+        } else {
+            keysArray = Object.keys(keys);
+        }
         const result: Record<string, unknown> = {};
         keysArray.forEach((key: string) => {
             if (key in localStorageData) {
@@ -76,7 +85,16 @@ const mockLocalStorage = {
 // Мок chrome.storage.sync (без строгой типизации для совместимости)
 const mockSyncStorage = {
     get: jest.fn((keys?: unknown, callback?: (items: Record<string, unknown>) => void) => {
-        const keysArray = typeof keys === 'string' ? [keys] : Array.isArray(keys) ? keys : Object.keys(keys || {});
+        let keysArray: string[];
+        if (keys === null || keys === undefined) {
+            keysArray = Object.keys(syncStorageData);
+        } else if (typeof keys === 'string') {
+            keysArray = [keys];
+        } else if (Array.isArray(keys)) {
+            keysArray = keys;
+        } else {
+            keysArray = Object.keys(keys);
+        }
         const result: Record<string, unknown> = {};
         keysArray.forEach((key: string) => {
             if (key in syncStorageData) {

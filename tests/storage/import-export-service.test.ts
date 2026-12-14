@@ -26,6 +26,10 @@ let MockSettingsRepository: {
     setProxyByDefault: jest.Mock;
     getProxyCheckEnabled: jest.Mock;
     setProxyCheckEnabled: jest.Mock;
+    getProxyCheckSite: jest.Mock;
+    setProxyCheckSite: jest.Mock;
+    getProxyCheckCustomUrl: jest.Mock;
+    setProxyCheckCustomUrl: jest.Mock;
     getPublicProxyAutoCheckEnabled: jest.Mock;
     setPublicProxyAutoCheckEnabled: jest.Mock;
 };
@@ -65,6 +69,10 @@ describe('ImportExportService', () => {
             setProxyByDefault: jest.fn().mockResolvedValue(undefined),
             getProxyCheckEnabled: jest.fn().mockResolvedValue(true),
             setProxyCheckEnabled: jest.fn().mockResolvedValue(undefined),
+            getProxyCheckSite: jest.fn().mockResolvedValue('example'),
+            setProxyCheckSite: jest.fn().mockResolvedValue(undefined),
+            getProxyCheckCustomUrl: jest.fn().mockResolvedValue(''),
+            setProxyCheckCustomUrl: jest.fn().mockResolvedValue(undefined),
             getPublicProxyAutoCheckEnabled: jest.fn().mockResolvedValue(true),
             setPublicProxyAutoCheckEnabled: jest.fn().mockResolvedValue(undefined),
         };
@@ -842,6 +850,100 @@ describe('ImportExportService', () => {
             // Данные всё равно применены
             expect(MockPresetRepository.setAll).toHaveBeenCalled();
             expect(MockProxyRepository.setAll).toHaveBeenCalled();
+        });
+    });
+
+    describe('check site import export', () => {
+        const makeService = () => new ImportExportServiceConstructor(
+            MockStorageBackend as any,
+            MockPresetRepository as any,
+            MockProxyRepository as any,
+            MockSettingsRepository as any
+        );
+
+        it('exports both proxyCheckSite and proxyCheckCustomUrl', async () => {
+            MockSettingsRepository.getProxyCheckSite.mockResolvedValue('chatgpt');
+            MockSettingsRepository.getProxyCheckCustomUrl.mockResolvedValue('https://check.example.com/health');
+
+            const result = await makeService().exportAll();
+
+            expect(result.data.proxyCheckSite).toBe('chatgpt');
+            expect(result.data.proxyCheckCustomUrl).toBe('https://check.example.com/health');
+        });
+
+        it('replace import with chatgpt writes chatgpt', async () => {
+            const exportData = createValidExportData();
+            (exportData.data as any).proxyCheckSite = 'chatgpt';
+
+            await makeService().importAll(exportData, 'replace');
+
+            expect(MockSettingsRepository.setProxyCheckSite).toHaveBeenCalledWith('chatgpt');
+        });
+
+        it('unknown site id warns and falls back to example, presets still imported', async () => {
+            const exportData = createValidExportData();
+            (exportData.data as any).proxyCheckSite = 'unknown-site';
+
+            const validation = makeService().validateImportData(JSON.stringify(exportData));
+
+            expect(validation.valid).toBe(true);
+            expect(validation.warnings).toContain('unknownCheckSite');
+
+            await makeService().importAll(validation.data as ExportData, 'replace');
+
+            expect(MockSettingsRepository.setProxyCheckSite).toHaveBeenCalledWith('example');
+            expect(MockPresetRepository.setAll).toHaveBeenCalledWith(exportData.data.presets);
+        });
+
+        it('custom site without address falls back to example', async () => {
+            const exportData = createValidExportData();
+            (exportData.data as any).proxyCheckSite = 'custom';
+            delete (exportData.data as any).proxyCheckCustomUrl;
+
+            await makeService().importAll(exportData, 'replace');
+
+            expect(MockSettingsRepository.setProxyCheckSite).toHaveBeenCalledWith('example');
+            expect(MockSettingsRepository.setProxyCheckCustomUrl).not.toHaveBeenCalled();
+        });
+
+        it('invalid custom url warns and keeps current address', async () => {
+            const exportData = createValidExportData();
+            (exportData.data as any).proxyCheckSite = 'youtube';
+            (exportData.data as any).proxyCheckCustomUrl = 'http://insecure.example.com/';
+
+            const validation = makeService().validateImportData(JSON.stringify(exportData));
+
+            expect(validation.valid).toBe(true);
+            expect(validation.warnings).toContain('invalidCheckSiteCustomUrl');
+
+            await makeService().importAll(validation.data as ExportData, 'replace');
+
+            expect(MockSettingsRepository.setProxyCheckSite).toHaveBeenCalledWith('youtube');
+            expect(MockSettingsRepository.setProxyCheckCustomUrl).not.toHaveBeenCalled();
+        });
+
+        it('missing fields keep current settings untouched', async () => {
+            const exportData = createValidExportData();
+            delete (exportData.data as any).proxyCheckSite;
+            delete (exportData.data as any).proxyCheckCustomUrl;
+
+            await makeService().importAll(exportData, 'replace');
+
+            expect(MockSettingsRepository.setProxyCheckSite).not.toHaveBeenCalled();
+            expect(MockSettingsRepository.setProxyCheckCustomUrl).not.toHaveBeenCalled();
+        });
+
+        it('merge mode does not change the check site setting', async () => {
+            const exportData = createValidExportData();
+            (exportData.data as any).proxyCheckSite = 'chatgpt';
+            (exportData.data as any).proxyCheckCustomUrl = 'https://check.example.com/health';
+            MockPresetRepository.getAll.mockResolvedValue([]);
+            MockProxyRepository.getAll.mockResolvedValue([]);
+
+            await makeService().importAll(exportData, 'merge');
+
+            expect(MockSettingsRepository.setProxyCheckSite).not.toHaveBeenCalled();
+            expect(MockSettingsRepository.setProxyCheckCustomUrl).not.toHaveBeenCalled();
         });
     });
 });

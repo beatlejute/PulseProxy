@@ -662,6 +662,26 @@
     "message": "Убрано из-за гео-блока: $1",
     "description": "Public pool geo removed message"
   },
+  "labelCheckSite": {
+    "message": "Сайт проверки прокси",
+    "description": "Сайт для проверки прокси"
+  },
+  "checkSiteCustom": {
+    "message": "Свой адрес",
+    "description": "Пользовательский адрес проверки"
+  },
+  "checkSiteCustomPlaceholder": {
+    "message": "https://example.org/",
+    "description": "Заглушка для пользовательского URL"
+  },
+  "checkSiteCustomHint": {
+    "message": "Укажите адрес, который вы не открываете во вкладках: на время проверки он идёт через проверяемый прокси",
+    "description": "Подсказка для пользовательского адреса"
+  },
+  "checkSiteInvalid": {
+    "message": "Укажите https-адрес публичного сайта",
+    "description": "Ошибка при неверном URL"
+  },
   "publicPoolGeoRestore": {
     "message": "Вернуть убранные",
     "description": "Public pool geo restore message"

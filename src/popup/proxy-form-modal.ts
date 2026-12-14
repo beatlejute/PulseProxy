@@ -8,6 +8,7 @@ import { ModalHelper } from './modal-helper';
 import { showAlert, showConfirm } from './dialog';
 import { trackEvent, buildAffiliateUrl } from '../shared/analytics';
 import { parseProxyString } from '../shared/proxy-parser';
+import { resolveCheckSite } from '../shared/check-site';
 
 export async function checkProxyBeforeAdd(
     type: ProxyType,
@@ -20,12 +21,17 @@ export async function checkProxyBeforeAdd(
         action: 'checkProxy',
         proxy: { type, host, port, username, password },
     });
+    const checkSite = resolveCheckSite(
+        await Storage.getProxyCheckSite(),
+        await Storage.getProxyCheckCustomUrl()
+    );
 
     if (result === 'ok') {
         await trackEvent('proxy_test_success', {
             proxy_type: type,
             latency_ms: 0,
-            test_url: `${type}://${host}:${port}`
+            test_url: `${type}://${host}:${port}`,
+            check_site: checkSite.siteId
         });
         return true;
     }
@@ -33,7 +39,8 @@ export async function checkProxyBeforeAdd(
     await trackEvent('proxy_test_failure', {
         proxy_type: type,
         test_url: `${type}://${host}:${port}`,
-        error: result
+        error: result,
+        check_site: checkSite.siteId
     });
 
     const affiliateUrl = buildAffiliateUrl(RemoteConfig.referralLink, 'proxy_check_warning');

@@ -27,7 +27,7 @@ export const ProxyState = {
 } as const satisfies Record<string, ProxyStateType>;
 
 // Ключи для синхронизируемых данных (chrome.storage.sync)
-export const SYNC_STORAGE_KEYS = ['presets', 'proxies', 'theme', 'language', 'syncEnabled', 'proxyByDefault', 'proxyCheckEnabled'] as const;
+export const SYNC_STORAGE_KEYS = ['presets', 'proxies', 'theme', 'language', 'syncEnabled', 'proxyByDefault', 'proxyCheckEnabled', 'proxyCheckSite', 'proxyCheckCustomUrl'] as const;
 
 // Ключи для локальных данных (chrome.storage.local)
 export const LOCAL_STORAGE_KEYS = ['currentState', 'targetState', 'migrationCompleted', 'errorProxy', 'publicProxiesWarningDismissed', 'publicProxiesFiltersCollapsed', 'publicProxyCheckResults', 'publicProxyCatalog', 'publicPoolGeoExclusions', 'publicPoolGeoSites'] as const;
@@ -47,6 +47,8 @@ export const StorageKeys = {
     MIGRATION_COMPLETED: 'migrationCompleted',
     PROXY_BY_DEFAULT: 'proxyByDefault',
     PROXY_CHECK_ENABLED: 'proxyCheckEnabled',
+    PROXY_CHECK_SITE: 'proxyCheckSite',
+    PROXY_CHECK_CUSTOM_URL: 'proxyCheckCustomUrl',
     ERROR_PROXY: 'errorProxy',
     PUBLIC_PROXIES_WARNING_DISMISSED: 'publicProxiesWarningDismissed',
     PUBLIC_PROXIES_FILTERS_COLLAPSED: 'publicProxiesFiltersCollapsed',
@@ -57,6 +59,17 @@ export const StorageKeys = {
     // Серии блокировок по сайтам: машинно-специфичны, в SYNC_STORAGE_KEYS не попадают
     PUBLIC_POOL_GEO_SITES: 'publicPoolGeoSites',
 } as const;
+
+export const PROXY_CHECK_SITE_IDS = ['example', 'youtube', 'telegram', 'instagram', 'chatgpt', 'claude', 'discord', 'x', 'facebook', 'netflix', 'linkedin', 'custom'] as const;
+
+export const CheckSiteConfig = {
+    STEP2_TIMEOUT_MS: 8000,
+    STEP2_BUDGET_MS: 120000,
+    SITE_UNREACHABLE_MIN: 3,
+    CHECK_RESULTS_KEY_PREFIX: 'publicProxyCheckResults:' as const,
+    CACHE_TTL_MS: 24 * 60 * 60 * 1000,
+    RECHECK_INTERVAL_MS: 15 * 60 * 1000,
+};
 
 // Фоновая проверка публичных прокси
 export const PublicProxyCheckConfig = {

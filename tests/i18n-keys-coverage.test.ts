@@ -311,3 +311,51 @@ describe('i18n keys coverage - public pool preset', () => {
         });
     });
 });
+
+describe('i18n keys coverage - check site', () => {
+    const LOCALES_DIR = join(__dirname, '..', '_locales');
+    const REQUIRED_KEYS = [
+        'labelCheckSite',
+        'checkSiteCustom',
+        'checkSiteCustomPlaceholder',
+        'checkSiteCustomHint',
+        'checkSiteInvalid',
+    ];
+
+    const EXPECTED_RU = {
+        labelCheckSite: 'Сайт проверки прокси',
+        checkSiteCustom: 'Свой адрес',
+        checkSiteCustomPlaceholder: 'https://example.org/',
+        checkSiteCustomHint: 'Укажите адрес, который вы не открываете во вкладках: на время проверки он идёт через проверяемый прокси',
+        checkSiteInvalid: 'Укажите https-адрес публичного сайта',
+    };
+
+    it('should have all 5 check site keys in all locales with non-empty message', () => {
+        const locales = readdirSync(LOCALES_DIR);
+
+        locales.forEach((locale) => {
+            const messagesPath = join(LOCALES_DIR, locale, 'messages.json');
+            const content = readFileSync(messagesPath, 'utf-8');
+            const messages = JSON.parse(content);
+
+            REQUIRED_KEYS.forEach((key) => {
+                expect(messages[key]).toBeDefined();
+                expect(messages[key].message).toBeDefined();
+                expect(messages[key].message).not.toBe('');
+            });
+        });
+    });
+
+    it('should have correct Russian translations for check site keys', () => {
+        const ruPath = join(LOCALES_DIR, 'ru', 'messages.json');
+        const ruContent = readFileSync(ruPath, 'utf-8');
+        const ruMessages = JSON.parse(ruContent);
+
+        Object.entries(EXPECTED_RU).forEach(([key, expectedValue]) => {
+            expect(ruMessages[key].message).toBe(
+                expectedValue,
+                `Russian translation for "${key}" should be "${expectedValue}", got "${ruMessages[key].message}"`
+            );
+        });
+    });
+});

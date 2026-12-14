@@ -1,4 +1,5 @@
 import { mockHelpers } from '../setup';
+import { SYNC_STORAGE_KEYS } from '../../src/shared/constants';
 
 // Нужно импортировать Storage после setup, чтобы моки были активны
 // Используем динамический импорт для правильного порядка инициализации
@@ -357,6 +358,49 @@ describe('storage.ts - StorageService', () => {
                 
                 expect(chrome.storage.sync.get).toHaveBeenCalled();
             });
+        });
+    });
+
+    describe('check site setting', () => {
+        it('should default site to example when not set', async () => {
+            mockHelpers.setLocalStorageData({});
+
+            const site = await Storage.getProxyCheckSite();
+
+            expect(site).toBe('example');
+        });
+
+        it('should default custom url to empty string when not set', async () => {
+            mockHelpers.setLocalStorageData({});
+
+            const url = await Storage.getProxyCheckCustomUrl();
+
+            expect(url).toBe('');
+        });
+
+        it('should write and read back proxyCheckSite', async () => {
+            await Storage.setProxyCheckSite('youtube');
+
+            expect(mockHelpers.getLocalStorageData().proxyCheckSite).toBe('youtube');
+            expect(await Storage.getProxyCheckSite()).toBe('youtube');
+        });
+
+        it('should write and read back proxyCheckCustomUrl', async () => {
+            await Storage.setProxyCheckCustomUrl('https://example.org/check');
+
+            expect(mockHelpers.getLocalStorageData().proxyCheckCustomUrl).toBe('https://example.org/check');
+            expect(await Storage.getProxyCheckCustomUrl()).toBe('https://example.org/check');
+        });
+
+        it('should read unknown site id as example', async () => {
+            mockHelpers.setLocalStorageData({ proxyCheckSite: 'unknown-site' });
+
+            expect(await Storage.getProxyCheckSite()).toBe('example');
+        });
+
+        it('should keep proxyCheckSite and proxyCheckCustomUrl in SYNC_STORAGE_KEYS', () => {
+            expect(SYNC_STORAGE_KEYS).toContain('proxyCheckSite');
+            expect(SYNC_STORAGE_KEYS).toContain('proxyCheckCustomUrl');
         });
     });
 

@@ -55,6 +55,64 @@ interface PoolReport {
 
 const EMPTY_OVERFLOW: OverflowMetrics = { right: -1, scrollWidth: -1, clientWidth: -1 };
 
+test.describe('e2e check site pool status', () => {
+    test('TC1: editor counts alive proxies from the preset site bucket', async () => {
+        const { context, popupUrl } = await launchExtension();
+        try {
+            const worker = context.serviceWorkers()[0];
+            await worker.evaluate(async () => {
+                const now = Date.now();
+                const proxies = [1, 2, 3].map(n => ({
+                    protocol: 'socks5', ip: `203.0.113.${n}`, port: 1080 + n,
+                    score: 4.5, connectionType: 'residential', country: 'US',
+                }));
+                const entries = proxies.map(p => [`${p.protocol}://${p.ip}:${p.port}`,
+                    { status: 'alive', checkedAt: now }]);
+                await chrome.storage.local.set({
+                    syncEnabled: false, language: 'en', targetState: 'disconnected',
+                    proxies: [],
+                    presets: [{
+                        id: 'pool-status', name: 'Pool status', domains: ['status-site.invalid'],
+                        enabled: true, isDefault: false, order: 0, proxyId: null,
+                        publicPool: { protocols: ['socks5'] }, createdAt: now, updatedAt: now,
+                    }],
+                    publicProxyCatalog: { fetchedAt: now, proxies },
+                    publicProxyCheckResults: Object.fromEntries(entries),
+                    // Шаг 2 записывает отметку step — без неё статус не считает alive
+                    // доказательством доступности сайта
+                    'publicProxyCheckResults:preset:status-site.invalid': Object.fromEntries(
+                        entries.map(([key, value], index) => [key,
+                            { ...(value as object), status: index === 2 ? 'dead' : 'alive', step: 2 }])
+                    ),
+                });
+            });
+            const page = await openPopup(context, popupUrl);
+            await page.keyboard.press('Escape');
+            await openPresetEditor(page);
+            const status = page.locator('.preset-pool-config .pool-status');
+            await expect(status).not.toHaveText('');
+            const statusText = await status.textContent();
+            const storage = await worker.evaluate(async () => chrome.storage.local.get([
+                'presets', 'publicProxyCatalog', 'publicProxyCheckResults',
+                'publicProxyCheckResults:preset:status-site.invalid',
+            ]));
+            const messages = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, '_locales/en/messages.json'), 'utf8'));
+            const expectedText = messages.publicPoolStatus.message.replace('$1', '3').replace('$2', '2');
+            fs.mkdirSync(REPORTS_DIR, { recursive: true });
+            fs.writeFileSync(path.join(REPORTS_DIR, 'check-site-pool-status.json'),
+                JSON.stringify({ tc1: { statusText, expectedText, storage } }, null, 2) + '\n');
+            expect.soft(storage.publicProxyCatalog.proxies).toHaveLength(3);
+            expect.soft(Object.values(storage.publicProxyCheckResults).map((r: any) => r.status))
+                .toEqual(['alive', 'alive', 'alive']);
+            expect.soft(Object.values(storage['publicProxyCheckResults:preset:status-site.invalid'])
+                .map((r: any) => r.status)).toEqual(['alive', 'alive', 'dead']);
+            expect(statusText).toBe(expectedText);
+        } finally {
+            await context.close();
+        }
+    });
+});
+
 const report: PoolReport = {
     initialProtocols: [],
     afterUncheckLast: [],

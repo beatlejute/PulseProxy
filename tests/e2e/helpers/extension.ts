@@ -9,7 +9,7 @@ const __dirname = path.dirname(__filename);
 
 export const EXTENSION_PATH = path.resolve(__dirname, '../../..');
 
-export async function launchExtension(): Promise<{
+export async function launchExtension(options: { ignoreCertificateErrors?: boolean } = {}): Promise<{
     context: BrowserContext;
     extensionId: string;
     popupUrl: string;
@@ -24,6 +24,8 @@ export async function launchExtension(): Promise<{
         args: [
             `--disable-extensions-except=${EXTENSION_PATH}`,
             `--load-extension=${EXTENSION_PATH}`,
+            // Opt-in for local HTTPS fixtures, including extension service-worker fetches.
+            ...(options.ignoreCertificateErrors ? ['--ignore-certificate-errors'] : []),
         ],
     });
 

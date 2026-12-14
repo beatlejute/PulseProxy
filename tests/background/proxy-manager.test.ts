@@ -454,7 +454,7 @@ describe('proxy-manager.ts - ProxyManagerService', () => {
                 expect(FindProxyForURL('https://conflict.com/', 'conflict.com')).toBe('DIRECT');
             }
         });
-        });
+});
     });
 
     describe('getRouteForUrl()', () => {
@@ -1644,7 +1644,7 @@ describe('proxy-manager.ts - ProxyManagerService', () => {
         });
     });
 
-    describe('generateCheckPacScript()', () => {
+    describe('check site PAC', () => {
         const TEST_PROXY = createProxy('1.2.3.4', 8080, 'http');
         const TEST_ID = 'test-uuid-123';
 
@@ -1707,6 +1707,108 @@ describe('proxy-manager.ts - ProxyManagerService', () => {
             const result = await (ProxyManager as any).generateCheckPacScript(TEST_PROXY, TEST_ID);
 
             expect(result).toContain(`url.indexOf("_pulse_check=${TEST_ID}") !== -1`);
+        });
+
+        it('keeps the default example PAC byte-for-byte compatible', async () => {
+            const result = await (ProxyManager as any).generateCheckPacScript(TEST_PROXY, TEST_ID);
+
+            expect(result).toBe(`
+            function FindProxyForURL(url, host) {
+                if (host === "example.com" && url.indexOf("_pulse_check=${TEST_ID}") !== -1) return "PROXY 1.2.3.4:8080";
+                return "DIRECT";
+            }
+        `);
+        });
+
+        it('uses the descriptor host for http-marker rules', async () => {
+            const descriptor = {
+                key: 'http-marker.test',
+                siteId: 'test',
+                url: 'http://http-marker.test/',
+                host: 'http-marker.test',
+                mode: 'http-marker',
+                failStatuses: [],
+            };
+
+            const pac = await (ProxyManager as any).generateCheckPacScript(TEST_PROXY, TEST_ID, descriptor);
+
+            expect(pac).toContain('host === "http-marker.test"');
+            expect(pac).toContain(`url.indexOf("_pulse_check=${TEST_ID}") !== -1`);
+        });
+
+        it('routes https-host checks only to the exact descriptor host', async () => {
+            const descriptor = {
+                key: 'test:check.test',
+                siteId: 'test',
+                url: 'https://check.test/path?query=1',
+                host: 'check.test',
+                mode: 'https-host',
+                failStatuses: [],
+            };
+            const pac = await (ProxyManager as any).generateCheckPacScript(TEST_PROXY, TEST_ID, descriptor);
+            const execPac = new Function(pac + '; return FindProxyForURL;');
+            const findProxyForURL = execPac() as (url: string, host: string) => string;
+
+            expect(pac).not.toContain('example.com');
+            expect(findProxyForURL('https://check.test/', 'check.test')).toBe('PROXY 1.2.3.4:8080');
+            expect(findProxyForURL('https://sub.check.test/', 'sub.check.test')).toBe('DIRECT');
+            expect(findProxyForURL('https://other.test/', 'other.test')).toBe('DIRECT');
+        });
+
+        it('rejects https-host batches with more than one entry', async () => {
+            const descriptor = {
+                key: 'test:check.test',
+                siteId: 'test',
+                url: 'https://check.test/',
+                host: 'check.test',
+                mode: 'https-host',
+                failStatuses: [],
+            };
+
+            const batch = [
+                { proxy: TEST_PROXY, testId: 'first' },
+                { proxy: TEST_PROXY, testId: 'second' },
+            ];
+
+            await expect((ProxyManager as any).generateBatchCheckPacScript(batch, descriptor))
+                .rejects.toThrow();
+        });
+
+        it('executes a youtubei.googleapis.com https-host rule without matching subdomains', async () => {
+            const descriptor = {
+                key: 'youtubei.googleapis.com',
+                siteId: 'youtube',
+                url: 'https://youtubei.googleapis.com/',
+                host: 'youtubei.googleapis.com',
+                mode: 'https-host',
+                failStatuses: [],
+            };
+            const pac = await (ProxyManager as any).generateCheckPacScript(TEST_PROXY, TEST_ID, descriptor);
+            const findProxyForURL = new Function(`${pac}; return FindProxyForURL;`)();
+
+            expect(findProxyForURL('https://youtubei.googleapis.com/', 'youtubei.googleapis.com'))
+                .toBe('PROXY 1.2.3.4:8080');
+            expect(findProxyForURL('https://www.youtubei.googleapis.com/', 'www.youtubei.googleapis.com'))
+                .toBe('DIRECT');
+        });
+
+        it('executes an https-host check rule against the generated PAC script', async () => {
+            const descriptor = {
+                key: 'youtubei.googleapis.com',
+                siteId: 'youtube',
+                url: 'https://youtubei.googleapis.com/',
+                host: 'youtubei.googleapis.com',
+                mode: 'https-host',
+                failStatuses: [],
+            };
+
+            const pac = await (ProxyManager as any).generateCheckPacScript(TEST_PROXY, TEST_ID, descriptor);
+            const execPac = new Function(`${pac}; return FindProxyForURL;`);
+            const findProxyForURL = execPac() as (url: string, host: string) => string;
+
+            expect(pac).toContain('host === "youtubei.googleapis.com"');
+            expect(findProxyForURL('https://youtubei.googleapis.com/', 'youtubei.googleapis.com'))
+                .toBe('PROXY 1.2.3.4:8080');
         });
 
         describe('TC 5: proxy string format per proxy type', () => {
@@ -2344,6 +2446,97 @@ describe('proxy-manager.ts - ProxyManagerService', () => {
             } else {
                 expect((chrome.proxy.settings.set as jest.Mock).mock.calls.length).toBe(0);
             }
+        });
+    });
+
+    describe('pool PAC by preset site', () => {
+        const catalog = [
+            { protocol: 'socks5', ip: '1.2.3.4', port: 1080, score: 5, connectionType: 'residential', country: 'US' },
+            { protocol: 'socks5', ip: '2.3.4.5', port: 1080, score: 4, connectionType: 'residential', country: 'US' },
+        ];
+        const poolPreset = (domain: string, id = domain) => ({
+            ...createPreset([domain], true, false, id),
+            publicPool: { protocols: ['socks5' as const] },
+        });
+        const dead = () => ({ status: 'dead', checkedAt: Date.now(), step: 2 });
+        const chainFor = async (domain = 'pool.example.com') => {
+            const pac = await (ProxyManager as any).generatePacScript();
+            const findProxyForURL = new Function(`${pac}; return FindProxyForURL;`)();
+            return findProxyForURL(`https://${domain}/`, domain) as string;
+        };
+
+        beforeEach(() => {
+            mockHelpers.setLocalStorageData({
+                migrationCompleted: true,
+                proxyByDefault: false,
+                proxies: [],
+                presets: [poolPreset('pool.example.com'), poolPreset('other.example.com')],
+                publicProxyCatalog: { fetchedAt: Date.now(), proxies: catalog },
+                publicProxyCheckResults: {},
+            });
+        });
+
+        it('excludes a saved dead proxy only from its own preset site chain', async () => {
+            mockHelpers.setLocalStorageData({
+                'publicProxyCheckResults:preset:pool.example.com': { 'socks5://1.2.3.4:1080': dead() },
+            });
+            expect(await chainFor()).toBe('SOCKS5 2.3.4.5:1080');
+            expect(await chainFor('other.example.com')).toContain('SOCKS5 1.2.3.4:1080');
+        });
+
+        it('excludes step-one dead proxies even with an empty preset bucket', async () => {
+            mockHelpers.setLocalStorageData({
+                publicProxyCheckResults: { 'socks5://1.2.3.4:1080': { status: 'dead', checkedAt: Date.now() } },
+            });
+            expect(await chainFor()).toBe('SOCKS5 2.3.4.5:1080');
+        });
+
+        it('keeps proxies without results for an inconclusive site check', async () => {
+            const chain = await chainFor();
+            expect(chain).toContain('SOCKS5 1.2.3.4:1080');
+            expect(chain).toContain('SOCKS5 2.3.4.5:1080');
+        });
+
+        it('preserves the last step-one candidate without reviving a step-one dead proxy', async () => {
+            mockHelpers.setLocalStorageData({
+                publicProxyCheckResults: { 'socks5://1.2.3.4:1080': { status: 'dead', checkedAt: Date.now() } },
+                'publicProxyCheckResults:preset:pool.example.com': { 'socks5://2.3.4.5:1080': dead() },
+            });
+            expect(await chainFor()).toBe('SOCKS5 2.3.4.5:1080');
+        });
+
+        it('keeps a deterministic last member if all two site results are dead', async () => {
+            mockHelpers.setLocalStorageData({
+                'publicProxyCheckResults:preset:pool.example.com': {
+                    'socks5://1.2.3.4:1080': dead(),
+                    'socks5://2.3.4.5:1080': dead(),
+                },
+            });
+            expect(await chainFor()).toBe('SOCKS5 1.2.3.4:1080');
+        });
+
+        it('ignores expired step-two dead results', async () => {
+            mockHelpers.setLocalStorageData({
+                'publicProxyCheckResults:preset:pool.example.com': {
+                    'socks5://1.2.3.4:1080': { ...dead(), checkedAt: Date.now() - 16 * 60 * 1000 },
+                },
+            });
+            expect(await chainFor()).toContain('SOCKS5 1.2.3.4:1080');
+        });
+
+        it('rebuilds cached PAC and route members when a preset bucket changes', async () => {
+            await ProxyManager.enable();
+            expect(ProxyManager.getRouteForUrl('https://pool.example.com/')?.poolSize).toBe(2);
+            mockHelpers.setLocalStorageData({
+                'publicProxyCheckResults:preset:pool.example.com': { 'socks5://1.2.3.4:1080': dead() },
+            });
+            await ProxyManager.enable();
+            const calls = (chrome.proxy.settings.set as jest.Mock).mock.calls;
+            const pac = calls[calls.length - 1][0].value.pacScript.data;
+            const findProxyForURL = new Function(`${pac}; return FindProxyForURL;`)();
+            expect(findProxyForURL('https://pool.example.com/', 'pool.example.com')).toBe('SOCKS5 2.3.4.5:1080');
+            expect(ProxyManager.getRouteForUrl('https://pool.example.com/')?.poolMembers?.map(m => m.key))
+                .toEqual(['socks5://2.3.4.5:1080']);
         });
     });
 

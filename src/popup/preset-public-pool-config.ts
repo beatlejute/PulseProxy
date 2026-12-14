@@ -1,10 +1,11 @@
 import { I18n } from '../shared/i18n';
-import { I18nKey, Preset, ProxyType, PublicPoolConfig, NormalizedPublicProxy } from '../types';
+import { I18nKey, Preset, ProxyType, PublicPoolConfig, NormalizedPublicProxy, PublicProxyCheckResults } from '../types';
 import { createElementFromTemplate } from './safe-dom';
 import { PublicProxyCatalog } from '../shared/public-proxy-catalog';
 import { Storage } from '../shared/storage';
 import { poolMemberKey, resolvePoolMembers } from '../shared/public-pool';
-import { GeoBlockConfig } from '../shared/constants';
+import { presetCheckSite } from '../shared/check-site';
+import { CheckSiteConfig, GeoBlockConfig } from '../shared/constants';
 import { countryCodeToFlag, getConnectionTypeLabel } from './public-proxies-modal';
 
 // Константы для типов прокси
@@ -138,6 +139,7 @@ export async function createPublicPoolConfigBlock(
         className: 'pool-status'
     });
     container.appendChild(status);
+    const checkSite = presetCheckSite(preset.domains || []);
 
     // Строка с числом убранных по гео-блоку прокси и кнопкой возврата
     const geoRemoved = createElementFromTemplate<HTMLDivElement>('div', {
@@ -175,9 +177,20 @@ export async function createPublicPoolConfigBlock(
             status.classList.add('pool-status--empty');
             return;
         }
-        const aliveCount = members.filter(
-            member => results[poolMemberKey(member)]?.status === 'alive'
-        ).length;
+        // Считать живых по корзине сайта пресета (presetCheckSite) и не мёртвых в example
+        const exampleResults = await Storage.getCheckResultsBySite('example');
+        const siteResults = checkSite
+            ? await Storage.getCheckResultsBySite(checkSite.key)
+            : exampleResults;
+        const aliveCount = members.filter((member) => {
+            const key = poolMemberKey(member);
+            const siteEntry = siteResults[key];
+            const exampleStatus = exampleResults[key]?.status;
+            if (siteEntry?.status !== 'alive' || exampleStatus === 'dead') return false;
+            // Положительный шаг 2 — единственное доказательство доступности сайта:
+            // результат шага 1 без отметки жив и для example, но о сайте не говорит.
+            return checkSite === null || siteEntry.step === 2;
+        }).length;
         status.textContent = I18n.getMessage('publicPoolStatus', [
             String(members.length),
             String(aliveCount),
@@ -225,7 +238,9 @@ export async function createPublicPoolConfigBlock(
     // отписка, когда блок вынут из DOM (как isAlive в модалке публичных прокси)
     const unsubscribe = Storage.onChange((changes) => {
         const poolTouched =
-            'publicProxyCheckResults' in changes || 'publicProxyCatalog' in changes;
+            'publicProxyCheckResults' in changes ||
+            'publicProxyCatalog' in changes ||
+            (checkSite !== null && `${CheckSiteConfig.CHECK_RESULTS_KEY_PREFIX}${checkSite.key}` in changes);
         const geoTouched =
             'publicPoolGeoExclusions' in changes || 'publicPoolGeoSites' in changes;
         if (!poolTouched && !geoTouched) return;

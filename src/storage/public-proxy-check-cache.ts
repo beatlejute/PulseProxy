@@ -1,5 +1,5 @@
 import { PublicProxyCheckResults } from '../types';
-import { PublicProxyCheckConfig } from '../shared/constants';
+import { PublicProxyCheckConfig, CheckSiteConfig } from '../shared/constants';
 
 // Ключ кеша результата проверки публичного прокси
 export function publicProxyCacheKey(proxy: { protocol: string; ip: string; port: number }): string {
@@ -16,7 +16,9 @@ export function pruneCheckResults(
     for (const [key, entry] of Object.entries(results)) {
         if (!entry || typeof entry.checkedAt !== 'number') continue;
         if (entry.status !== 'alive' && entry.status !== 'dead') continue;
-        if (now - entry.checkedAt >= ttlMs) continue;
+        const isDeadStep2 = entry.status === 'dead' && (entry as { step?: number }).step === 2;
+        const effectiveTtl = isDeadStep2 ? CheckSiteConfig.RECHECK_INTERVAL_MS : ttlMs;
+        if (now - entry.checkedAt >= effectiveTtl) continue;
         fresh[key] = entry;
     }
     return fresh;

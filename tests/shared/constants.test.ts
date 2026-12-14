@@ -73,7 +73,6 @@ describe('constants.ts', () => {
             expect(Object.keys(ProxyState)).toHaveLength(4);
         });
     });
-
     describe('SYNC_STORAGE_KEYS', () => {
         it('should contain expected keys', () => {
             expect(SYNC_STORAGE_KEYS).toContain('presets');
@@ -85,9 +84,10 @@ describe('constants.ts', () => {
             expect(SYNC_STORAGE_KEYS).toContain('proxyCheckEnabled');
         });
 
-        it('should have 7 keys', () => {
-            expect(SYNC_STORAGE_KEYS).toHaveLength(7);
+        it('should have 9 keys', () => {
+            expect(SYNC_STORAGE_KEYS).toHaveLength(9);
         });
+
     });
 
     describe('LOCAL_STORAGE_KEYS', () => {
@@ -135,9 +135,10 @@ describe('constants.ts', () => {
             expect(StorageKeys.PUBLIC_POOL_GEO_SITES).toBe('publicPoolGeoSites');
         });
 
-        it('should have 17 keys', () => {
-            expect(Object.keys(StorageKeys)).toHaveLength(17);
+        it('should have 19 keys', () => {
+            expect(Object.keys(StorageKeys)).toHaveLength(19);
         });
+
     });
 
     describe('IconPaths', () => {

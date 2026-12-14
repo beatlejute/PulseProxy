@@ -2,6 +2,7 @@ import { handleGeoBlockResponse, handleGeoBlockRedirect } from '../../src/backgr
 import { setMark, clearMarkIfNotMatching } from '../../src/background/geo-block-marks';
 import { ProxyManager } from '../../src/background/proxy-manager';
 import { IconManager } from '../../src/background/icon-manager';
+import { openWindow, closeWindow, getWindowHosts, CHECK_WINDOW_GRACE_MS } from '../../src/background/check-window';
 
 jest.mock('../../src/background/geo-block-marks');
 jest.mock('../../src/background/proxy-manager');
@@ -490,6 +491,165 @@ describe('geo-block-handler', () => {
             await jest.runAllTimersAsync();
 
             expect(mockStorage.addPresetGeoExclusion).toHaveBeenCalledWith('preset1', 'member1', expect.any(Number));
+        });
+    });
+
+    describe('check window geo listeners', () => {
+        const ownRoute = { kind: 'own' as const, key: 'own-proxy' };
+        const poolRoute = {
+            kind: 'pool' as const,
+            presetId: 'preset1',
+            poolRule: 'rule1',
+            poolMembers: [{ key: 'member1', ip: '10.0.0.1', pac: 'SOCKS5 10.0.0.1:1080' }],
+        };
+
+        beforeEach(() => {
+            jest.clearAllMocks();
+            jest.useFakeTimers();
+            mockClassifyGeoBlock.mockReturnValue({ geoBlocked: true, code: 451 });
+            mockProxyManager.getRouteForUrl.mockReturnValue(ownRoute);
+        });
+
+        afterEach(() => {
+            for (const host of getWindowHosts()) {
+                closeWindow(host);
+            }
+            jest.runOnlyPendingTimers();
+            jest.useRealTimers();
+        });
+
+        it('check window: response for host in window — no mark, badge or route work', () => {
+            openWindow('api.openai.com');
+
+            const details = {
+                tabId: 30,
+                requestId: '30',
+                url: 'https://api.openai.com/v1/models',
+                type: 'xhr' as const,
+                statusCode: 403,
+                responseHeaders: [],
+            } as chrome.webRequest.OnResponseStartedDetails;
+
+            handleGeoBlockResponse(details);
+
+            expect(mockProxyManager.getRouteForUrl).not.toHaveBeenCalled();
+            expect(mockSetMark).not.toHaveBeenCalled();
+            expect(mockClearMarkIfNotMatching).not.toHaveBeenCalled();
+            expect(mockIconManager.setTabProxyBadge).not.toHaveBeenCalled();
+        });
+
+        it('check window: redirect for host in window — skipped', () => {
+            openWindow('api.anthropic.com');
+
+            const details = {
+                tabId: 31,
+                requestId: '31',
+                url: 'https://api.anthropic.com/v1/models',
+                type: 'main_frame' as const,
+                statusCode: 302,
+                redirectUrl: 'https://api.anthropic.com/blocked',
+            } as chrome.webRequest.OnBeforeRedirectDetails;
+
+            handleGeoBlockRedirect(details);
+
+            expect(mockProxyManager.getRouteForUrl).not.toHaveBeenCalled();
+            expect(mockSetMark).not.toHaveBeenCalled();
+            expect(mockIconManager.setTabProxyBadge).not.toHaveBeenCalled();
+        });
+
+        it('check window: response with check marker — skipped without open window', () => {
+            const details = {
+                tabId: 32,
+                requestId: '32',
+                url: 'http://example.com/?_pulse_check=abc123',
+                type: 'xhr' as const,
+                statusCode: 200,
+                responseHeaders: [],
+            } as chrome.webRequest.OnResponseStartedDetails;
+
+            handleGeoBlockResponse(details);
+
+            expect(mockProxyManager.getRouteForUrl).not.toHaveBeenCalled();
+            expect(mockSetMark).not.toHaveBeenCalled();
+        });
+
+        it('check window: redirect with check marker — skipped', () => {
+            const details = {
+                tabId: 33,
+                requestId: '33',
+                url: 'http://example.com/?_pulse_check=abc123',
+                type: 'main_frame' as const,
+                statusCode: 302,
+                redirectUrl: 'http://example.com/next',
+            } as chrome.webRequest.OnBeforeRedirectDetails;
+
+            handleGeoBlockRedirect(details);
+
+            expect(mockProxyManager.getRouteForUrl).not.toHaveBeenCalled();
+        });
+
+        it('check window: pool host in window — no exclusion, series or reload', () => {
+            mockProxyManager.getRouteForUrl.mockReturnValue(poolRoute as any);
+            openWindow('api.openai.com');
+
+            const details = {
+                tabId: 34,
+                requestId: '34',
+                url: 'https://api.openai.com/v1/models',
+                type: 'main_frame' as const,
+                method: 'GET' as const,
+                statusCode: 451,
+                responseHeaders: [],
+                ip: '10.0.0.1',
+            } as chrome.webRequest.OnResponseStartedDetails;
+
+            handleGeoBlockResponse(details);
+
+            expect(mockStorage.addPresetGeoExclusion).not.toHaveBeenCalled();
+            expect(mockStorage.incrementPresetGeoSite).not.toHaveBeenCalled();
+            expect(mockStorage.getPresetGeoSite).not.toHaveBeenCalled();
+            expect(mockProxyManager.refreshIfConnected).not.toHaveBeenCalled();
+            expect((global.chrome as any).tabs.reload).not.toHaveBeenCalled();
+        });
+
+        it('check window: after grace expires — PLAN-020 behaviour restored', () => {
+            openWindow('api.openai.com');
+            closeWindow('api.openai.com');
+            jest.advanceTimersByTime(CHECK_WINDOW_GRACE_MS + 1);
+
+            const details = {
+                tabId: 35,
+                requestId: '35',
+                url: 'https://api.openai.com/v1/models',
+                type: 'main_frame' as const,
+                statusCode: 451,
+                responseHeaders: [],
+            } as chrome.webRequest.OnResponseStartedDetails;
+
+            handleGeoBlockResponse(details);
+
+            expect(mockSetMark).toHaveBeenCalledWith(35, '35', 'api.openai.com');
+            expect(mockIconManager.setTabProxyBadge).toHaveBeenCalledWith(35, ownRoute, false, true);
+        });
+
+        it('check window: redirect after grace expires — PLAN-020 behaviour restored', () => {
+            openWindow('api.anthropic.com');
+            closeWindow('api.anthropic.com');
+            jest.advanceTimersByTime(CHECK_WINDOW_GRACE_MS + 1);
+
+            const details = {
+                tabId: 36,
+                requestId: '36',
+                url: 'https://api.anthropic.com/v1/models',
+                type: 'main_frame' as const,
+                statusCode: 302,
+                redirectUrl: 'https://api.anthropic.com/app-unavailable-in-region',
+            } as chrome.webRequest.OnBeforeRedirectDetails;
+
+            handleGeoBlockRedirect(details);
+
+            expect(mockSetMark).toHaveBeenCalledWith(36, '36', 'api.anthropic.com');
+            expect(mockIconManager.setTabProxyBadge).toHaveBeenCalledWith(36, ownRoute, false, true);
         });
     });
 });

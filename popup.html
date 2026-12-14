@@ -103,6 +103,26 @@
                     <label for="proxy-check-toggle" data-i18n="labelProxyCheck">Check proxy before adding</label>
                 </div>
 
+                <div class="setting-group check-site-group" id="check-site-group" style="display:none;">
+                    <label for="check-site-select" data-i18n="labelCheckSite">Check site</label>
+                    <select id="check-site-select">
+                        <option value="example">example.com</option>
+                        <option value="youtube">youtube</option>
+                        <option value="telegram">telegram</option>
+                        <option value="instagram">instagram</option>
+                        <option value="chatgpt">chatgpt</option>
+                        <option value="claude">claude</option>
+                        <option value="discord">discord</option>
+                        <option value="x">x</option>
+                        <option value="facebook">facebook</option>
+                        <option value="netflix">netflix</option>
+                        <option value="linkedin">linkedin</option>
+                        <option value="custom" data-i18n="checkSiteCustom">custom</option>
+                    </select>
+                    <input id="check-site-custom" type="text" data-i18n-placeholder="checkSiteCustomPlaceholder" style="display:none;" />
+                    <div class="check-site-hint" data-i18n="checkSiteCustomHint" style="display:none;">Hint</div>
+                </div>
+
                 <div class="setting-group theme-toggle">
                     <input type="checkbox" id="theme-toggle" />
                     <label for="theme-toggle" data-i18n="labelTheme">Theme</label>

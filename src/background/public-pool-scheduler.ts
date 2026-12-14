@@ -2,7 +2,8 @@ import { Storage } from '../shared/storage';
 import { PublicProxyCheckConfig, PublicPoolCheckConfig } from '../shared/constants';
 import { PublicProxyCatalog } from '../shared/public-proxy-catalog';
 import { interleaveBySubnet } from '../shared/public-proxy-queue';
-import { poolSignature, resolvePoolMembers } from '../shared/public-pool';
+import { poolMemberKey, poolSignature, resolvePoolMembers } from '../shared/public-pool';
+import { CheckSiteDescriptor, presetCheckSite, resolveCheckSite } from '../shared/check-site';
 import {
     CheckProxyBatchResponse,
     NormalizedPublicProxy,
@@ -12,7 +13,11 @@ import {
 } from '../types';
 
 export interface PublicPoolSchedulerDeps {
-    runBatch: (proxies: Array<{ type: ProxyType; host: string; port: number }>) => Promise<CheckProxyBatchResponse>;
+    runBatch: (
+        proxies: Array<{ type: ProxyType; host: string; port: number }>,
+        checkSite: CheckSiteDescriptor,
+        skipStep1: boolean
+    ) => Promise<CheckProxyBatchResponse>;
     refreshProxy: () => Promise<void>;
 }
 
@@ -129,22 +134,68 @@ export class PublicPoolScheduler {
         }
 
         const results = await Storage.getPublicProxyCheckResults();
-        const needsCheck = new Map<string, NormalizedPublicProxy>();
+        const scheduleKey = 'publicPoolCheckSchedule';
+        const schedule = (await Storage.get(scheduleKey) as {
+            nextSite?: string; retryAfter?: Record<string, number>;
+        } | undefined) ?? {};
+        const retryAfter = schedule.retryAfter ?? {};
+        const sites = new Map<string, {
+            site: CheckSiteDescriptor | null;
+            candidates: Map<string, NormalizedPublicProxy>;
+            progress: Record<string, number>;
+            queue: NormalizedPublicProxy[];
+        }>();
         for (const preset of poolPresets) {
-            const resolution = resolvePoolMembers(preset.publicPool, catalog, results, Date.now());
+            const site = presetCheckSite(preset.domains);
+            const key = site?.key ?? 'example';
+            if (Date.now() < (retryAfter[key] ?? 0)) continue;
+            const siteResults = site ? await Storage.getCheckResultsBySite(site.key) : undefined;
+            const resolution = resolvePoolMembers(preset.publicPool, catalog, results, Date.now(), siteResults);
+            let work = sites.get(key);
+            if (!work) {
+                const progress = site
+                    ? (await Storage.get(`publicProxyCheckProgress:${key}`) as Record<string, number> | undefined) ?? {}
+                    : {};
+                work = { site, candidates: new Map(), progress, queue: [] };
+                sites.set(key, work);
+            }
             for (const proxy of resolution.needsCheck) {
-                needsCheck.set(`${proxy.protocol}://${proxy.ip}:${proxy.port}`, proxy);
+                work.candidates.set(poolMemberKey(proxy), proxy);
             }
         }
 
-        const queue = interleaveBySubnet([...needsCheck.values()]).slice(0, PublicPoolCheckConfig.MAX_PER_CYCLE);
+        for (const work of sites.values()) {
+            work.queue = interleaveBySubnet([...work.candidates.values()]);
+            if (work.site) {
+                work.queue.sort((a, b) => (work.progress[poolMemberKey(a)] ?? 0) - (work.progress[poolMemberKey(b)] ?? 0)
+                    || poolMemberKey(a).localeCompare(poolMemberKey(b)));
+            }
+        }
+        const siteKeys = [...sites.keys()];
+        const start = Math.max(0, siteKeys.indexOf(schedule.nextSite ?? ''));
+        const orderedKeys = [...siteKeys.slice(start), ...siteKeys.slice(0, start)];
+        // Round-robin sites before applying the unique step-one budget.
+        const selected = new Map<string, NormalizedPublicProxy>();
+        const longest = Math.max(0, ...[...sites.values()].map(work => work.queue.length));
+        for (let index = 0; index < longest && selected.size < PublicPoolCheckConfig.MAX_PER_CYCLE; index += 1) {
+            for (const key of orderedKeys) {
+                const proxy = sites.get(key)!.queue[index];
+                if (proxy) selected.set(poolMemberKey(proxy), proxy);
+                if (selected.size >= PublicPoolCheckConfig.MAX_PER_CYCLE) break;
+            }
+        }
+        schedule.nextSite = siteKeys.length ? siteKeys[(start + 1) % siteKeys.length] : undefined;
+        schedule.retryAfter = retryAfter;
+        await Storage.set(scheduleKey, schedule);
+        const queue = [...selected.values()];
+        const passedStep1 = new Set<string>();
         for (let offset = 0; offset < queue.length; offset += PublicProxyCheckConfig.BATCH_SIZE) {
             const batch = queue.slice(offset, offset + PublicProxyCheckConfig.BATCH_SIZE);
             const updates: PublicProxyCheckResults = {};
             let response: CheckProxyBatchResponse | undefined;
 
             for (let attempt = 0; attempt < PublicPoolCheckConfig.BUSY_RETRIES; attempt += 1) {
-                response = await this.deps.runBatch(batch.map(toBatchProxy));
+                response = await this.deps.runBatch(batch.map(toBatchProxy), resolveCheckSite('example'), false);
                 if (!response.busy) {
                     break;
                 }
@@ -162,6 +213,7 @@ export class PublicPoolScheduler {
                 const result = response.results?.[index];
                 if (result === 'ok') {
                     updates[`${proxy.protocol}://${proxy.ip}:${proxy.port}`] = { status: 'alive', checkedAt };
+                    passedStep1.add(poolMemberKey(proxy));
                 } else if (result === 'error' || result === 'timeout') {
                     updates[`${proxy.protocol}://${proxy.ip}:${proxy.port}`] = { status: 'dead', checkedAt };
                 }
@@ -171,13 +223,63 @@ export class PublicPoolScheduler {
             }
         }
 
+        for (const key of orderedKeys) {
+            const work = sites.get(key)!;
+            const site = work.site;
+            if (!site) continue;
+
+            const step1Passed = work.queue.filter(proxy => passedStep1.has(poolMemberKey(proxy)));
+            for (let offset = 0; offset < step1Passed.length; offset += PublicProxyCheckConfig.BATCH_SIZE) {
+                const batch = step1Passed.slice(offset, offset + PublicProxyCheckConfig.BATCH_SIZE);
+                let response: CheckProxyBatchResponse | undefined;
+                for (let attempt = 0; attempt < PublicPoolCheckConfig.BUSY_RETRIES; attempt += 1) {
+                    response = await this.deps.runBatch(batch.map(toBatchProxy), site, true);
+                    if (!response.busy) break;
+                    if (attempt < PublicPoolCheckConfig.BUSY_RETRIES - 1) await wait(PublicProxyCheckConfig.BUSY_RETRY_DELAY_MS);
+                }
+                if (!response || response.busy) break;
+                const updates: PublicProxyCheckResults = {};
+                const checkedAt = Date.now();
+                const identityMatches = response.checkSiteKey === site.key && response.checkSiteUrl === site.url;
+                const inconclusive = response.siteUnreachable || response.siteInconclusive;
+                batch.forEach((proxy, index) => {
+                    const result = response?.results?.[index];
+                    const evidence = response?.step2Evidence?.[index];
+                    const proxyKey = poolMemberKey(proxy);
+                    if (!identityMatches || !evidence || evidence.outcome === 'aborted') return;
+                    work.progress[proxyKey] = checkedAt;
+                    if (inconclusive) return;
+                    const controlIndex = evidence.positiveControlIndex;
+                    const control = controlIndex === undefined ? undefined : response?.step2Evidence?.[controlIndex];
+                    const positiveControl = controlIndex !== index && control?.siteOk === true
+                        && (control.outcome === 'http' || control.outcome === 'opaqueredirect');
+                    const success = evidence.siteOk === true
+                        && (evidence.outcome === 'http' || evidence.outcome === 'opaqueredirect');
+                    const failure = evidence.classification === 'participantFailure' && positiveControl
+                        && (evidence.outcome === 'networkError' || evidence.outcome === 'timeout');
+                    const details = { step: 2 as const, step2Evidence: evidence, checkSiteKey: site.key, checkSiteUrl: site.url };
+                    if (result === 'ok' && success) updates[proxyKey] = { status: 'alive', checkedAt, ...details };
+                    else if ((result === 'error' || result === 'timeout') && failure) {
+                        updates[proxyKey] = { status: 'dead', checkedAt, ...details };
+                    }
+                });
+                if (Object.keys(updates).length) await Storage.mergeCheckResultsBySite(site.key, updates);
+                await Storage.set(`publicProxyCheckProgress:${site.key}`, work.progress);
+                if (inconclusive) {
+                    retryAfter[site.key] = checkedAt + PublicPoolCheckConfig.CHECK_INTERVAL_MIN * 60_000;
+                    await Storage.set(scheduleKey, schedule);
+                    break;
+                }
+            }
+        }
+
         const latestResults = await Storage.getPublicProxyCheckResults();
-        const currentSignature = poolPresets
-            .map(preset => {
-                const resolution = resolvePoolMembers(preset.publicPool, catalog, latestResults, Date.now());
-                return poolSignature(resolution.members);
-            })
-            .join(';');
+        const currentSignature = await Promise.all(poolPresets.map(async preset => {
+            const site = presetCheckSite(preset.domains);
+            const siteResults = site ? await Storage.getCheckResultsBySite(site.key) : undefined;
+            const resolution = resolvePoolMembers(preset.publicPool, catalog, latestResults, Date.now(), siteResults);
+            return poolSignature(resolution.members);
+        })).then(signatures => signatures.join(';'));
 
         if (currentSignature !== this.#lastPoolSignature) {
             await this.deps.refreshProxy();

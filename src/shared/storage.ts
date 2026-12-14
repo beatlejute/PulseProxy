@@ -1,7 +1,7 @@
 import { StorageData, StorageKey, ProxyStateType, ThemeType, SupportedLanguage, StorageChanges, Preset, ProxyServer, ExportData, ImportValidationResult, PublicProxyCheckResults, PublicPoolConfig, PublicProxyCatalogCache, PublicPoolGeoExclusions, PublicPoolGeoSite, PublicPoolGeoSites, PublicPoolGeoSiteState } from '../types';
 import { pruneCheckResults, mergeCheckResults } from '../storage/public-proxy-check-cache';
 import { IStorageBackend, ISettingsRepository, SyncMergeStats } from '../types/storage';
-import { StorageKeys, ProxyState, SYNC_STORAGE_KEYS, DEFAULT_PRESET_ID, GeoBlockConfig } from './constants';
+import { StorageKeys, ProxyState, SYNC_STORAGE_KEYS, DEFAULT_PRESET_ID, GeoBlockConfig, PROXY_CHECK_SITE_IDS, CheckSiteConfig } from './constants';
 import { PresetRepository, ChromeStorageBackend, StorageBackend } from '../storage/preset-repository';
 import { MigrationService } from '../storage/migration-service';
 import { ProxyRepository } from '../storage/proxy-repository';
@@ -324,6 +324,27 @@ class StorageService implements IStorageBackend, ISettingsRepository {
         return this.setTyped(StorageKeys.PROXY_CHECK_ENABLED as StorageKey, enabled);
     }
 
+    async getProxyCheckSite(): Promise<string> {
+        const value = await this.getTyped(StorageKeys.PROXY_CHECK_SITE as StorageKey) as string | undefined;
+        const allowed = PROXY_CHECK_SITE_IDS as unknown as string[];
+        if (value && allowed.includes(value)) return value;
+        return 'example';
+    }
+
+    async setProxyCheckSite(site: string): Promise<void> {
+        const allowed = PROXY_CHECK_SITE_IDS as unknown as string[];
+        return this.setTyped(StorageKeys.PROXY_CHECK_SITE as StorageKey, allowed.includes(site) ? site : 'example');
+    }
+
+    async getProxyCheckCustomUrl(): Promise<string> {
+        const value = await this.getTyped(StorageKeys.PROXY_CHECK_CUSTOM_URL as StorageKey) as string | undefined;
+        return typeof value === 'string' ? value : '';
+    }
+
+    async setProxyCheckCustomUrl(url: string): Promise<void> {
+        return this.setTyped(StorageKeys.PROXY_CHECK_CUSTOM_URL as StorageKey, typeof url === 'string' ? url : '');
+    }
+
     // === Предупреждение о публичных прокси (закрывается крестиком навсегда) ===
 
     async getPublicProxiesWarningDismissed(): Promise<boolean> {
@@ -359,6 +380,30 @@ class StorageService implements IStorageBackend, ISettingsRepository {
     async mergePublicProxyCheckResults(updates: PublicProxyCheckResults): Promise<void> {
         const current = await this.getPublicProxyCheckResults();
         return this.setTyped(StorageKeys.PUBLIC_PROXY_CHECK_RESULTS as StorageKey, mergeCheckResults(current, updates));
+    }
+    async getCheckResultsBySite(site: string): Promise<PublicProxyCheckResults> {
+        const key = site === 'example' ? StorageKeys.PUBLIC_PROXY_CHECK_RESULTS as StorageKey : (`${CheckSiteConfig.CHECK_RESULTS_KEY_PREFIX}${site}` as StorageKey);
+        const raw = await this.getTyped(key) as PublicProxyCheckResults | undefined;
+        return pruneCheckResults(raw ?? {}, Date.now(), site === 'example' ? CheckSiteConfig.CACHE_TTL_MS : CheckSiteConfig.CACHE_TTL_MS);
+    }
+    async mergeCheckResultsBySite(site: string, updates: PublicProxyCheckResults): Promise<void> {
+        const key = site === 'example' ? StorageKeys.PUBLIC_PROXY_CHECK_RESULTS as StorageKey : (`${CheckSiteConfig.CHECK_RESULTS_KEY_PREFIX}${site}` as StorageKey);
+        const current = await this.getTyped(key) as PublicProxyCheckResults | undefined;
+        return this.setTyped(key, mergeCheckResults(current ?? {}, updates));
+    }
+
+    async retainCheckResultBuckets(keys: string[]): Promise<void> {
+        const prefix = CheckSiteConfig.CHECK_RESULTS_KEY_PREFIX;
+        const keepKeys = new Set(keys.map(k => k === 'example' ? StorageKeys.PUBLIC_PROXY_CHECK_RESULTS : `${prefix}${k}`));
+        keepKeys.add(StorageKeys.PUBLIC_PROXY_CHECK_RESULTS);
+        const allKeys = await new Promise<string[]>((resolve) => {
+            chrome.storage.local.get(null, (items) => resolve(Object.keys(items)));
+        });
+        const toRemove = allKeys
+            .filter(key => key.startsWith(prefix) && !keepKeys.has(key));
+        if (toRemove.length > 0) {
+            await this.remove(toRemove);
+        }
     }
 
     // === Исключения пула по гео-блоку ===

@@ -16,12 +16,13 @@ const CATALOG: NormalizedPublicProxy[] = [
 
 const CONFIG: PublicPoolConfig = { protocols: ['socks5'] };
 
-const preset = (publicPool: PublicPoolConfig | null): Preset => ({
-    id: 'preset', name: 'Preset', domains: [], enabled: true, isDefault: false, order: 0,
+const preset = (publicPool: PublicPoolConfig | null, domains = ['pool.example.com']): Preset => ({
+    id: 'preset', name: 'Preset', domains, enabled: true, isDefault: false, order: 0,
     proxyId: null, publicPool, createdAt: 0, updatedAt: 0,
 });
 
 let results: PublicProxyCheckResults = {};
+let siteResults: PublicProxyCheckResults = {};
 
 function mockCatalog(proxies: NormalizedPublicProxy[] | Error): void {
     if (proxies instanceof Error) {
@@ -31,8 +32,8 @@ function mockCatalog(proxies: NormalizedPublicProxy[] | Error): void {
     }
 }
 
-async function render(publicPool: PublicPoolConfig | null): Promise<HTMLElement> {
-    const block = await createPublicPoolConfigBlock(preset(publicPool), jest.fn());
+async function render(publicPool: PublicPoolConfig | null, domains?: string[]): Promise<HTMLElement> {
+    const block = await createPublicPoolConfigBlock(preset(publicPool, domains), jest.fn());
     document.body.appendChild(block);
     return block;
 }
@@ -55,7 +56,11 @@ const flush = () => new Promise(resolve => setTimeout(resolve, 0));
 
 beforeEach(() => {
     results = {};
+    siteResults = {};
     jest.spyOn(Storage, 'getPublicProxyCheckResults').mockImplementation(async () => results);
+    jest.spyOn(Storage, 'getCheckResultsBySite').mockImplementation(async (site) =>
+        site === 'preset:pool.example.com' ? siteResults : results
+    );
     jest.spyOn(I18n, 'getMessage');
     (I18n.getMessage as jest.Mock).mockImplementation((key: string) => key);
 });
@@ -66,18 +71,76 @@ afterEach(() => {
     jest.restoreAllMocks();
 });
 
-describe('pool status live update', () => {
-    it('recomputes status when publicProxyCheckResults change', async () => {
+describe('status by preset site', () => {
+    it('uses example results when the preset has no valid domain', async () => {
+        mockCatalog(CATALOG);
+        const [alive] = CATALOG;
+        results = {
+            [poolMemberKey(alive)]: { status: 'alive', checkedAt: Date.now(), latency: 100 },
+        } as unknown as PublicProxyCheckResults;
+
+        await render(CONFIG, []);
+
+        expect(statusCall()?.[1]).toEqual(['3', '1']);
+    });
+
+    it('does not count example alive when the preset site says dead', async () => {
+        mockCatalog(CATALOG);
+        const [proxy] = CATALOG;
+        results = {
+            [poolMemberKey(proxy)]: { status: 'alive', checkedAt: Date.now(), latency: 100 },
+        } as unknown as PublicProxyCheckResults;
+        siteResults = {
+            [poolMemberKey(proxy)]: { status: 'dead', checkedAt: Date.now() },
+        } as unknown as PublicProxyCheckResults;
+
+        await render(CONFIG);
+
+        expect(statusCall()?.[1]).toEqual(['3', '0']);
+    });
+
+    it('does not count preset alive when example says dead', async () => {
+        mockCatalog(CATALOG);
+        const [proxy] = CATALOG;
+        results = {
+            [poolMemberKey(proxy)]: { status: 'dead', checkedAt: Date.now() },
+        } as unknown as PublicProxyCheckResults;
+        siteResults = {
+            [poolMemberKey(proxy)]: { status: 'alive', checkedAt: Date.now(), latency: 100 },
+        } as unknown as PublicProxyCheckResults;
+
+        await render(CONFIG);
+
+        expect((statusCall()?.[1] as string[] | undefined)?.[1]).toBe('0');
+    });
+
+    it('does not count a saved alive result without positive step 2', async () => {
+        mockCatalog(CATALOG);
+        const [proxy] = CATALOG;
+        siteResults = {
+            [poolMemberKey(proxy)]: { status: 'alive', checkedAt: Date.now() },
+        } as unknown as PublicProxyCheckResults;
+
+        await render(CONFIG);
+
+        expect(statusCall()?.[1]).toEqual(['3', '0']);
+    });
+
+    it('recomputes status when preset site results change', async () => {
         mockCatalog(CATALOG);
         const block = await render(CONFIG);
         expect(statusCall()?.[1]).toEqual(['3', '0']);
 
         const [alive, dead] = CATALOG;
         results = {
-            [poolMemberKey(alive)]: { status: 'alive', checkedAt: Date.now(), latency: 100 },
             [poolMemberKey(dead)]: { status: 'dead', checkedAt: Date.now() },
         } as unknown as PublicProxyCheckResults;
-        mockHelpers.triggerStorageChange({ publicProxyCheckResults: { oldValue: {}, newValue: results } }, 'local');
+        siteResults = {
+            [poolMemberKey(alive)]: { status: 'alive', checkedAt: Date.now(), latency: 100, step: 2 },
+        } as unknown as PublicProxyCheckResults;
+        mockHelpers.triggerStorageChange({
+            'publicProxyCheckResults:preset:pool.example.com': { oldValue: {}, newValue: siteResults },
+        }, 'local');
         await flush();
 
         expect(statusCall()?.[1]).toEqual(['2', '1']);

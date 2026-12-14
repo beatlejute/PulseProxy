@@ -1,3 +1,5 @@
+import type { CheckSiteDescriptor } from '../shared/check-site';
+
 // Состояния прокси
 export type ProxyStateType = 'connected' | 'disconnected' | 'connecting' | 'error';
 
@@ -62,6 +64,8 @@ export interface SyncStorageData {
     syncEnabled: boolean;
     proxyByDefault: boolean;     // Использовать прокси по умолчанию для сайтов вне пресетов
     proxyCheckEnabled: boolean;  // Проверять прокси перед добавлением (и фоновая проверка публичных)
+    proxyCheckSite: 'example' | 'youtube' | 'telegram' | 'instagram' | 'chatgpt' | 'claude' | 'discord' | 'x' | 'facebook' | 'netflix' | 'linkedin' | 'custom';
+    proxyCheckCustomUrl: string;
 }
 
 // Локальные данные (только chrome.storage.local)
@@ -90,6 +94,8 @@ export interface ExtensionMessage {
     iconPath?: string;
     proxy?: { type: ProxyType; host: string; port: number; username?: string; password?: string };
     proxies?: Array<{ type: ProxyType; host: string; port: number }>;
+    checkSite?: CheckSiteDescriptor;
+    skipStep1?: boolean;
 }
 
 export type CheckProxyResult = 'ok' | 'error' | 'timeout';
@@ -97,10 +103,24 @@ export type CheckProxyResult = 'ok' | 'error' | 'timeout';
 // Результат одного прокси в батч-проверке: 'aborted' — батч отменён до завершения этого чека
 export type CheckProxyBatchItemResult = CheckProxyResult | 'aborted';
 
+export interface CheckProxyBatchStep2Evidence {
+    outcome: 'http' | 'opaqueredirect' | 'networkError' | 'timeout' | 'aborted';
+    classification?: 'siteSuccess' | 'httpFailure' | 'participantFailure' | 'inconclusive';
+    status?: number;
+    siteOk?: boolean;
+    positiveControlIndex?: number;
+}
+
 // Ответ background на 'checkProxyBatch'; busy — сейчас идёт другая проверка (mutex занят)
 export interface CheckProxyBatchResponse {
     busy?: boolean;
     results?: CheckProxyBatchItemResult[];
+    step1Results?: CheckProxyBatchItemResult[];
+    siteUnreachable?: boolean;
+    siteInconclusive?: boolean;
+    step2Evidence?: CheckProxyBatchStep2Evidence[];
+    checkSiteKey?: string;
+    checkSiteUrl?: string;
 }
 
 // Статус живости публичного прокси в UI списка
@@ -110,6 +130,7 @@ export type PublicProxyLiveStatus = 'alive' | 'dead' | 'checking' | 'unchecked';
 export interface PublicProxyCheckResult {
     status: 'alive' | 'dead';
     checkedAt: number; // Timestamp проверки (для TTL)
+    step?: 2; // Отметка результата шага 2 проверки на сайте
 }
 
 // Кеш результатов проверок: ключ — `protocol://ip:port`
@@ -315,7 +336,12 @@ export type I18nKey =
     | 'publicPoolHttpHint'
     | 'publicPoolGeoRemoved'
     | 'publicPoolGeoRestore'
-    | 'geoBlockedTitle';
+    | 'geoBlockedTitle'
+    | 'labelCheckSite'
+    | 'checkSiteCustom'
+    | 'checkSiteCustomPlaceholder'
+    | 'checkSiteCustomHint'
+    | 'checkSiteInvalid';
 
 // Структура экспортируемых данных
 export interface ExportData {
@@ -329,6 +355,10 @@ export interface ExportData {
         language: SupportedLanguage;    // Язык интерфейса
         proxyByDefault: boolean;        // Настройка прокси по умолчанию
         proxyCheckEnabled: boolean;     // Проверка прокси перед добавлением
+        // Настройка сайта проверки — необязательна (EXPORT_FORMAT_VERSION не повышается,
+        // прецедент — proxyCheckEnabled; поля чужого/старого файла могут отсутствовать).
+        proxyCheckSite?: string;        // id сайта проверки; допустимые id — PROXY_CHECK_SITE_IDS
+        proxyCheckCustomUrl?: string;   // Адрес своего сайта проверки
     };
 }
 

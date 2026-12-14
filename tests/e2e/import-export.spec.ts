@@ -128,6 +128,32 @@ async function captureExport(page: Page): Promise<{ json: string; filename: stri
     return { json: json as string, filename };
 }
 
+async function importSettings(page: Page, data: Record<string, unknown>): Promise<Record<string, unknown>> {
+    const importFile = JSON.stringify({ version: EXPORT_FORMAT_VERSION, data });
+    await page.locator('#import-file-input').setInputFiles({
+        name: 'check-site-settings.json',
+        mimeType: 'application/json',
+        buffer: Buffer.from(importFile, 'utf-8'),
+    });
+    const confirm = page.locator('.modal-overlay .modal-footer .btn-primary');
+    await expect(confirm).toBeVisible({ timeout: 5000 });
+    await confirm.click();
+    const alertOk = page.locator('.modal-overlay .modal-footer .btn-primary');
+    await expect(alertOk).toBeVisible({ timeout: 5000 });
+    await Promise.all([page.waitForEvent('load'), alertOk.click()]);
+    return readStorage(page);
+}
+
+function recordCheckSiteScenario(key: string, values: Record<string, unknown>): void {
+    ensureArtifactsDir();
+    const reportPath = path.join(ARTIFACTS_DIR, 'check-site-import-export.json');
+    const report = fs.existsSync(reportPath)
+        ? JSON.parse(fs.readFileSync(reportPath, 'utf-8')) as Record<string, unknown>
+        : {};
+    report[key] = values;
+    fs.writeFileSync(reportPath, JSON.stringify(report, null, 2) + '\n', 'utf-8');
+}
+
 /**
  * Re-implementation of validateImportData logic for pure-function testing.
  * Mirrors src/storage/import-export-service.ts validateImportData() exactly.
@@ -467,6 +493,63 @@ test.describe('Import/Export — configuration (JSON)', () => {
         })).valid).toBe(true);
 
         console.log('TC 7.6: PASS');
+        await page.close();
+    });
+
+    test('e2e check site import export TC1: exports selected check site', async () => {
+        const page = await openPopup(context, popupUrl);
+        await dismissModalIfPresent(page);
+        await seedStorage(page, { proxyCheckSite: 'chatgpt' });
+        await openSettingsTab(page);
+
+        const { json } = await captureExport(page);
+        const exported = JSON.parse(json) as { data: Record<string, unknown> };
+        expect(exported.data.proxyCheckSite).toBe('chatgpt');
+        recordCheckSiteScenario('tc1', { proxyCheckSite: exported.data.proxyCheckSite });
+        await page.close();
+    });
+
+    test('e2e check site import export TC2: replace defaults unknown site and keeps preset', async () => {
+        const page = await openPopup(context, popupUrl);
+        await dismissModalIfPresent(page);
+        await openSettingsTab(page);
+
+        const storage = await importSettings(page, {
+            presets: [{
+                id: 'check-site-import-preset', name: 'Check Site Import', domains: ['example.org'],
+                enabled: true, isDefault: false, order: 0, proxyId: null,
+                createdAt: Date.now(), updatedAt: Date.now(),
+            }],
+            proxies: [],
+            proxyCheckSite: 'unknown-site',
+        });
+        const presets = storage.presets as Array<{ id: string }>;
+        expect(presets.some(preset => preset.id === 'check-site-import-preset')).toBe(true);
+        expect(storage.proxyCheckSite).toBe('example');
+        recordCheckSiteScenario('tc2', {
+            proxyCheckSite: storage.proxyCheckSite,
+            presetIds: presets.map(preset => preset.id),
+        });
+        await page.close();
+    });
+
+    test('e2e check site import export TC3: imports custom site and URL', async () => {
+        const page = await openPopup(context, popupUrl);
+        await dismissModalIfPresent(page);
+        await openSettingsTab(page);
+
+        const storage = await importSettings(page, {
+            presets: [],
+            proxies: [],
+            proxyCheckSite: 'custom',
+            proxyCheckCustomUrl: 'https://site.com/',
+        });
+        expect(storage.proxyCheckSite).toBe('custom');
+        expect(storage.proxyCheckCustomUrl).toBe('https://site.com/');
+        recordCheckSiteScenario('tc3', {
+            proxyCheckSite: storage.proxyCheckSite,
+            proxyCheckCustomUrl: storage.proxyCheckCustomUrl,
+        });
         await page.close();
     });
 });

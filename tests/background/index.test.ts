@@ -1,5 +1,6 @@
 import { StorageKeys, ProxyState } from '../../src/shared/constants';
 import { mockFetchSuccess, mockFetchNetworkError, mockFetchTimeout } from '../setup';
+import { openWindow, closeWindow, isCheckUrl } from '../../src/background/check-window';
 
 // Mock dependencies
 const mockProxyManager = {
@@ -32,6 +33,8 @@ const mockStorage = {
     getActivePresets: jest.fn().mockResolvedValue([]),
     getProxies: jest.fn().mockResolvedValue([]),
     getPresets: jest.fn().mockResolvedValue([]),
+    getProxyCheckSite: jest.fn(),
+    getProxyCheckCustomUrl: jest.fn(),
 };
 
 // background/index.ts на верхнем уровне вызывает SyncService.registerLocalToCloudSync()
@@ -74,6 +77,14 @@ const mockPublicPoolScheduler = {
 
 jest.mock('../../src/background/public-pool-scheduler', () => ({
     PublicPoolScheduler: jest.fn(() => mockPublicPoolScheduler)
+}));
+
+jest.mock('../../src/background/check-window', () => ({
+    openWindow: jest.fn(),
+    closeWindow: jest.fn(),
+    isHostInWindow: jest.fn(() => false),
+    isCheckUrl: jest.fn((url: string) => url.includes('_pulse_check=')),
+    CHECK_WINDOW_GRACE_MS: 5000,
 }));
 
 // Import helper functions from the module under test
@@ -618,6 +629,11 @@ describe('Background Script', () => {
         // TDD: тесты PAC setup и callback order — изначально RED (IMPL-40 не реализован).
         // После IMPL-40 (рефакторинг checkProxy на generateCheckPacScript + fetch) → GREEN
         describe('PAC setup и callback order (TDD: IMPL-40)', () => {
+            beforeEach(() => {
+                // Неудачный тест не должен оставлять мьютекс занятым для следующих
+                resetIsChecking();
+            });
+
             it('TC1: chrome.proxy.settings.set() вызван с результатом generateCheckPacScript()', async () => {
                 const MOCK_PAC = 'function FindProxyForURL(url, host) { if (url.indexOf("_pulse_check=") !== -1) return "PROXY proxy.test:8080"; return "DIRECT"; }';
                 // Мокаем generateCheckPacScript (метод будет добавлен в IMPL-36)
@@ -672,10 +688,14 @@ describe('Background Script', () => {
                 // Запускаем checkProxy
                 const checkDone = dispatchCheckProxy();
 
-                // Даём асинхронному коду дойти до точки ожидания callback от proxy.settings.set
-                await Promise.resolve();
-                await Promise.resolve();
-                await Promise.resolve();
+                // Даём асинхронному коду дойти до точки ожидания callback от proxy.settings.set.
+                // Число микротасок зависит от числа await в checkProxy (настройка сайта
+                // добавила два чтения хранилища), поэтому ждём появления callback, а не
+                // фиксированное число тиков.
+                for (let i = 0; i < 50 && pendingCallback === null; i += 1) {
+                    await jest.advanceTimersByTimeAsync(0);
+                }
+                expect(pendingCallback).not.toBeNull();
 
                 // fetch НЕ должен быть вызван до получения callback
                 expect(global.fetch).not.toHaveBeenCalled();
@@ -1184,6 +1204,293 @@ describe('Background Script', () => {
             }, 'sync');
 
             expect(mockProxyManager.refreshIfConnected).not.toHaveBeenCalled();
+        });
+    });
+
+    // TDD: одиночная проверка прокси на выбранном сайте
+    // Тестируем checkProxy() через message handler с разными сайтами проверки из CHECK_SITES
+    describe('checkProxy check site', () => {
+        let indexMessageHandler: (
+            message: Record<string, unknown>,
+            sender: unknown,
+            sendResponse: (response: unknown) => void
+        ) => boolean | void;
+
+        const TEST_PROXY = { type: 'http', host: 'proxy.test', port: 8080 };
+        const TEST_PROXY_WITH_CREDS = { type: 'http', host: 'proxy.test', port: 8080, username: 'user', password: 'pass' };
+
+        beforeAll(async () => {
+            // Полифилл Response (jsdom 28 не экспортирует его глобально)
+            if (typeof (globalThis as Record<string, unknown>).Response === 'undefined') {
+                (globalThis as Record<string, unknown>).Response = class MockResponse {
+                    status: number;
+                    ok: boolean;
+                    type: string;
+                    constructor(_body: null, init?: { status?: number }) {
+                        this.status = init?.status ?? 200;
+                        this.ok = this.status >= 200 && this.status < 300;
+                        this.type = 'basic';
+                    }
+                };
+            }
+
+            // Расширяем chrome-мок: добавляем API, необходимые для импорта src/background/index.ts
+            const chromeGlobal = (global as unknown as { chrome: Record<string, unknown> }).chrome as Record<string, unknown>;
+            const runtime = chromeGlobal.runtime as Record<string, unknown>;
+            runtime.setUninstallURL = jest.fn();
+            runtime.onInstalled = { addListener: jest.fn(), removeListener: jest.fn() };
+
+            chromeGlobal.webNavigation = {
+                onCommitted: { addListener: jest.fn(), removeListener: jest.fn() },
+                onCompleted: { addListener: jest.fn(), removeListener: jest.fn() },
+                onErrorOccurred: { addListener: jest.fn(), removeListener: jest.fn() },
+            };
+            chromeGlobal.tabs = {
+                create: jest.fn((_opts: unknown, cb?: (tab: { id: number }) => void) => {
+                    if (cb) cb({ id: 1 });
+                }),
+                remove: jest.fn().mockResolvedValue(undefined),
+                get: jest.fn().mockResolvedValue({ url: 'http://example.com' }),
+                query: jest.fn().mockResolvedValue([]),
+                onActivated: { addListener: jest.fn(), removeListener: jest.fn() },
+                onUpdated: {
+                    addListener: jest.fn((callback) => {
+                        mockTabsUpdatedListeners.push(callback);
+                    }),
+                    removeListener: jest.fn()
+                },
+            };
+            chromeGlobal.alarms = {
+                create: jest.fn(),
+                clear: jest.fn().mockResolvedValue(true),
+                get: jest.fn().mockResolvedValue(null),
+                onAlarm: { addListener: jest.fn(), removeListener: jest.fn() },
+            };
+            chromeGlobal.webRequest = {
+                onAuthRequired: { addListener: jest.fn(), removeListener: jest.fn() },
+                onErrorOccurred: { addListener: jest.fn(), removeListener: jest.fn() },
+                onCompleted: { addListener: jest.fn(), removeListener: jest.fn() },
+            };
+            chromeGlobal.proxy = {
+                settings: {
+                    set: jest.fn((_details: unknown, cb?: () => void) => { if (cb) cb(); }),
+                    clear: jest.fn((_details: unknown, cb?: () => void) => { if (cb) cb(); }),
+                },
+            };
+            chromeGlobal.storage = {
+                local: {
+                    get: jest.fn((_keys: unknown, cb?: (items: Record<string, unknown>) => void) => {
+                        if (cb) cb({});
+                        return Promise.resolve({});
+                    }),
+                    set: jest.fn((_items: unknown, cb?: () => void) => {
+                        if (cb) cb();
+                        return Promise.resolve();
+                    }),
+                },
+                sync: {
+                    get: jest.fn((_keys: unknown, cb?: (items: Record<string, unknown>) => void) => {
+                        if (cb) cb({});
+                        return Promise.resolve({});
+                    }),
+                    set: jest.fn((_items: unknown, cb?: () => void) => {
+                        if (cb) cb();
+                        return Promise.resolve();
+                    }),
+                },
+                onChanged: { addListener: jest.fn(), removeListener: jest.fn() },
+            };
+
+            // Импортируем реальный src/background/index.ts для захвата обработчика сообщений
+            jest.resetModules();
+            const indexModule = await import('../../src/background/index');
+            resetIsChecking = indexModule.resetIsChecking;
+            getIsChecking = indexModule.getIsChecking;
+
+            // Захватываем зарегистрированный обработчик chrome.runtime.onMessage
+            const onMsgAddListener = (runtime.onMessage as { addListener: jest.Mock }).addListener;
+            const calls = onMsgAddListener.mock.calls;
+            indexMessageHandler = calls[calls.length - 1]?.[0];
+        });
+
+        beforeEach(() => {
+            jest.useFakeTimers();
+            (mockProxyManager.restoreAfterCheck as jest.Mock).mockReset().mockResolvedValue(undefined);
+            (mockProxyManager.removeTemporaryCredentials as jest.Mock).mockReset().mockResolvedValue(undefined);
+            (mockProxyManager.addTemporaryCredentials as jest.Mock).mockReset().mockResolvedValue(undefined);
+            (mockProxyManager.generateCheckPacScript as jest.Mock).mockReset()
+                .mockReturnValue('function FindProxyForURL(url, host) { return "PROXY proxy.test:8080"; }');
+            (mockStorage.getCurrentState as jest.Mock).mockReset();
+            (mockStorage.getProxyCheckSite as jest.Mock).mockReset();
+            (mockStorage.getProxyCheckCustomUrl as jest.Mock).mockReset();
+            (global.fetch as jest.Mock).mockReset();
+            (openWindow as jest.Mock).mockReset();
+            (closeWindow as jest.Mock).mockReset();
+        });
+
+        afterEach(() => {
+            jest.useRealTimers();
+        });
+
+        const dispatchCheckProxy = (proxy = TEST_PROXY): Promise<unknown> => {
+            return new Promise<unknown>((resolve) => {
+                const isAsync = indexMessageHandler({ action: 'checkProxy', proxy }, {}, resolve);
+                if (!isAsync) resolve(undefined);
+            });
+        };
+
+        // Вспомогательная функция для мока успешного fetch с заданным статусом и типом
+        const mockFetchResponse = (status = 200, type = 'basic'): void => {
+            const response = new Response(null, { status });
+            Object.defineProperty(response, 'type', { value: type, configurable: true });
+            (global.fetch as jest.Mock).mockResolvedValueOnce(response);
+        };
+
+        // Вспомогательная функция для мока сетевой ошибки
+        const mockFetchNetworkError = (): void => {
+            (global.fetch as jest.Mock).mockRejectedValueOnce(new TypeError('Failed to fetch'));
+        };
+
+        // Вспомогательная функция для мока таймаута
+        const mockFetchTimeout = (): void => {
+            (global.fetch as jest.Mock).mockRejectedValueOnce(new DOMException('The operation was aborted', 'AbortError'));
+        };
+
+        // TC1: example (http-marker) — адрес http://example.com/?_pulse_check=…
+        it('TC1: example (http-marker) — fetch на http://example.com/?_pulse_check=<uuid>, успех → ok', async () => {
+            (mockStorage.getCurrentState as jest.Mock).mockResolvedValue(ProxyState.DISCONNECTED);
+            (mockStorage.getProxyCheckSite as jest.Mock).mockResolvedValue('example');
+            (mockStorage.getProxyCheckCustomUrl as jest.Mock).mockResolvedValue('');
+            mockFetchResponse(200);
+
+            const checkDone = dispatchCheckProxy();
+            await jest.runAllTimersAsync();
+            const result = await checkDone;
+
+            expect(result).toBe('ok');
+            expect(global.fetch).toHaveBeenCalled();
+            const fetchUrl = (global.fetch as jest.Mock).mock.calls[0]?.[0] as string;
+            expect(fetchUrl).toMatch(/^http:\/\/example\.com\/\?_pulse_check=[^&\s]+$/);
+        });
+
+        // TC2: youtube (https-host) — fetch на https://youtubei.googleapis.com/ с redirect: 'manual' и credentials: 'omit'
+        it('TC2: youtube (https-host) — fetch с redirect: manual, credentials: omit', async () => {
+            (mockStorage.getCurrentState as jest.Mock).mockResolvedValue(ProxyState.DISCONNECTED);
+            (mockStorage.getProxyCheckSite as jest.Mock).mockResolvedValue('youtube');
+            (mockStorage.getProxyCheckCustomUrl as jest.Mock).mockResolvedValue('');
+            // YouTube возвращает 405 — по правилу сайта это 'ok' (failStatuses пуст)
+            mockFetchResponse(405);
+
+            const checkDone = dispatchCheckProxy();
+            await jest.runAllTimersAsync();
+            const result = await checkDone;
+
+            expect(result).toBe('ok');
+            expect(global.fetch).toHaveBeenCalled();
+            const fetchCall = (global.fetch as jest.Mock).mock.calls[0];
+            const fetchUrl = fetchCall[0] as string;
+            const fetchOptions = fetchCall[1] as RequestInit;
+            expect(fetchUrl).toBe('https://youtubei.googleapis.com/');
+            expect(fetchOptions.redirect).toBe('manual');
+            expect(fetchOptions.credentials).toBe('omit');
+        });
+
+        // TC3: youtube (https-host), статус 405 — 'ok' (failStatuses пуст)
+        it('TC3: youtube (https-host), статус 405 — ok (failStatuses пуст)', async () => {
+            (mockStorage.getCurrentState as jest.Mock).mockResolvedValue(ProxyState.DISCONNECTED);
+            (mockStorage.getProxyCheckSite as jest.Mock).mockResolvedValue('youtube');
+            (mockStorage.getProxyCheckCustomUrl as jest.Mock).mockResolvedValue('');
+            mockFetchResponse(405);
+
+            const checkDone = dispatchCheckProxy();
+            await jest.runAllTimersAsync();
+            const result = await checkDone;
+
+            expect(result).toBe('ok');
+        });
+
+        // TC4: youtube (https-host), ответ opaqueredirect — 'ok'
+        it('TC4: youtube (https-host), ответ opaqueredirect — ok', async () => {
+            (mockStorage.getCurrentState as jest.Mock).mockResolvedValue(ProxyState.DISCONNECTED);
+            (mockStorage.getProxyCheckSite as jest.Mock).mockResolvedValue('youtube');
+            (mockStorage.getProxyCheckCustomUrl as jest.Mock).mockResolvedValue('');
+            mockFetchResponse(302, 'opaqueredirect');
+
+            const checkDone = dispatchCheckProxy();
+            await jest.runAllTimersAsync();
+            const result = await checkDone;
+
+            expect(result).toBe('ok');
+        });
+
+        // TC5: chatgpt (https-host), статус 403 — 'error' (failStatuses: [403])
+        it('TC5: chatgpt (https-host), статус 403 — error (failStatuses: [403])', async () => {
+            (mockStorage.getCurrentState as jest.Mock).mockResolvedValue(ProxyState.DISCONNECTED);
+            (mockStorage.getProxyCheckSite as jest.Mock).mockResolvedValue('chatgpt');
+            (mockStorage.getProxyCheckCustomUrl as jest.Mock).mockResolvedValue('');
+            mockFetchResponse(403);
+
+            const checkDone = dispatchCheckProxy();
+            await jest.runAllTimersAsync();
+            const result = await checkDone;
+
+            expect(result).toBe('error');
+        });
+
+        // TC6: chatgpt (https-host), статус 401 — 'ok' (не в failStatuses)
+        it('TC6: chatgpt (https-host), статус 401 — ok (не в failStatuses)', async () => {
+            (mockStorage.getCurrentState as jest.Mock).mockResolvedValue(ProxyState.DISCONNECTED);
+            (mockStorage.getProxyCheckSite as jest.Mock).mockResolvedValue('chatgpt');
+            (mockStorage.getProxyCheckCustomUrl as jest.Mock).mockResolvedValue('');
+            mockFetchResponse(401);
+
+            const checkDone = dispatchCheckProxy();
+            await jest.runAllTimersAsync();
+            const result = await checkDone;
+
+            expect(result).toBe('ok');
+        });
+
+        // TC7: custom (https-host), статус 451 — 'error' (failStatuses: [403, 451])
+        it('TC7: custom (https-host), статус 451 — error (failStatuses: [403, 451])', async () => {
+            (mockStorage.getCurrentState as jest.Mock).mockResolvedValue(ProxyState.DISCONNECTED);
+            (mockStorage.getProxyCheckSite as jest.Mock).mockResolvedValue('custom');
+            (mockStorage.getProxyCheckCustomUrl as jest.Mock).mockResolvedValue('https://custom-site.example/');
+            mockFetchResponse(451);
+
+            const checkDone = dispatchCheckProxy();
+            await jest.runAllTimersAsync();
+            const result = await checkDone;
+
+            expect(result).toBe('error');
+        });
+
+        // TC8: TypeError от fetch — 'error'
+        it('TC8: TypeError от fetch (сетевая ошибка) — error', async () => {
+            (mockStorage.getCurrentState as jest.Mock).mockResolvedValue(ProxyState.DISCONNECTED);
+            (mockStorage.getProxyCheckSite as jest.Mock).mockResolvedValue('example');
+            (mockStorage.getProxyCheckCustomUrl as jest.Mock).mockResolvedValue('');
+            mockFetchNetworkError();
+
+            const checkDone = dispatchCheckProxy();
+            await jest.runAllTimersAsync();
+            const result = await checkDone;
+
+            expect(result).toBe('error');
+        });
+
+        // TC9: DOMException с name: 'TimeoutError' — 'timeout'
+        it('TC9: DOMException с name: TimeoutError — timeout', async () => {
+            (mockStorage.getCurrentState as jest.Mock).mockResolvedValue(ProxyState.DISCONNECTED);
+            (mockStorage.getProxyCheckSite as jest.Mock).mockResolvedValue('example');
+            (mockStorage.getProxyCheckCustomUrl as jest.Mock).mockResolvedValue('');
+            mockFetchTimeout();
+
+            const checkDone = dispatchCheckProxy();
+            await jest.runAllTimersAsync();
+            const result = await checkDone;
+
+            expect(result).toBe('timeout');
         });
     });
 });

@@ -448,6 +448,155 @@ test.describe('Settings — popup configuration', () => {
     });
 });
 
+test.describe('e2e check site settings', () => {
+    let context: BrowserContext;
+    let popupUrl: string;
+    let popup: Page;
+
+    const reportPath = path.join(__dirname, '../../reports/check-site-settings.json');
+
+    async function setInitialStorage(values: Record<string, unknown> = {}): Promise<void> {
+        await popup.evaluate((initialValues) => new Promise<void>(resolve => {
+            chrome.storage.local.set({
+                proxyCheckEnabled: true,
+                proxyCheckSite: 'example',
+                proxyCheckCustomUrl: '',
+                language: 'en',
+                ...initialValues,
+            }, () => resolve());
+        }), values);
+        await popup.close();
+        popup = await openPopup(context, popupUrl);
+        await openSettingsTab(popup);
+    }
+
+    async function readStorage(): Promise<Record<string, unknown>> {
+        return popup.evaluate(() => new Promise(resolve =>
+            chrome.storage.local.get(['proxyCheckEnabled', 'proxyCheckSite', 'proxyCheckCustomUrl'], resolve)
+        ));
+    }
+
+    async function record(key: string, values: { ui: Record<string, unknown>; storage: Record<string, unknown> }): Promise<void> {
+        const report = fs.existsSync(reportPath)
+            ? JSON.parse(fs.readFileSync(reportPath, 'utf-8')) as Record<string, unknown>
+            : {};
+        report[key] = values;
+        fs.writeFileSync(reportPath, JSON.stringify(report, null, 2) + '\n', 'utf-8');
+    }
+
+    test.beforeAll(async () => {
+        const ext = await launchExtension();
+        context = ext.context;
+        popupUrl = ext.popupUrl;
+    });
+
+    test.afterAll(async () => {
+        await context?.close();
+    });
+
+    test.beforeEach(async () => {
+        popup = await openPopup(context, popupUrl);
+        await dismissModalIfPresent(popup);
+        await openSettingsTab(popup);
+        await setInitialStorage();
+    });
+
+    test.afterEach(async () => {
+        await popup?.close();
+    });
+
+    test('TC1: example.com is selected by default', async () => {
+        const ui = {
+            selectedText: await popup.locator('#check-site-select option:checked').textContent(),
+            selectedValue: await popup.locator('#check-site-select').inputValue(),
+        };
+        const storage = await readStorage();
+        await record('tc1', { ui, storage });
+        expect(ui.selectedText?.trim()).toBe('example.com');
+        expect(storage.proxyCheckSite).toBe('example');
+    });
+
+    test('TC2: YouTube selection persists after reopening popup', async () => {
+        await popup.locator('#check-site-select').selectOption('youtube');
+        await expect.poll(async () => (await readStorage()).proxyCheckSite).toBe('youtube');
+        await popup.close();
+        popup = await openPopup(context, popupUrl);
+        await openSettingsTab(popup);
+        const ui = {
+            selectedText: await popup.locator('#check-site-select option:checked').textContent(),
+            selectedValue: await popup.locator('#check-site-select').inputValue(),
+        };
+        const storage = await readStorage();
+        await record('tc2', { ui, storage });
+        expect(storage.proxyCheckSite).toBe('youtube');
+        expect(ui.selectedValue).toBe('youtube');
+    });
+
+    test('TC3: custom URL is normalized and persists after reopening popup', async () => {
+        await popup.locator('#check-site-select').selectOption('custom');
+        const customInput = popup.locator('#check-site-custom');
+        await customInput.fill('пример.рф');
+        await customInput.dispatchEvent('change');
+        await expect.poll(async () => (await readStorage()).proxyCheckCustomUrl).toBe('https://xn--e1afmkfd.xn--p1ai/');
+        await popup.close();
+        popup = await openPopup(context, popupUrl);
+        await openSettingsTab(popup);
+        const ui = {
+            selectedText: await popup.locator('#check-site-select option:checked').textContent(),
+            selectedValue: await popup.locator('#check-site-select').inputValue(),
+            customValue: await popup.locator('#check-site-custom').inputValue(),
+        };
+        const storage = await readStorage();
+        await record('tc3', { ui, storage });
+        expect(ui.selectedValue).toBe('custom');
+        expect(ui.customValue).toBe('https://xn--e1afmkfd.xn--p1ai/');
+        expect(storage.proxyCheckSite).toBe('custom');
+        expect(storage.proxyCheckCustomUrl).toBe('https://xn--e1afmkfd.xn--p1ai/');
+    });
+
+    test('TC4: http URL shows English validation and leaves storage unchanged', async () => {
+        await popup.locator('#check-site-select').selectOption('custom');
+        await popup.locator('#check-site-custom').fill('http://site.com');
+        await popup.locator('#check-site-custom').dispatchEvent('change');
+        const alert = popup.locator('.modal-overlay');
+        await expect(alert).toBeVisible();
+        const message = (await alert.innerText()).trim();
+        const storage = await readStorage();
+        const ui = { validationMessage: message };
+        await record('tc4', { ui, storage });
+        expect(message).toContain('Enter an https address of a public site');
+        expect(storage.proxyCheckSite).toBe('example');
+        expect(storage.proxyCheckCustomUrl).toBe('');
+    });
+
+    test('TC5: disabling proxy check disables site selection', async () => {
+        const toggle = popup.locator('#proxy-check-toggle');
+        await toggle.uncheck();
+        const siteSelect = popup.locator('#check-site-select');
+        const ui = {
+            checked: await toggle.isChecked(),
+            disabled: await siteSelect.isDisabled(),
+            visible: await popup.locator('#check-site-group').isVisible(),
+        };
+        const storage = await readStorage();
+        await record('tc5', { ui, storage });
+        expect(ui.checked).toBe(false);
+        expect(ui.disabled).toBe(true);
+    });
+
+    test('TC6: Russian locale renders the Russian site label', async () => {
+        await popup.locator('#language-select').selectOption('ru');
+        const ui = {
+            language: await popup.locator('#language-select').inputValue(),
+            label: (await popup.locator('label[for="check-site-select"]').innerText()).trim(),
+        };
+        const storage = await readStorage();
+        await record('tc6', { ui, storage });
+        expect(ui.language).toBe('ru');
+        expect(ui.label).toBe('Сайт проверки прокси');
+    });
+});
+
 // QA-052: Визуальная проверка стилизации theme-toggle после FIX-010
 test.describe('QA-052 — theme-toggle visual styling', () => {
     let context: BrowserContext;

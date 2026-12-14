@@ -6,15 +6,17 @@ import { PublicPoolScheduler } from './public-pool-scheduler';
 import { Storage } from '../shared/storage';
 import { I18n } from '../shared/i18n';
 import { SyncService } from '../storage/sync-service';
-import { StorageKeys, SYNC_STORAGE_KEYS, ProxyState, PublicPoolCheckConfig } from '../shared/constants';
-import { ExtensionMessage, StorageChanges, CheckProxyResult, CheckProxyBatchItemResult, CheckProxyBatchResponse, ProxyServer } from '../types';
+import { StorageKeys, SYNC_STORAGE_KEYS, ProxyState, PublicPoolCheckConfig, CheckSiteConfig } from '../shared/constants';
+import { ExtensionMessage, StorageChanges, CheckProxyResult, CheckProxyBatchItemResult, CheckProxyBatchResponse, CheckProxyBatchStep2Evidence, ProxyServer } from '../types';
 import { trackEvent, sendGA4Event } from '../shared/analytics';
+import { isHostInWindow, isCheckUrl, openWindow, closeWindow } from './check-window';
+import { resolveCheckSite } from '../shared/check-site';
 
 const HEARTBEAT_ALARM = 'ga4_heartbeat';
 const HEARTBEAT_INTERVAL_MIN = 10080;
 
 export const publicPoolScheduler = new PublicPoolScheduler({
-    runBatch: checkProxyBatch,
+    runBatch: (proxies, checkSite, skipStep1) => checkProxyBatch(proxies, checkSite, skipStep1),
     refreshProxy: () => ProxyManager.refreshIfConnected(),
 });
 
@@ -134,7 +136,7 @@ chrome.runtime.onMessage.addListener((message: any, sender, sendResponse) => {
             break;
         case 'checkProxyBatch':
             if (message.proxies?.length) {
-                checkProxyBatch(message.proxies)
+                checkProxyBatch(message.proxies, message.checkSite, message.skipStep1)
                     .then(sendResponse)
                     .catch(() => sendResponse({ results: message.proxies.map(() => 'error') }));
                 return true;
@@ -180,6 +182,12 @@ const PROXY_ERRORS = [
 
 chrome.webRequest.onErrorOccurred.addListener(
     async (details) => {
+        try {
+            const host = new URL(details.url).host;
+            if (isHostInWindow(host) || isCheckUrl(details.url)) return;
+        } catch {
+            // ignore malformed URL
+        }
         if (!PROXY_ERRORS.includes(details.error)) return;
 
         const currentState = await Storage.getCurrentState();
@@ -208,6 +216,12 @@ chrome.webRequest.onErrorOccurred.addListener(
 // Auto-recover from error state when a proxied request succeeds
 chrome.webRequest.onCompleted.addListener(
     async (details) => {
+        try {
+            const host = new URL(details.url).host;
+            if (isHostInWindow(host) || isCheckUrl(details.url)) return;
+        } catch {
+            // ignore malformed URL
+        }
         const currentState = await Storage.getCurrentState();
         if (currentState !== ProxyState.ERROR) return;
 
@@ -279,10 +293,20 @@ async function checkProxy(proxy: NonNullable<ExtensionMessage['proxy']>): Promis
         ProxyManager.addTemporaryCredentials(host, port, username, password);
     }
 
+    let checkHost: string | undefined;
     try {
+        const checkSite = resolveCheckSite(
+            await Storage.getProxyCheckSite(),
+            await Storage.getProxyCheckCustomUrl()
+        );
         const testId = crypto.randomUUID();
         const testProxy: Partial<ProxyServer> = { type, host, port };
-        const pacScript = await ProxyManager.generateCheckPacScript(testProxy, testId);
+        const pacScript = await ProxyManager.generateCheckPacScript(testProxy, testId, checkSite);
+
+        if (checkSite.mode === 'https-host') {
+            checkHost = checkSite.host;
+            openWindow(checkHost);
+        }
 
         await new Promise<void>(resolve => {
             chrome.proxy.settings.set(
@@ -291,32 +315,42 @@ async function checkProxy(proxy: NonNullable<ExtensionMessage['proxy']>): Promis
             );
         });
 
-        const url = `http://example.com/?_pulse_check=${testId}`;
+        const url = checkSite.mode === 'http-marker'
+            ? `${checkSite.url}?_pulse_check=${testId}`
+            : checkSite.url;
         let response: Response;
         try {
             // Bypass HTTP cache — the test must hit the network via PAC, not return a cached response.
             response = await fetch(url, {
                 signal: AbortSignal.timeout(CHECK_PROXY_TIMEOUT_MS),
                 cache: 'no-store',
-                headers: {
+                ...(checkSite.mode === 'https-host' ? {
+                    redirect: 'manual' as const,
+                    credentials: 'omit' as const,
+                } : { headers: {
                     'Cache-Control': 'no-cache',
                     'Pragma': 'no-cache',
-                },
+                } }),
             });
         } catch (e) {
-            if (e instanceof DOMException && e.name === 'AbortError') {
+            if (e instanceof DOMException && (e.name === 'AbortError' || e.name === 'TimeoutError')) {
                 return 'timeout';
             }
             return 'error';
         }
 
+        if (checkSite.mode === 'https-host') {
+            return response.type === 'opaqueredirect' || !checkSite.failStatuses.includes(response.status)
+                ? 'ok' : 'error';
+        }
         return response.ok ? 'ok' : 'error';
     } catch (e) {
-        if (e instanceof DOMException && e.name === 'AbortError') {
+        if (e instanceof DOMException && (e.name === 'AbortError' || e.name === 'TimeoutError')) {
             return 'timeout';
         }
         return 'error';
     } finally {
+        if (checkHost) closeWindow(checkHost);
         isChecking = false;
         ProxyManager.removeTemporaryCredentials(host, port);
         await ProxyManager.restoreAfterCheck(wasConnected);
@@ -324,9 +358,8 @@ async function checkProxy(proxy: NonNullable<ExtensionMessage['proxy']>): Promis
 }
 
 // === Батч-проверка публичных прокси ===
-// Один PAC-скрипт с N test-rule (у каждого прокси свой testId) + N параллельных
-// fetch под единственной установкой/восстановлением chrome.proxy.settings —
-// настройки прокси глобальны, менять их на каждый прокси нельзя.
+// HTTP marker checks share a PAC; HTTPS host checks must run sequentially.
+// The mutex and restoration cover both steps because proxy settings are global.
 
 let activeBatchAbort: AbortController | null = null;
 let activeBatchDone: Promise<unknown> | null = null;
@@ -356,7 +389,9 @@ function combineAbortSignals(...signals: AbortSignal[]): AbortSignal {
 }
 
 async function checkProxyBatch(
-    proxies: NonNullable<ExtensionMessage['proxies']>
+    proxies: NonNullable<ExtensionMessage['proxies']>,
+    checkSite?: ExtensionMessage['checkSite'],
+    skipStep1?: ExtensionMessage['skipStep1']
 ): Promise<CheckProxyBatchResponse> {
     if (isChecking) {
         return { busy: true };
@@ -368,48 +403,127 @@ async function checkProxyBatch(
     const run = (async (): Promise<CheckProxyBatchResponse> => {
         const wasConnected = (await Storage.getCurrentState()) === ProxyState.CONNECTED;
         try {
+            const resolvedCheckSite = checkSite ?? resolveCheckSite(
+                await Storage.getProxyCheckSite(),
+                await Storage.getProxyCheckCustomUrl()
+            );
             const entries = proxies.map(({ type, host, port }) => ({
                 proxy: { type, host, port } as Partial<ProxyServer>,
                 testId: crypto.randomUUID(),
             }));
-            const pacScript = await ProxyManager.generateBatchCheckPacScript(entries);
-
-            await new Promise<void>(resolve => {
-                chrome.proxy.settings.set(
-                    { value: { mode: 'pac_script', pacScript: { data: pacScript } }, scope: 'regular' },
-                    resolve
-                );
+            const applyCheckPac = (data: string) => new Promise<void>(resolve => {
+                chrome.proxy.settings.set({ value: { mode: 'pac_script', pacScript: { data } }, scope: 'regular' }, resolve);
             });
+            if (!skipStep1) {
+                const pacScript = await ProxyManager.generateBatchCheckPacScript(entries, resolveCheckSite('example', ''));
+                await applyCheckPac(pacScript);
+            }
 
-            const results = await Promise.all(entries.map(async ({ testId }): Promise<CheckProxyBatchItemResult> => {
+            const step1Results = skipStep1
+                ? proxies.map((): CheckProxyBatchItemResult => 'ok')
+                : await Promise.all(entries.map(async ({ testId }): Promise<CheckProxyBatchItemResult> => {
+                    try {
+                        const response = await fetch(`${CHECK_PROXY_URL}?_pulse_check=${testId}`, {
+                            signal: combineAbortSignals(AbortSignal.timeout(CHECK_PROXY_TIMEOUT_MS), abortController.signal),
+                            cache: 'no-store',
+                            headers: {
+                                'Cache-Control': 'no-cache',
+                                'Pragma': 'no-cache',
+                            },
+                        });
+                        return response.ok ? 'ok' : 'error';
+                    } catch (e) {
+                        if (abortController.signal.aborted) {
+                            return 'aborted';
+                        }
+                        if (e instanceof DOMException && (e.name === 'AbortError' || e.name === 'TimeoutError')) {
+                            return 'timeout';
+                        }
+                        return 'error';
+                    }
+                }));
+
+            const identity = { checkSiteKey: resolvedCheckSite.key, checkSiteUrl: resolvedCheckSite.url };
+            if (resolvedCheckSite.mode === 'http-marker') {
+                return { results: step1Results, step1Results, ...identity };
+            }
+
+            const results = [...step1Results];
+            const step2Evidence: CheckProxyBatchStep2Evidence[] = proxies.map(() => ({ outcome: 'aborted' }));
+            const deadline = Date.now() + CheckSiteConfig.STEP2_BUDGET_MS;
+            for (let i = 0; i < entries.length; i++) {
+                if (step1Results[i] !== 'ok') continue;
+                results[i] = 'aborted';
+                if (abortController.signal.aborted || Date.now() >= deadline) continue;
+
+                const { proxy, testId } = entries[i];
+                const pacScript = await ProxyManager.generateCheckPacScript(proxy, testId, resolvedCheckSite);
+                if (abortController.signal.aborted || Date.now() >= deadline) continue;
+                openWindow(resolvedCheckSite.host);
+                let timeout: ReturnType<typeof setTimeout> | undefined;
                 try {
-                    const response = await fetch(`${CHECK_PROXY_URL}?_pulse_check=${testId}`, {
-                        signal: combineAbortSignals(AbortSignal.timeout(CHECK_PROXY_TIMEOUT_MS), abortController.signal),
-                        cache: 'no-store',
-                        headers: {
-                            'Cache-Control': 'no-cache',
-                            'Pragma': 'no-cache',
-                        },
-                    });
-                    return response.ok ? 'ok' : 'error';
-                } catch (e) {
-                    if (abortController.signal.aborted) {
-                        return 'aborted';
+                    await applyCheckPac(pacScript);
+                    const remaining = deadline - Date.now();
+                    if (abortController.signal.aborted || remaining <= 0) continue;
+                    const timedOut = new AbortController();
+                    const budgetLimited = remaining <= CheckSiteConfig.STEP2_TIMEOUT_MS;
+                    timeout = setTimeout(() => timedOut.abort(), Math.min(remaining, CheckSiteConfig.STEP2_TIMEOUT_MS));
+                    try {
+                        const response = await fetch(resolvedCheckSite.url, {
+                            signal: combineAbortSignals(timedOut.signal, abortController.signal),
+                            redirect: 'manual', credentials: 'omit', cache: 'no-store',
+                        });
+                        const redirect = response.type === 'opaqueredirect';
+                        const siteOk = redirect || !resolvedCheckSite.failStatuses.includes(response.status);
+                        step2Evidence[i] = {
+                            outcome: redirect ? 'opaqueredirect' : 'http',
+                            status: response.status, siteOk,
+                        };
+                    } catch (e) {
+                        if (abortController.signal.aborted || (budgetLimited && timedOut.signal.aborted)) continue;
+                        const isTimeout = timedOut.signal.aborted ||
+                            (e instanceof DOMException && (e.name === 'AbortError' || e.name === 'TimeoutError'));
+                        step2Evidence[i] = { outcome: isTimeout ? 'timeout' : 'networkError', siteOk: false };
                     }
-                    if (e instanceof DOMException && (e.name === 'AbortError' || e.name === 'TimeoutError')) {
-                        return 'timeout';
-                    }
-                    return 'error';
+                } finally {
+                    if (timeout !== undefined) clearTimeout(timeout);
+                    closeWindow(resolvedCheckSite.host);
                 }
-            }));
+            }
 
-            return { results };
+            // Classify only after every attempt: a later success can control an earlier failure.
+            const positiveControlIndex = step2Evidence.findIndex(e => e.siteOk === true);
+            const siteInconclusive = positiveControlIndex === -1;
+            const attempted = step2Evidence.filter(e => e.outcome !== 'aborted');
+            const siteUnreachable = attempted.length >= CheckSiteConfig.SITE_UNREACHABLE_MIN &&
+                attempted.every(e => e.outcome === 'networkError' || e.outcome === 'timeout');
+            step2Evidence.forEach((e, i) => {
+                if (e.outcome === 'aborted') return;
+                if (e.siteOk) {
+                    e.classification = 'siteSuccess';
+                    results[i] = 'ok';
+                } else if (e.outcome === 'http') {
+                    e.classification = 'httpFailure';
+                    results[i] = siteInconclusive ? step1Results[i] : 'error';
+                } else if (!siteInconclusive) {
+                    e.classification = 'participantFailure';
+                    e.positiveControlIndex = positiveControlIndex;
+                    results[i] = e.outcome === 'timeout' ? 'timeout' : 'error';
+                } else {
+                    e.classification = 'inconclusive';
+                    results[i] = step1Results[i];
+                }
+            });
+            return { results, step1Results, siteUnreachable, siteInconclusive, step2Evidence, ...identity };
         } catch {
             return { results: proxies.map((): CheckProxyBatchItemResult => 'error') };
         } finally {
-            isChecking = false;
-            activeBatchAbort = null;
-            await ProxyManager.restoreAfterCheck(wasConnected);
+            try {
+                await ProxyManager.restoreAfterCheck(wasConnected);
+            } finally {
+                isChecking = false;
+                activeBatchAbort = null;
+            }
         }
     })();
 

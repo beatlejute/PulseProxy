@@ -17,7 +17,7 @@ All of your configuration is stored locally using Chrome's storage APIs and is *
 
 ### Chrome Sync (optional)
 
-If you enable the "Sync settings" option, your proxies, presets, theme, and language are synchronized through `chrome.storage.sync` — that is, through your own Google account, by Chrome itself. Sync is off by default and can be turned off at any time in the extension settings.
+If you enable the "Sync settings" option, your proxies, presets, proxy check settings, theme, and language are synchronized through `chrome.storage.sync` — that is, through your own Google account, by Chrome itself. Sync is off by default and can be turned off at any time in the extension settings.
 
 ## What the extension does NOT collect
 
@@ -36,7 +36,7 @@ The extension sends aggregated product-usage events to **Google Analytics 4** (M
 | `onboarding_started` | Extension version, install/update reason |
 | `extension_active_session` | Days since install, total number of proxy activations, extension version, whether a proxy is configured, number of presets |
 | `proxy_activated` | Proxy protocol (http/https/socks4/socks5), activation counter, time since install |
-| `proxy_test_success` / `proxy_test_failure` | Proxy protocol and the **address of the tested proxy** (`type://host:port`), and the error reason on failure |
+| `proxy_test_success` / `proxy_test_failure` | Proxy protocol and the **address of the tested proxy** (`type://host:port`), and the error reason on failure. The `check_site` parameter carries the check-site type, never an address: `example` for example.com, the id of a predefined service (e.g. `youtube`), or `custom` for your own address |
 | `affiliate_link_clicked` | Provider name, placement of the link in the UI, target URL |
 
 Notes:
@@ -52,8 +52,8 @@ Notes:
 | Public proxy list | `raw.githubusercontent.com` → fallback `cdn.jsdelivr.net` | Fetch `sources/proxys.json` for the public proxies catalog; also loaded in background (no more than once every 6 hours) while a preset with the public pool is enabled |
 | Preset templates | `raw.githubusercontent.com` → fallback `cdn.jsdelivr.net` | Fetch ready-made domain sets |
 | Remote configuration | `raw.githubusercontent.com` → fallback `cdn.jsdelivr.net` | Fetch the current promo/referral link |
-| Proxy health check | `http://example.com/?_pulse_check=<random-id>` **through the proxy being tested** | Verify that the proxy actually works |
-| Pool liveness check | `http://example.com/` **through each proxy in the pool** every 15 minutes while pool is enabled | Verify that proxies in the pool remain reachable (same mechanism as manual check in modal) |
+| Proxy health check | `http://example.com/?_pulse_check=<random-id>` **through the proxy being tested** | Verify that the proxy actually works. The check site is selected in settings and includes: `http://example.com/?_pulse_check=<random-id>`, 10 addresses from the "Sites for general checking" table in the plan (`https://youtubei.googleapis.com/`, `https://api.telegram.org/`, `https://graph.instagram.com/`, `https://api.openai.com/v1/models`, `https://api.anthropic.com/v1/models`, `https://discordapp.com/`, `https://api.twitter.com/`, `https://graph.facebook.com/`, `https://help.netflix.com/`, `https://api.linkedin.com/v2/me`), and the HTTPS address specified by the user |
+| Pool liveness check | `http://example.com/` **through each proxy in the pool**, then `https://<first domain of preset>/` through proxies that passed the first step, every 15 minutes while pool is enabled | Verify that proxies in the pool remain reachable (same mechanism as manual check in modal) |
 
 These requests contain no personal data. The health-check request is deliberately routed through the proxy under test, so that proxy's operator sees it — as they would see any request you send through them.
 

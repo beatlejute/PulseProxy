@@ -44,6 +44,10 @@ jest.mock('../../src/shared/storage', () => ({
     Storage: {
         getProxies: jest.fn().mockResolvedValue([]),
         getProxyCheckEnabled: jest.fn().mockResolvedValue(false),
+        getProxyCheckSite: jest.fn().mockResolvedValue('example'),
+        getProxyCheckCustomUrl: jest.fn().mockResolvedValue(''),
+        getCheckResultsBySite: jest.fn().mockResolvedValue({}),
+        get: jest.fn().mockResolvedValue(undefined),
         getPublicProxiesWarningDismissed: jest.fn().mockResolvedValue(false),
         setPublicProxiesWarningDismissed: jest.fn().mockResolvedValue(undefined),
         getPublicProxiesFiltersCollapsed: jest.fn().mockResolvedValue(false),
@@ -428,7 +432,7 @@ describe('showPublicProxiesModal() — фоновая проверка и сор
 
     it('рабочие из кеша поднимаются вверх, нерабочие — вниз, с точками-индикаторами', async () => {
         (Storage.getProxyCheckEnabled as jest.Mock).mockResolvedValue(true);
-        (Storage.getPublicProxyCheckResults as jest.Mock).mockResolvedValue({
+        (Storage.getCheckResultsBySite as jest.Mock).mockResolvedValue({
             'http://1.2.3.4:8080': { status: 'dead', checkedAt: Date.now() },
             'http://5.6.7.8:3128': { status: 'alive', checkedAt: Date.now() },
         });
@@ -555,6 +559,25 @@ describe('public-proxies-modal refactored', () => {
         jest.restoreAllMocks();
     });
 
+    it('renders statuses from the selected site bucket instead of example', async () => {
+        const proxy = { protocol: 'http', ip: '1.2.3.4', port: 8080, score: 4.5,
+            connectionType: 'residential', country: 'US' } as NormalizedPublicProxy;
+        jest.spyOn(PublicProxyCatalog, 'get').mockResolvedValue([proxy]);
+        (Storage.getProxyCheckEnabled as jest.Mock).mockResolvedValue(true);
+        (Storage.getProxyCheckSite as jest.Mock).mockResolvedValue('chatgpt');
+        (Storage.getCheckResultsBySite as jest.Mock).mockResolvedValue({
+            'http://1.2.3.4:8080': { status: 'dead', checkedAt: Date.now(), step: 2 },
+        });
+        (Storage.getPublicProxyCheckResults as jest.Mock).mockResolvedValue({
+            'http://1.2.3.4:8080': { status: 'alive', checkedAt: Date.now() },
+        });
+        await showPublicProxiesModal(jest.fn());
+        expect(Storage.getCheckResultsBySite).toHaveBeenCalledWith('chatgpt:api.openai.com');
+        expect(document.querySelector('.proxy-live-status.dead')).not.toBeNull();
+        expect(document.querySelector('.proxy-live-status.alive')).toBeNull();
+        (Storage.getProxyCheckEnabled as jest.Mock).mockResolvedValue(false);
+    });
+
     it('loads proxies via PublicProxyCatalog.get()', async () => {
         const mockProxies = [
             { protocol: 'http', ip: '1.2.3.4', port: 8080, score: 4.5, connectionType: 'residential', country: 'US' },
@@ -640,5 +663,93 @@ describe('public-proxies-modal refactored', () => {
             connectionType: 'residential',
             country: 'US',
         });
+    });
+});
+
+describe('check site catalog', () => {
+    beforeEach(() => {
+        jest.clearAllMocks();
+        document.body.innerHTML = '';
+        clearPublicProxiesCache();
+        (Storage.getProxyCheckEnabled as jest.Mock).mockResolvedValue(true);
+        (Storage.getPublicProxiesWarningDismissed as jest.Mock).mockResolvedValue(false);
+        (Storage.getPublicProxiesFiltersCollapsed as jest.Mock).mockResolvedValue(false);
+    });
+
+    it('modal reads statuses from selected site bucket', async () => {
+        const proxy = { protocol: 'http', ip: '1.2.3.4', port: 8080, score: 4.5, connectionType: 'residential', country: 'US' } as NormalizedPublicProxy;
+        jest.spyOn(PublicProxyCatalog, 'get').mockResolvedValue([proxy]);
+        (Storage.getProxyCheckSite as jest.Mock).mockResolvedValue('chatgpt');
+        (Storage.getCheckResultsBySite as jest.Mock).mockResolvedValue({
+            'http://1.2.3.4:8080': { status: 'dead', checkedAt: Date.now(), step: 2 },
+        });
+        (Storage.getPublicProxyCheckResults as jest.Mock).mockResolvedValue({
+            'http://1.2.3.4:8080': { status: 'alive', checkedAt: Date.now() },
+        });
+        await showPublicProxiesModal(jest.fn());
+        expect(Storage.getCheckResultsBySite).toHaveBeenCalledWith('chatgpt:api.openai.com');
+        expect(document.querySelector('.proxy-live-status.dead')).not.toBeNull();
+        expect(document.querySelector('.proxy-live-status.alive')).toBeNull();
+    });
+
+    it('changing site setting does not affect current modal session bucket', async () => {
+        const proxy = { protocol: 'http', ip: '1.2.3.4', port: 8080, score: 4.5, connectionType: 'residential', country: 'US' } as NormalizedPublicProxy;
+        jest.spyOn(PublicProxyCatalog, 'get').mockResolvedValue([proxy]);
+        (Storage.getProxyCheckSite as jest.Mock).mockResolvedValue('youtube');
+        (Storage.getCheckResultsBySite as jest.Mock).mockResolvedValue({
+            'http://1.2.3.4:8080': { status: 'alive', checkedAt: Date.now(), step: 2 },
+        });
+        (Storage.getPublicProxyCheckResults as jest.Mock).mockResolvedValue({});
+        await showPublicProxiesModal(jest.fn());
+        expect(Storage.getCheckResultsBySite).toHaveBeenCalledWith('youtube:youtubei.googleapis.com');
+        expect(document.querySelector('.proxy-live-status.alive')).not.toBeNull();
+    });
+
+    it('siteUnreachable and siteInconclusive - modal reads from site bucket (empty when step 2 not written)', async () => {
+        const proxy = { protocol: 'http', ip: '1.2.3.4', port: 8080, score: 4.5, connectionType: 'residential', country: 'US' } as NormalizedPublicProxy;
+        jest.spyOn(PublicProxyCatalog, 'get').mockResolvedValue([proxy]);
+        (Storage.getProxyCheckSite as jest.Mock).mockResolvedValue('chatgpt');
+        (Storage.getCheckResultsBySite as jest.Mock).mockResolvedValue({});
+        (Storage.getPublicProxyCheckResults as jest.Mock).mockResolvedValue({
+            'http://1.2.3.4:8080': { status: 'alive', checkedAt: Date.now() },
+        });
+        (Storage.getProxies as jest.Mock).mockResolvedValue([]);
+        (Storage.getPublicProxyCatalog as jest.Mock).mockResolvedValue({ proxies: [], fetchedAt: 0 });
+        await showPublicProxiesModal(jest.fn());
+        // Автосессия проверки сбрасывает статус в 'unchecked' после отклика {}, затем рендерит кнопку
+        await new Promise(resolve => setTimeout(resolve, 0));
+        expect(Storage.getCheckResultsBySite).toHaveBeenCalledWith('chatgpt:api.openai.com');
+        expect(document.querySelector('.public-proxy-item')).not.toBeNull();
+        // When site bucket is empty, status falls back to 'unchecked' which renders a button
+        expect(document.querySelector('.proxy-check-now-btn')).not.toBeNull();
+    });
+
+    it('custom address with different port/path/query uses separate bucket', async () => {
+        const proxy = { protocol: 'http', ip: '1.2.3.4', port: 8080, score: 4.5, connectionType: 'residential', country: 'US' } as NormalizedPublicProxy;
+        jest.spyOn(PublicProxyCatalog, 'get').mockResolvedValue([proxy]);
+        (Storage.getProxyCheckSite as jest.Mock).mockResolvedValue('custom');
+        (Storage.getProxyCheckCustomUrl as jest.Mock).mockResolvedValue('https://custom-site.invalid:8080/path?query=1');
+        (Storage.getCheckResultsBySite as jest.Mock).mockResolvedValue({
+            'http://1.2.3.4:8080': { status: 'dead', checkedAt: Date.now(), step: 2 },
+        });
+        (Storage.getPublicProxyCheckResults as jest.Mock).mockResolvedValue({});
+        await showPublicProxiesModal(jest.fn());
+        expect(Storage.getCheckResultsBySite).toHaveBeenCalledWith('custom:https://custom-site.invalid:8080/path?query=1');
+        expect(document.querySelector('.proxy-live-status.dead')).not.toBeNull();
+    });
+
+    it('example site reads from publicProxyCheckResults bucket', async () => {
+        const proxy = { protocol: 'http', ip: '1.2.3.4', port: 8080, score: 4.5, connectionType: 'residential', country: 'US' } as NormalizedPublicProxy;
+        jest.spyOn(PublicProxyCatalog, 'get').mockResolvedValue([proxy]);
+        (Storage.getProxyCheckSite as jest.Mock).mockResolvedValue('example');
+        (Storage.getPublicProxyCheckResults as jest.Mock).mockResolvedValue({
+            'http://1.2.3.4:8080': { status: 'alive', checkedAt: Date.now() },
+        });
+        (Storage.getCheckResultsBySite as jest.Mock).mockResolvedValue({
+            'http://1.2.3.4:8080': { status: 'alive', checkedAt: Date.now() },
+        });
+        await showPublicProxiesModal(jest.fn());
+        expect(Storage.getCheckResultsBySite).toHaveBeenCalledWith('example');
+        expect(document.querySelector('.proxy-live-status.alive')).not.toBeNull();
     });
 });

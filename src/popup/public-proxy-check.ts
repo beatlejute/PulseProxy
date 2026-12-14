@@ -25,6 +25,7 @@ import { PublicProxyCheckConfig } from '../shared/constants';
 import { buildCheckQueue } from '../shared/public-proxy-queue';
 import { Storage } from '../shared/storage';
 import { publicProxyCacheKey } from '../storage/public-proxy-check-cache';
+import { CheckSiteDescriptor, resolveCheckSite } from '../shared/check-site';
 
 export { publicProxyCacheKey };
 
@@ -37,6 +38,7 @@ function delay(ms: number): Promise<void> {
 }
 
 export interface PublicProxyCheckSessionOptions {
+    checkSite?: CheckSiteDescriptor;
     /** Полный список прокси из фида */
     proxies: NormalizedPublicProxy[];
     /** Статусы по ключу `protocol://ip:port` (общая с UI мапа) */
@@ -55,6 +57,9 @@ export class PublicProxyCheckSession {
     private loopPromise: Promise<void> | null = null;
     private inFlight: Promise<unknown> | null = null;
     private priorityKeys: string[] = [];
+    private siteHalted = false;
+    private sitePromise: Promise<CheckSiteDescriptor> | null = null;
+    private step2Progress: Record<string, number> = {};
 
     constructor(private readonly opts: PublicProxyCheckSessionOptions) {}
 
@@ -99,6 +104,7 @@ export class PublicProxyCheckSession {
         if (this.opts.statuses.get(key) === 'checking') {
             return;
         }
+        this.siteHalted = false;
         // Спиннер сразу; в очередь элемент попадёт через priorityKeys
         this.opts.statuses.set(key, 'checking');
         this.priorityKeys.push(key);
@@ -124,7 +130,14 @@ export class PublicProxyCheckSession {
             },
             this.priorityKeys
         );
-        const batch = queue.slice(0, PublicProxyCheckConfig.BATCH_SIZE);
+        // Explicit requests retain precedence; unattempted step 2 candidates precede old attempts.
+        const ordered = queue.sort((a, b) => {
+            const aKey = publicProxyCacheKey(a);
+            const bKey = publicProxyCacheKey(b);
+            if (prioritySet.has(aKey) || prioritySet.has(bKey)) return 0;
+            return (this.step2Progress[aKey] ?? 0) - (this.step2Progress[bKey] ?? 0);
+        });
+        const batch = ordered.slice(0, PublicProxyCheckConfig.BATCH_SIZE);
         const batchKeys = new Set(batch.map(publicProxyCacheKey));
         this.priorityKeys = this.priorityKeys.filter(key => !batchKeys.has(key));
         return batch;
@@ -141,7 +154,16 @@ export class PublicProxyCheckSession {
     }
 
     private async loopBody(): Promise<void> {
-        while (this.opts.isAlive() && !this.stopped) {
+        if (!this.opts.isAlive() || this.stopped || this.siteHalted) return;
+        this.sitePromise ??= this.opts.checkSite
+            ? Promise.resolve(this.opts.checkSite)
+            : Promise.all([Storage.getProxyCheckSite(), Storage.getProxyCheckCustomUrl()])
+                .then(([id, url]) => resolveCheckSite(id, url));
+        const checkSite = await this.sitePromise;
+        const siteKey = checkSite.siteId === 'example' ? 'example' : checkSite.key;
+        const progressKey = `publicProxyCheckProgress:${checkSite.key}`;
+        this.step2Progress = (await Storage.get(progressKey) as Record<string, number> | undefined) ?? {};
+        while (this.opts.isAlive() && !this.stopped && !this.siteHalted) {
             if (this.suspended) {
                 await delay(PublicProxyCheckConfig.SUSPEND_POLL_MS);
                 continue;
@@ -158,6 +180,7 @@ export class PublicProxyCheckSession {
             let response: CheckProxyBatchResponse | undefined;
             const request = Promise.resolve(chrome.runtime.sendMessage({
                 action: 'checkProxyBatch',
+                checkSite,
                 proxies: batch.map(proxy => ({ type: proxy.protocol, host: proxy.ip, port: proxy.port })),
             }) as Promise<CheckProxyBatchResponse>);
             this.inFlight = request.catch(() => undefined);
@@ -178,25 +201,59 @@ export class PublicProxyCheckSession {
             }
 
             const updates: PublicProxyCheckResults = {};
+            const step1Updates: PublicProxyCheckResults = {};
             const now = Date.now();
+            const inconclusive = response.siteUnreachable || response.siteInconclusive;
+            let progressChanged = false;
             batch.forEach((proxy, index) => {
                 const key = publicProxyCacheKey(proxy);
-                const result = response?.results?.[index];
+                const step1 = response.step1Results?.[index];
+                if (step1 === 'ok' || step1 === 'error' || step1 === 'timeout') {
+                    step1Updates[key] = { status: step1 === 'ok' ? 'alive' : 'dead', checkedAt: now };
+                }
+                const evidence = response.step2Evidence?.[index];
+                const identityMatches = response.checkSiteKey === checkSite.key && response.checkSiteUrl === checkSite.url;
+                if (checkSite.mode === 'https-host' && identityMatches && evidence && evidence.outcome !== 'aborted') {
+                    this.step2Progress[key] = now;
+                    progressChanged = true;
+                }
+                let result = response.results?.[index];
+                if (checkSite.mode === 'https-host' && step1 === 'ok') {
+                    const control = evidence?.positiveControlIndex;
+                    const positiveControl = control !== undefined && control !== index &&
+                        response.step2Evidence?.[control]?.siteOk === true;
+                    const classified = evidence?.classification === 'siteSuccess' ||
+                        evidence?.classification === 'httpFailure' ||
+                        (evidence?.classification === 'participantFailure' && positiveControl);
+                    if (inconclusive || !identityMatches || !classified || evidence?.outcome === 'aborted') {
+                        result = 'aborted';
+                    }
+                } else if (checkSite.mode === 'https-host' && step1 === undefined) {
+                    result = 'aborted';
+                }
+                const details = checkSite.mode === 'https-host' && step1 === 'ok'
+                    ? { step: 2 as const, step2Evidence: evidence, checkSiteKey: checkSite.key, checkSiteUrl: checkSite.url }
+                    : {};
                 if (result === 'ok') {
                     this.opts.statuses.set(key, 'alive');
-                    updates[key] = { status: 'alive', checkedAt: now };
+                    updates[key] = { status: 'alive', checkedAt: now, ...details };
                 } else if (result === 'error' || result === 'timeout') {
                     this.opts.statuses.set(key, 'dead');
-                    updates[key] = { status: 'dead', checkedAt: now };
+                    updates[key] = { status: 'dead', checkedAt: now, ...details };
                 } else {
                     // 'aborted' или ответ без результата — вернётся в очередь
                     this.opts.statuses.set(key, 'unchecked');
                 }
             });
 
-            if (Object.keys(updates).length > 0) {
-                await Storage.mergePublicProxyCheckResults(updates);
+            if (Object.keys(step1Updates).length > 0) {
+                await Storage.mergeCheckResultsBySite('example', step1Updates);
             }
+            if (Object.keys(updates).length > 0) {
+                await Storage.mergeCheckResultsBySite(siteKey, updates);
+            }
+            if (progressChanged) await Storage.set(progressKey, this.step2Progress);
+            if (inconclusive) this.siteHalted = true;
             this.opts.onUpdate();
         }
     }

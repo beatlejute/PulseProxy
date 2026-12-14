@@ -424,6 +424,23 @@ describe('MigrationService', () => {
         });
     });
 
+    describe('check site setting', () => {
+        it('should migrate both check site keys from local to sync', async () => {
+            mockHelpers.setLocalStorageData({
+                proxyCheckSite: 'youtube',
+                proxyCheckCustomUrl: 'https://example.org/check',
+            });
+            mockHelpers.setSyncStorageData({});
+
+            const migrationService = createMigrationService();
+            await migrationService.migrateToSync();
+
+            const syncData = mockHelpers.getSyncStorageData();
+            expect(syncData.proxyCheckSite).toBe('youtube');
+            expect(syncData.proxyCheckCustomUrl).toBe('https://example.org/check');
+        });
+    });
+
     describe('migrateToLocal()', () => {
         it('should migrate all sync keys from sync to local storage', async () => {
             const syncData = {

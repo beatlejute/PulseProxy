@@ -4,7 +4,8 @@ import { IPresetRepository } from '../types/storage';
 import { IProxyRepository } from '../types/storage';
 import { ISettingsRepository } from '../types/storage';
 import { ExportData, ImportValidationResult, Preset, ProxyServer, ThemeType, SupportedLanguage } from '../types';
-import { EXPORT_FORMAT_VERSION, SUPPORTED_LANGUAGES } from '../shared/constants';
+import { EXPORT_FORMAT_VERSION, PROXY_CHECK_SITE_IDS, SUPPORTED_LANGUAGES } from '../shared/constants';
+import { validateCustomCheckUrl } from '../shared/check-site';
 
 const VALID_PROXY_TYPES = ['http', 'https', 'socks4', 'socks5'];
 
@@ -35,13 +36,15 @@ export class ImportExportService implements IImportExportService {
     }
 
     async exportAll(): Promise<ExportData> {
-        const [presets, proxies, theme, language, proxyByDefault, proxyCheckEnabled] = await Promise.all([
+        const [presets, proxies, theme, language, proxyByDefault, proxyCheckEnabled, proxyCheckSite, proxyCheckCustomUrl] = await Promise.all([
             this.presetRepository.getAll(),
             this.proxyRepository.getAll(),
             this.settingsRepository.getTheme(),
             this.settingsRepository.getLanguage(),
             this.settingsRepository.getProxyByDefault(),
-            this.settingsRepository.getProxyCheckEnabled()
+            this.settingsRepository.getProxyCheckEnabled(),
+            this.settingsRepository.getProxyCheckSite(),
+            this.settingsRepository.getProxyCheckCustomUrl()
         ]);
 
         return {
@@ -54,7 +57,9 @@ export class ImportExportService implements IImportExportService {
                 theme,
                 language: language || 'en',
                 proxyByDefault,
-                proxyCheckEnabled
+                proxyCheckEnabled,
+                proxyCheckSite,
+                proxyCheckCustomUrl
             }
         };
     }
@@ -126,6 +131,35 @@ export class ImportExportService implements IImportExportService {
             errors.push('invalidProxyCheckEnabled');
         }
 
+        // Сайт проверки: незнакомый id не отменяет импорт — он заменяется на example
+        // с предупреждением. Адрес своего сайта проверяется тем же правилом, что и ввод
+        // в настройках; негодный адрес отбрасывается, у пользователя остаётся прежний.
+        if (innerData.proxyCheckSite !== undefined) {
+            const site = innerData.proxyCheckSite;
+            if (typeof site !== 'string' || !(PROXY_CHECK_SITE_IDS as readonly string[]).includes(site)) {
+                warnings.push('unknownCheckSite');
+                innerData.proxyCheckSite = 'example';
+            }
+        }
+        if (innerData.proxyCheckCustomUrl !== undefined) {
+            const rawUrl = innerData.proxyCheckCustomUrl;
+            const urlValid = typeof rawUrl === 'string'
+                && (rawUrl.trim() === '' || validateCustomCheckUrl(rawUrl).ok);
+            if (!urlValid) {
+                warnings.push('invalidCheckSiteCustomUrl');
+                delete innerData.proxyCheckCustomUrl;
+            }
+        }
+        if (innerData.proxyCheckSite === 'custom') {
+            const customUrl = innerData.proxyCheckCustomUrl;
+            const customUsable = typeof customUrl === 'string'
+                && customUrl.trim() !== ''
+                && validateCustomCheckUrl(customUrl).ok;
+            if (!customUsable) {
+                innerData.proxyCheckSite = 'example';
+            }
+        }
+
         if (errors.length > 0) {
             return { valid: false, errors, warnings };
         }
@@ -160,6 +194,28 @@ export class ImportExportService implements IImportExportService {
             }
             if (typeof proxyByDefault === 'boolean') {
                 tasks.push(this.settingsRepository.setProxyByDefault(proxyByDefault));
+            }
+            // Сайт проверки и адрес своего сайта переносятся тем же правилом, что и в
+            // валидации: незнакомый id и custom без годного адреса дают example,
+            // негодный адрес не записывается и прежнее значение не затирает.
+            const siteValue = exportData.data.proxyCheckSite;
+            if (siteValue !== undefined) {
+                const site = typeof siteValue === 'string'
+                    && (PROXY_CHECK_SITE_IDS as readonly string[]).includes(siteValue)
+                    ? siteValue
+                    : 'example';
+                const rawCustomUrl = exportData.data.proxyCheckCustomUrl;
+                const customUrl = typeof rawCustomUrl === 'string' && rawCustomUrl.trim() !== ''
+                    ? validateCustomCheckUrl(rawCustomUrl)
+                    : null;
+                if (site === 'custom' && customUrl?.ok !== true) {
+                    tasks.push(this.settingsRepository.setProxyCheckSite('example'));
+                } else {
+                    tasks.push(this.settingsRepository.setProxyCheckSite(site));
+                    if (customUrl?.ok === true) {
+                        tasks.push(this.settingsRepository.setProxyCheckCustomUrl(customUrl.url));
+                    }
+                }
             }
             await Promise.all(tasks);
         } else {

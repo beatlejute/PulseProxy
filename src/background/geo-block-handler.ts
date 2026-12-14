@@ -4,8 +4,17 @@ import { ProxyManager } from './proxy-manager';
 import { IconManager } from './icon-manager';
 import { setMark, clearMarkIfNotMatching } from './geo-block-marks';
 import { Storage } from '../shared/storage';
+import { isHostInWindow, isCheckUrl } from './check-window';
 
 export function handleGeoBlockResponse(details: chrome.webRequest.OnResponseStartedDetails): void {
+    try {
+        const url = details.url || '';
+        if (isCheckUrl(url)) return;
+        const host = new URL(url).host;
+        if (isHostInWindow(host)) return;
+    } catch {
+        // ignore malformed URL
+    }
     if (details.tabId < 0) return;
     const url = details.url || '';
     const route = ProxyManager.getRouteForUrl(url);
@@ -44,6 +53,14 @@ export function handleGeoBlockResponse(details: chrome.webRequest.OnResponseStar
 }
 
 export function handleGeoBlockRedirect(details: chrome.webRequest.OnBeforeRedirectDetails): void {
+    try {
+        const url = details.url || '';
+        if (isCheckUrl(url)) return;
+        const host = new URL(url).host;
+        if (isHostInWindow(host)) return;
+    } catch {
+        // ignore malformed URL
+    }
     if (details.tabId < 0) return;
     const url = details.url || '';
     const route = ProxyManager.getRouteForUrl(url);

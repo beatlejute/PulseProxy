@@ -7,6 +7,8 @@ import {
 } from '../../src/popup/public-proxy-check';
 import * as queue from '../../src/shared/public-proxy-queue';
 import { StorageKeys } from '../../src/shared/constants';
+import { Storage } from '../../src/shared/storage';
+import { resolveCheckSite } from '../../src/shared/check-site';
 import { NormalizedPublicProxy, PublicProxyLiveStatus } from '../../src/types';
 
 function makeProxy(ip: string, overrides: Partial<NormalizedPublicProxy> = {}): NormalizedPublicProxy {
@@ -169,6 +171,92 @@ describe('public-proxy-check', () => {
     describe('PublicProxyCheckSession', () => {
         const sendMessageMock = chrome.runtime.sendMessage as jest.Mock;
 
+        it('pins the configured site, separates step 1 and retains classified step 2 evidence', async () => {
+            await Storage.setProxyCheckSite('chatgpt');
+            const site = resolveCheckSite('chatgpt');
+            const proxies = [makeProxy('1.1.1.1'), makeProxy('2.2.2.2')];
+            const evidence = [
+                { outcome: 'networkError', classification: 'participantFailure', siteOk: false, positiveControlIndex: 1 },
+                { outcome: 'http', classification: 'siteSuccess', status: 401, siteOk: true },
+            ];
+            const messages: unknown[] = [];
+            sendMessageMock.mockImplementation(async message => {
+                messages.push(message);
+                await Storage.setProxyCheckSite('youtube');
+                return { results: ['error', 'ok'], step1Results: ['ok', 'ok'], step2Evidence: evidence,
+                    checkSiteKey: site.key, checkSiteUrl: site.url };
+            });
+            const statuses = new Map<string, PublicProxyLiveStatus>();
+            const session = createSession(proxies, statuses);
+            await session.start();
+            statuses.set(publicProxyCacheKey(proxies[1]), 'unchecked');
+            session.requestPriorityCheck(proxies[0]);
+            await session.start();
+            expect(messages).toEqual([
+                expect.objectContaining({ checkSite: site }), expect.objectContaining({ checkSite: site }),
+            ]);
+            const example = await Storage.getCheckResultsBySite('example');
+            const selected = await Storage.getCheckResultsBySite(site.key);
+            expect(example[publicProxyCacheKey(proxies[0])].status).toBe('alive');
+            expect(selected[publicProxyCacheKey(proxies[0])]).toEqual(expect.objectContaining({
+                status: 'dead', step: 2, step2Evidence: evidence[0], checkSiteKey: site.key, checkSiteUrl: site.url,
+            }));
+            expect(await Storage.getCheckResultsBySite(resolveCheckSite('youtube').key)).toEqual({});
+        });
+
+        it.each(['siteUnreachable', 'siteInconclusive'])('stops on %s without caching site results or automatic retry', async flag => {
+            await Storage.setProxyCheckSite('chatgpt');
+            const proxies = [makeProxy('1.1.1.1')];
+            const statuses = new Map<string, PublicProxyLiveStatus>();
+            sendMessageMock.mockResolvedValue({ results: ['ok'], step1Results: ['ok'], [flag]: true });
+            const session = createSession(proxies, statuses);
+            await session.start();
+            session.resume();
+            await session.start();
+            expect(sendMessageMock).toHaveBeenCalledTimes(1);
+            expect(statuses.get(publicProxyCacheKey(proxies[0]))).toBe('unchecked');
+            expect(await Storage.getCheckResultsBySite(resolveCheckSite('chatgpt').key)).toEqual({});
+            expect((await Storage.getCheckResultsBySite('example'))[publicProxyCacheKey(proxies[0])].status).toBe('alive');
+        });
+
+        it('continues with the unchecked budget tail and persists only completed step 2 attempts', async () => {
+            await Storage.setProxyCheckSite('chatgpt');
+            const site = resolveCheckSite('chatgpt');
+            const proxies = [makeProxy('1.1.1.1'), makeProxy('2.2.2.2')];
+            const batches: string[][] = [];
+            sendMessageMock.mockImplementation(async message => {
+                batches.push(message.proxies.map((p: { host: string }) => p.host));
+                return { checkSiteKey: site.key, checkSiteUrl: site.url,
+                    step1Results: message.proxies.map(() => 'ok'),
+                    results: batches.length === 1 ? ['ok', 'aborted'] : ['ok'],
+                    step2Evidence: batches.length === 1
+                        ? [{ outcome: 'http', siteOk: true, classification: 'siteSuccess' }, { outcome: 'aborted' }]
+                        : [{ outcome: 'http', siteOk: true, classification: 'siteSuccess' }],
+                };
+            });
+            await createSession(proxies, new Map()).start();
+            expect(batches).toEqual([['1.1.1.1', '2.2.2.2'], ['2.2.2.2']]);
+            const progress = await Storage.get(`publicProxyCheckProgress:${site.key}`) as Record<string, number>;
+            expect(Object.keys(progress).sort()).toEqual(proxies.map(publicProxyCacheKey).sort());
+        });
+
+        it('restores per-site attempt order independently from step 1 and leaves budget skips untouched', async () => {
+            await Storage.setProxyCheckSite('chatgpt');
+            const site = resolveCheckSite('chatgpt');
+            const proxies = [makeProxy('1.1.1.1'), makeProxy('2.2.2.2')];
+            const progressKey = `publicProxyCheckProgress:${site.key}`;
+            await Storage.set(progressKey, { [publicProxyCacheKey(proxies[0])]: 123 });
+            sendMessageMock.mockResolvedValue({ results: ['aborted', 'aborted'], step1Results: ['ok', 'ok'],
+                checkSiteKey: site.key, checkSiteUrl: site.url, siteInconclusive: true,
+                step2Evidence: [{ outcome: 'aborted' }, { outcome: 'aborted' }],
+            });
+            await createSession(proxies, new Map()).start();
+            expect(sendMessageMock).toHaveBeenCalledWith(expect.objectContaining({
+                proxies: [expect.objectContaining({ host: '2.2.2.2' }), expect.objectContaining({ host: '1.1.1.1' })],
+            }));
+            expect(await Storage.get(progressKey)).toEqual({ [publicProxyCacheKey(proxies[0])]: 123 });
+        });
+
         function createSession(
             proxies: NormalizedPublicProxy[],
             statuses: Map<string, PublicProxyLiveStatus>,
@@ -295,6 +383,189 @@ describe('public-proxy-check', () => {
             expect(checkedBatches[0].map(p => p.host)).toEqual(['3.3.3.3']);
             expect(statuses.get(publicProxyCacheKey(target))).toBe('alive');
         });
+    });
+});
+
+describe('check site catalog', () => {
+    const sendMessageMock = chrome.runtime.sendMessage as jest.Mock;
+
+    function createSession(
+        proxies: NormalizedPublicProxy[],
+        statuses: Map<string, PublicProxyLiveStatus>,
+        overrides: Partial<{
+            isAlive: () => boolean;
+            onUpdate: () => void;
+            matcher: (p: NormalizedPublicProxy) => boolean;
+        }> = {}
+    ): PublicProxyCheckSession {
+        return new PublicProxyCheckSession({
+            proxies,
+            statuses,
+            getFilterMatcher: () => overrides.matcher ?? (() => true),
+            isAlive: overrides.isAlive ?? (() => true),
+            onUpdate: overrides.onUpdate ?? (() => undefined),
+        });
+    }
+
+    beforeEach(() => {
+        jest.clearAllMocks();
+        sendMessageMock.mockResolvedValue({});
+    });
+
+    it('message checkProxyBatch carries checkSite of the setting site', async () => {
+        await Storage.setProxyCheckSite('youtube');
+        const proxies = [makeProxy('1.1.1.1'), makeProxy('2.2.2.2')];
+        const statuses = new Map<string, PublicProxyLiveStatus>();
+        let capturedMessage: unknown;
+        sendMessageMock.mockImplementation(async message => {
+            capturedMessage = message;
+            return {
+                results: ['ok', 'ok'], step1Results: ['ok', 'ok'],
+                step2Evidence: [
+                    { outcome: 'http', siteOk: true, classification: 'siteSuccess' },
+                    { outcome: 'http', siteOk: true, classification: 'siteSuccess' },
+                ],
+                checkSiteKey: 'youtube:youtubei.googleapis.com', checkSiteUrl: 'https://youtubei.googleapis.com/',
+            };
+        });
+        const session = createSession(proxies, statuses);
+        await session.start();
+        expect(capturedMessage).toEqual(expect.objectContaining({ checkSite: expect.objectContaining({ siteId: 'youtube' }) }));
+    });
+
+    it('results written to site bucket, step1Results to example bucket', async () => {
+        await Storage.setProxyCheckSite('youtube');
+        const proxies = [makeProxy('1.1.1.1'), makeProxy('2.2.2.2')];
+        const statuses = new Map<string, PublicProxyLiveStatus>();
+        const evidence = [
+            { outcome: 'http', siteOk: true, classification: 'siteSuccess', status: 200 },
+            { outcome: 'networkError', siteOk: false, classification: 'participantFailure', positiveControlIndex: 0 },
+        ];
+        sendMessageMock.mockResolvedValue({
+            results: ['ok', 'error'],
+            step1Results: ['ok', 'ok'],
+            step2Evidence: evidence,
+            checkSiteKey: 'youtube:youtubei.googleapis.com',
+            checkSiteUrl: 'https://youtubei.googleapis.com/',
+        });
+        const session = createSession(proxies, statuses);
+        await session.start();
+        const siteBucket = await Storage.getCheckResultsBySite('youtube:youtubei.googleapis.com');
+        const exampleBucket = await Storage.getCheckResultsBySite('example');
+        expect(siteBucket[publicProxyCacheKey(proxies[0])]).toEqual(expect.objectContaining({ status: 'alive', step: 2 }));
+        expect(siteBucket[publicProxyCacheKey(proxies[1])]).toEqual(expect.objectContaining({ status: 'dead', step: 2 }));
+        expect(exampleBucket[publicProxyCacheKey(proxies[0])].status).toBe('alive');
+        expect(exampleBucket[publicProxyCacheKey(proxies[1])].status).toBe('alive');
+    });
+
+    it('changing setting during session does not change bucket', async () => {
+        await Storage.setProxyCheckSite('youtube');
+        const proxies = [makeProxy('1.1.1.1')];
+        const statuses = new Map<string, PublicProxyLiveStatus>();
+        sendMessageMock.mockImplementation(async message => {
+            await Storage.setProxyCheckSite('chatgpt');
+            return {
+                results: ['ok'], step1Results: ['ok'],
+                step2Evidence: [{ outcome: 'http', siteOk: true, classification: 'siteSuccess' }],
+                checkSiteKey: 'youtube:youtubei.googleapis.com', checkSiteUrl: 'https://youtubei.googleapis.com/',
+            };
+        });
+        const session = createSession(proxies, statuses);
+        await session.start();
+        const siteBucket = await Storage.getCheckResultsBySite('youtube:youtubei.googleapis.com');
+        const chatgptBucket = await Storage.getCheckResultsBySite('chatgpt:api.openai.com');
+        expect(siteBucket[publicProxyCacheKey(proxies[0])]).toBeDefined();
+        expect(chatgptBucket[publicProxyCacheKey(proxies[0])]).toBeUndefined();
+    });
+
+    it('siteUnreachable and siteInconclusive - step 2 results not written, step 1 preserved, session ends', async () => {
+        await Storage.setProxyCheckSite('chatgpt');
+        const proxies = [makeProxy('1.1.1.1'), makeProxy('2.2.2.2')];
+        const statuses = new Map<string, PublicProxyLiveStatus>();
+        let callCount = 0;
+        sendMessageMock.mockImplementation(async () => {
+            callCount++;
+            return { results: ['aborted', 'aborted'], step1Results: ['ok', 'ok'], siteUnreachable: true, checkSiteKey: 'chatgpt:api.openai.com' };
+        });
+        const session = createSession(proxies, statuses);
+        await session.start();
+        await session.start();
+        expect(callCount).toBe(1);
+        const siteBucket = await Storage.getCheckResultsBySite('chatgpt:api.openai.com');
+        const exampleBucket = await Storage.getCheckResultsBySite('example');
+        expect(siteBucket[publicProxyCacheKey(proxies[0])]).toBeUndefined();
+        expect(exampleBucket[publicProxyCacheKey(proxies[0])].status).toBe('alive');
+        expect(statuses.get(publicProxyCacheKey(proxies[0]))).toBe('unchecked');
+    });
+
+    it('multiple budget packages give progress - skipped checked before repeated head, checkedAt not updated until actual check', async () => {
+        await Storage.setProxyCheckSite('youtube');
+        const proxies = [makeProxy('1.1.1.1'), makeProxy('2.2.2.2'), makeProxy('3.3.3.3')];
+        const progressKey = 'publicProxyCheckProgress:youtube:youtubei.googleapis.com';
+        await Storage.set(progressKey, { [publicProxyCacheKey(proxies[0])]: 100 });
+        const statuses = new Map<string, PublicProxyLiveStatus>();
+        const batches: string[][] = [];
+        let alive = true;
+        sendMessageMock.mockImplementation(async message => {
+            batches.push(message.proxies.map((p: { host: string }) => p.host));
+            if (batches.length >= 2) alive = false;
+            return {
+                checkSiteKey: 'youtube:youtubei.googleapis.com', checkSiteUrl: 'https://youtubei.googleapis.com/',
+                step1Results: message.proxies.map(() => 'ok'),
+                results: message.proxies.map((p: { host: string }) => p.host === '1.1.1.1' ? 'aborted' : 'ok'),
+                step2Evidence: message.proxies.map((p: { host: string }) => p.host === '1.1.1.1'
+                    ? { outcome: 'aborted' }
+                    : { outcome: 'http', siteOk: true, classification: 'siteSuccess' }),
+            };
+        });
+        await createSession(proxies, statuses, { isAlive: () => alive }).start();
+        // пропущенные (без прогресса) проверены раньше повторной головы
+        expect(batches[0].indexOf('2.2.2.2')).toBeLessThan(batches[0].indexOf('1.1.1.1'));
+        expect(batches[0].indexOf('3.3.3.3')).toBeLessThan(batches[0].indexOf('1.1.1.1'));
+        const progress = await Storage.get(progressKey) as Record<string, number>;
+        // фактическая проверка пишет прогресс по проверенным
+        expect(progress[publicProxyCacheKey(proxies[1])]).toBeGreaterThan(0);
+        expect(progress[publicProxyCacheKey(proxies[2])]).toBeGreaterThan(0);
+        // непроверенная голова: прогресс не обновлён до фактической проверки
+        expect(progress[publicProxyCacheKey(proxies[0])]).toBe(100);
+    });
+
+    it('changing port/path/query of own address on same host does not use old statuses', async () => {
+        await Storage.setProxyCheckSite('custom');
+        await Storage.set('proxyCheckCustomUrl', 'https://custom-site.invalid:8080/path?query=1');
+        const proxies = [makeProxy('1.1.1.1')];
+        sendMessageMock.mockResolvedValue({
+            results: ['ok'], step1Results: ['ok'],
+            step2Evidence: [{ outcome: 'http', siteOk: true, classification: 'siteSuccess' }],
+            checkSiteKey: 'custom:https://custom-site.invalid:8080/path?query=1',
+            checkSiteUrl: 'https://custom-site.invalid:8080/path?query=1',
+        });
+        await createSession(proxies, new Map()).start();
+        const bucket1 = await Storage.getCheckResultsBySite('custom:https://custom-site.invalid:8080/path?query=1');
+        expect(bucket1[publicProxyCacheKey(proxies[0])]).toBeDefined();
+        await Storage.set('proxyCheckCustomUrl', 'https://custom-site.invalid:9090/other?query=2');
+        sendMessageMock.mockResolvedValue({
+            results: ['ok'], step1Results: ['ok'],
+            step2Evidence: [{ outcome: 'http', siteOk: true, classification: 'siteSuccess' }],
+            checkSiteKey: 'custom:https://custom-site.invalid:9090/other?query=2',
+            checkSiteUrl: 'https://custom-site.invalid:9090/other?query=2',
+        });
+        // новая сессия после смены адреса не переиспользует старые статусы
+        await createSession(proxies, new Map()).start();
+        const bucket2 = await Storage.getCheckResultsBySite('custom:https://custom-site.invalid:9090/other?query=2');
+        expect(bucket2[publicProxyCacheKey(proxies[0])]).toBeDefined();
+        expect(bucket1[publicProxyCacheKey(proxies[0])]).toBeDefined();
+    });
+
+    it('for example writes to publicProxyCheckResults', async () => {
+        await Storage.setProxyCheckSite('example');
+        const proxies = [makeProxy('1.1.1.1')];
+        const statuses = new Map<string, PublicProxyLiveStatus>();
+        sendMessageMock.mockResolvedValue({ results: ['ok'], step1Results: ['ok'], checkSiteKey: 'example:example.com' });
+        const session = createSession(proxies, statuses);
+        await session.start();
+        const exampleBucket = await Storage.getCheckResultsBySite('example');
+        expect(exampleBucket[publicProxyCacheKey(proxies[0])].status).toBe('alive');
     });
 });
 

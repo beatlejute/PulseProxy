@@ -313,6 +313,12 @@ export interface ISettingsRepository {
      * Установить настройку proxyCheckEnabled
      */
     setProxyCheckEnabled(enabled: boolean): Promise<void>;
+
+    getProxyCheckSite(): Promise<string>;
+    setProxyCheckSite(site: string): Promise<void>;
+
+    getProxyCheckCustomUrl(): Promise<string>;
+    setProxyCheckCustomUrl(url: string): Promise<void>;
 }
 
 // ============================================================================

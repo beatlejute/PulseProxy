@@ -5,6 +5,8 @@ import { toASCII } from '../shared/punycode';
 import { matchesDomain } from '../shared/domain-matcher';
 import { trackEvent } from '../shared/analytics';
 import { poolSignature, resolvePoolMembers } from '../shared/public-pool';
+import type { CheckSiteDescriptor } from '../shared/check-site';
+import { presetCheckSite } from '../shared/check-site';
 
 // Routing decision for a URL: which proxy serves it and whether it matched
 // only via the "proxy all sites by default" fallback (no preset rule).
@@ -648,7 +650,9 @@ class ProxyManagerService {
         for (const preset of activePresets) {
             if (preset.isDefault || !preset.publicPool) continue;
 
-            const { members } = resolvePoolMembers(preset.publicPool, catalog, results, Date.now());
+            const checkSite = presetCheckSite(preset.domains);
+            const siteResults = checkSite ? await Storage.getCheckResultsBySite(checkSite.key) : undefined;
+            const { members } = resolvePoolMembers(preset.publicPool, catalog, results, Date.now(), siteResults);
 
             // Geo-block exclusions: read excluded member keys for this preset
             const presetGeoExclusions = await Storage.getPresetGeoExclusions(preset.id);
@@ -896,8 +900,12 @@ class ProxyManagerService {
      * @contract When `isConnected === true` and `generatePacScript` throws, the promise rejects.
      *          In `checkProxy`, this rejection is caught and converted to return value `'error'`.
      */
-    async generateCheckPacScript(testProxy: Partial<ProxyServer>, testId: string): Promise<string> {
-        return this.generateBatchCheckPacScript([{ proxy: testProxy, testId }]);
+    async generateCheckPacScript(
+        testProxy: Partial<ProxyServer>,
+        testId: string,
+        checkSite?: CheckSiteDescriptor
+    ): Promise<string> {
+        return this.generateBatchCheckPacScript([{ proxy: testProxy, testId }], checkSite);
     }
 
     /**
@@ -914,11 +922,26 @@ class ProxyManagerService {
      * @contract When `isConnected === true` and `generatePacScript` throws, the promise rejects.
      *          Callers catch the rejection and convert it to an error result.
      */
-    async generateBatchCheckPacScript(entries: Array<{ proxy: Partial<ProxyServer>; testId: string }>): Promise<string> {
+    async generateBatchCheckPacScript(
+        entries: Array<{ proxy: Partial<ProxyServer>; testId: string }>,
+        checkSite?: CheckSiteDescriptor
+    ): Promise<string> {
+        const site = checkSite ?? {
+            host: 'example.com',
+            mode: 'http-marker' as const,
+        };
+
+        if (site.mode === 'https-host' && entries.length > 1) {
+            throw new Error('https-host checks support one proxy per PAC script');
+        }
+
         const testRule = entries.map(({ proxy, testId }) => {
             const proxyString = this.formatProxyForPac(proxy);
             const safeTestId = testId.replace(/[^a-zA-Z0-9-]/g, '');
-            return `if (host === "example.com" && url.indexOf("_pulse_check=${safeTestId}") !== -1) return ${JSON.stringify(proxyString)};`;
+            const urlMatch = site.mode === 'http-marker'
+                ? ` && url.indexOf("_pulse_check=${safeTestId}") !== -1`
+                : '';
+            return `if (host === ${JSON.stringify(site.host)}${urlMatch}) return ${JSON.stringify(proxyString)};`;
         }).join('\n                ');
 
         if (this.isConnected) {

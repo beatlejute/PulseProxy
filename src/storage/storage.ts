@@ -1,7 +1,7 @@
 import { StorageData, StorageKey, ProxyStateType, ThemeType, SupportedLanguage, StorageChanges, Preset, ProxyServer, ExportData, ImportValidationResult, PublicPoolConfig, PublicProxyCatalogCache, PublicProxyCheckResults } from '../types';
 import { pruneCheckResults, mergeCheckResults } from './public-proxy-check-cache';
 import { IStorageBackend, ISettingsRepository, IPresetRepository, IProxyRepository, IMigrationService, IImportExportService, SyncMergeStats } from '../types/storage';
-import { StorageKeys, ProxyState } from '../shared/constants';
+import { StorageKeys, ProxyState, PROXY_CHECK_SITE_IDS, CheckSiteConfig } from '../shared/constants';
 import { StorageBackend, PresetRepository } from './preset-repository';
 import { ProxyRepository } from './proxy-repository';
 import { MigrationService } from './migration-service';
@@ -105,9 +105,39 @@ export class StorageService implements IStorageBackend, ISettingsRepository {
     async setProxyByDefault(enabled: boolean): Promise<void> { return this.setTyped(StorageKeys.PROXY_BY_DEFAULT as StorageKey, enabled); }
     async getProxyCheckEnabled(): Promise<boolean> { const value = await this.getTyped(StorageKeys.PROXY_CHECK_ENABLED as StorageKey) as boolean | undefined; return value ?? true; }
     async setProxyCheckEnabled(enabled: boolean): Promise<void> { return this.setTyped(StorageKeys.PROXY_CHECK_ENABLED as StorageKey, enabled); }
+    async getProxyCheckSite(): Promise<string> { const value = await this.getTyped(StorageKeys.PROXY_CHECK_SITE as StorageKey) as string | undefined; const allowed = PROXY_CHECK_SITE_IDS as unknown as string[]; if (value && allowed.includes(value)) return value; return 'example'; }
+    async setProxyCheckSite(site: string): Promise<void> { const allowed = PROXY_CHECK_SITE_IDS as unknown as string[]; return this.setTyped(StorageKeys.PROXY_CHECK_SITE as StorageKey, allowed.includes(site) ? site : 'example'); }
+    async getProxyCheckCustomUrl(): Promise<string> { const value = await this.getTyped(StorageKeys.PROXY_CHECK_CUSTOM_URL as StorageKey) as string | undefined; return typeof value === 'string' ? value : ''; }
+    async setProxyCheckCustomUrl(url: string): Promise<void> { return this.setTyped(StorageKeys.PROXY_CHECK_CUSTOM_URL as StorageKey, typeof url === 'string' ? url : ''); }
     async getPublicProxiesWarningDismissed(): Promise<boolean> { const value = await this.getTyped(StorageKeys.PUBLIC_PROXIES_WARNING_DISMISSED as StorageKey) as boolean | undefined; return value ?? false; }
     async setPublicProxiesWarningDismissed(dismissed: boolean): Promise<void> { return this.setTyped(StorageKeys.PUBLIC_PROXIES_WARNING_DISMISSED as StorageKey, dismissed); }
     async getPublicProxyCheckResults(): Promise<PublicProxyCheckResults> { const raw = await this.getTyped(StorageKeys.PUBLIC_PROXY_CHECK_RESULTS as StorageKey) as PublicProxyCheckResults | undefined; return pruneCheckResults(raw ?? {}, Date.now()); }
+    async getCheckResultsBySite(site: string): Promise<PublicProxyCheckResults> {
+        const key = site === 'example' ? StorageKeys.PUBLIC_PROXY_CHECK_RESULTS as StorageKey : (`publicProxyCheckResults:${site}` as StorageKey);
+        const raw = await this.getTyped(key) as PublicProxyCheckResults | undefined;
+        const ttl = site === 'example' ? CheckSiteConfig.CACHE_TTL_MS : CheckSiteConfig.RECHECK_INTERVAL_MS;
+        return pruneCheckResults(raw ?? {}, Date.now(), ttl);
+    }
+    async mergeCheckResultsBySite(site: string, updates: PublicProxyCheckResults): Promise<void> {
+        const key = site === 'example' ? StorageKeys.PUBLIC_PROXY_CHECK_RESULTS as StorageKey : (`publicProxyCheckResults:${site}` as StorageKey);
+        const current = await this.getTyped(key) as PublicProxyCheckResults | undefined;
+        return this.setTyped(key, mergeCheckResults(current ?? {}, updates));
+    }
+
+    async retainCheckResultBuckets(keys: string[]): Promise<void> {
+        const prefix = CheckSiteConfig.CHECK_RESULTS_KEY_PREFIX;
+        const keepKeys = new Set(keys.map(k => k === 'example' ? StorageKeys.PUBLIC_PROXY_CHECK_RESULTS : `${prefix}${k}`));
+        keepKeys.add(StorageKeys.PUBLIC_PROXY_CHECK_RESULTS);
+        const allKeys = await new Promise<string[]>((resolve) => {
+            chrome.storage.local.get(null, (items) => resolve(Object.keys(items)));
+        });
+        const toRemove = allKeys
+            .filter(key => key.startsWith(prefix) && !keepKeys.has(key));
+        if (toRemove.length > 0) {
+            await this.remove(toRemove);
+        }
+    }
+
     async getPublicProxyCatalog(): Promise<PublicProxyCatalogCache | undefined> {
         const raw = await this.getTyped(StorageKeys.PUBLIC_PROXY_CATALOG as StorageKey) as PublicProxyCatalogCache | undefined;
         if (!raw || typeof raw !== 'object' || typeof raw.fetchedAt !== 'number' || !Array.isArray(raw.proxies)) {

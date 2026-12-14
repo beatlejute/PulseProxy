@@ -658,6 +658,26 @@
     "message": "Aufgrund von Geo-Block entfernt: $1",
     "description": "Public pool geo removed message"
   },
+  "labelCheckSite": {
+    "message": "Proxy-Check-Website",
+    "description": "Website für Proxy-Überprüfung"
+  },
+  "checkSiteCustom": {
+    "message": "Eigene Adresse",
+    "description": "Benutzerdefinierte Überprüfungsadresse"
+  },
+  "checkSiteCustomPlaceholder": {
+    "message": "https://example.org/",
+    "description": "Platzhalter für benutzerdefinierte URL"
+  },
+  "checkSiteCustomHint": {
+    "message": "Verwenden Sie eine Adresse, die Sie nicht in Tabs öffnen: während der Prüfung läuft sie über den getesteten Proxy",
+    "description": "Hinweis für benutzerdefinierte Adresse"
+  },
+  "checkSiteInvalid": {
+    "message": "Geben Sie eine https-Adresse einer öffentlichen Website ein",
+    "description": "Fehler bei ungültiger URL"
+  },
   "publicPoolGeoRestore": {
     "message": "Entfernte wiederherstellen",
     "description": "Public pool geo restore message"

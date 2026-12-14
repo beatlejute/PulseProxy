@@ -18,6 +18,7 @@ Current version: **1.5.0**
 - **Multi-proxy list**: Store several servers, mark one as default, assign a name and a color marker to each
 - **Quick input parsing**: Paste `socks5://user:pass@host:port` or `host:port` — the form is filled in automatically
 - **Proxy Health Check**: Optional automatic validation on add — dead or unreachable proxies are marked as error/timeout and are not silently treated as working
+- **Proxy check site**: Select a site for proxy checking — default `example.com`, 10 public services with their own HTTPS addresses, or a custom HTTPS address. The check site selection persists across restarts and syncs between devices.
 - **Public Proxies Catalog**: Built-in list of free proxies (updated in this repository) with filters, search by `IP:Port`, and background liveness checking with a 24-hour result cache
 
 ### Routing rules
@@ -126,7 +127,7 @@ After entering a proxy address, the extension verifies its availability (when "C
 
 1. Go to the "Proxy" tab and open the public proxies list
 2. Filter by protocol, country, and speed, or search for a specific `IP:Port`
-3. The extension checks entries in the background and sorts them by liveness; results are cached for 24 hours
+3. The extension checks entries in two steps: first all proxies in bulk on `http://example.com/`, then one by one on the selected site — only those that passed the first step. Results are sorted by liveness and cached for 24 hours.
 4. Add a suitable proxy to your list in one click
 
 > Public proxies are free and shared — they may be slow, unstable, and insecure. Do not send sensitive data through them.

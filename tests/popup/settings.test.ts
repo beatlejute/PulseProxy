@@ -10,6 +10,10 @@ jest.mock('../../src/shared/storage', () => ({
         setSyncEnabled: jest.fn().mockResolvedValue(undefined),
         getProxyCheckEnabled: jest.fn().mockResolvedValue(true),
         setProxyCheckEnabled: jest.fn().mockResolvedValue(undefined),
+        getProxyCheckSite: jest.fn().mockResolvedValue('example'),
+        setProxyCheckSite: jest.fn().mockResolvedValue(undefined),
+        getProxyCheckCustomUrl: jest.fn().mockResolvedValue(''),
+        setProxyCheckCustomUrl: jest.fn().mockResolvedValue(undefined),
         getTheme: jest.fn().mockResolvedValue('light'),
         getStoredTheme: jest.fn().mockResolvedValue(undefined),
         setTheme: jest.fn().mockResolvedValue(undefined),
@@ -720,6 +724,139 @@ describe('settings.ts - SettingsService', () => {
         });
     });
 
+    describe('check site selector', () => {
+        const waitForAsync = () => new Promise(resolve => setTimeout(resolve, 10));
+        const getGroup = () => document.getElementById('check-site-group') as HTMLElement;
+        const getSelect = () => document.getElementById('check-site-select') as HTMLSelectElement;
+        const getCustomInput = () => document.getElementById('check-site-custom') as HTMLInputElement;
+        const getHint = () => getGroup().querySelector('.check-site-hint') as HTMLElement;
+        const getProxyToggle = () => document.getElementById('proxy-check-toggle') as HTMLInputElement;
+
+        beforeEach(() => {
+            // Разметка блока выбора сайта — по образцу popup.html:106-124
+            document.body.insertAdjacentHTML('beforeend', `
+                <div class="setting-group check-site-group" id="check-site-group" style="display:none;">
+                    <label for="check-site-select" data-i18n="labelCheckSite">Check site</label>
+                    <select id="check-site-select">
+                        <option value="example">example.com</option>
+                        <option value="youtube">YouTube</option>
+                        <option value="telegram">Telegram</option>
+                        <option value="instagram">Instagram</option>
+                        <option value="chatgpt">ChatGPT</option>
+                        <option value="claude">Claude</option>
+                        <option value="discord">Discord</option>
+                        <option value="x">X</option>
+                        <option value="facebook">Facebook</option>
+                        <option value="netflix">Netflix</option>
+                        <option value="linkedin">LinkedIn</option>
+                        <option value="custom" data-i18n="checkSiteCustom">custom</option>
+                    </select>
+                    <input id="check-site-custom" type="text" data-i18n-placeholder="checkSiteCustomPlaceholder" style="display:none;" />
+                    <div class="check-site-hint" data-i18n="checkSiteCustomHint" style="display:none;">Hint</div>
+                </div>
+            `);
+
+            (Storage.getProxyCheckSite as jest.Mock).mockResolvedValue('example');
+            (Storage.getProxyCheckCustomUrl as jest.Mock).mockResolvedValue('');
+        });
+
+        it('should select example by default and hide custom field and hint', async () => {
+            await Settings.init();
+
+            expect(getSelect().value).toBe('example');
+            expect(getCustomInput().style.display).toBe('none');
+            expect(getHint().style.display).toBe('none');
+        });
+
+        it('should write proxyCheckSite on change to youtube', async () => {
+            await Settings.init();
+
+            getSelect().value = 'youtube';
+            getSelect().dispatchEvent(new Event('change'));
+            await waitForAsync();
+
+            expect(Storage.setProxyCheckSite).toHaveBeenCalledWith('youtube');
+            expect(Storage.setProxyCheckCustomUrl).not.toHaveBeenCalled();
+        });
+
+        it('should show custom field and hint without writing proxyCheckSite when no address saved', async () => {
+            await Settings.init();
+
+            getSelect().value = 'custom';
+            getSelect().dispatchEvent(new Event('change'));
+            await waitForAsync();
+
+            expect(getCustomInput().style.display).toBe('block');
+            expect(getHint().style.display).toBe('block');
+            expect(Storage.setProxyCheckSite).not.toHaveBeenCalled();
+        });
+
+        it('should write normalized punycode url and custom on valid address change', async () => {
+            await Settings.init();
+
+            getSelect().value = 'custom';
+            getSelect().dispatchEvent(new Event('change'));
+            await waitForAsync();
+
+            getCustomInput().value = 'пример.рф';
+            getCustomInput().dispatchEvent(new Event('change'));
+            await waitForAsync();
+
+            expect(Storage.setProxyCheckCustomUrl).toHaveBeenCalledWith('https://xn--e1afmkfd.xn--p1ai/');
+            expect(Storage.setProxyCheckSite).toHaveBeenCalledWith('custom');
+        });
+
+        it('should showAlert checkSiteInvalid and keep storage untouched on invalid address', async () => {
+            await Settings.init();
+
+            getSelect().value = 'custom';
+            getSelect().dispatchEvent(new Event('change'));
+            await waitForAsync();
+
+            getCustomInput().value = 'http://site.com';
+            getCustomInput().dispatchEvent(new Event('change'));
+            await waitForAsync();
+
+            expect(showAlert).toHaveBeenCalledWith('checkSiteInvalid', 'settings');
+            expect(Storage.setProxyCheckSite).not.toHaveBeenCalled();
+            expect(Storage.setProxyCheckCustomUrl).not.toHaveBeenCalled();
+        });
+
+        it('should write custom immediately when valid address already saved', async () => {
+            (Storage.getProxyCheckCustomUrl as jest.Mock).mockResolvedValue('https://example.org/');
+
+            await Settings.init();
+
+            getSelect().value = 'custom';
+            getSelect().dispatchEvent(new Event('change'));
+            await waitForAsync();
+
+            expect(Storage.setProxyCheckSite).toHaveBeenCalledWith('custom');
+            expect(Storage.setProxyCheckCustomUrl).toHaveBeenCalledWith('https://example.org/');
+        });
+
+        it('should make site choice inactive when proxy check toggle is off', async () => {
+            (Storage.getProxyCheckEnabled as jest.Mock).mockResolvedValue(false);
+
+            await Settings.init();
+
+            expect(getProxyToggle().checked).toBe(false);
+            expect(getGroup().style.display).toBe('none');
+        });
+
+        it('should make site choice active when proxy check toggle is turned on', async () => {
+            (Storage.getProxyCheckEnabled as jest.Mock).mockResolvedValue(false);
+
+            await Settings.init();
+
+            getProxyToggle().checked = true;
+            getProxyToggle().dispatchEvent(new Event('change'));
+            await waitForAsync();
+
+            expect(getGroup().style.display).toBe('block');
+        });
+    });
+
     describe('initThemeToggle()', () => {
         afterEach(() => {
             delete (window as unknown as { matchMedia?: unknown }).matchMedia;
@@ -919,7 +1056,48 @@ describe('settings.ts - SettingsService', () => {
             expect(Storage.init).toHaveBeenCalled();
         });
 
-        it('should handle file input without files', async () => {
+        describe('check site disabled', () => {
+        it('select and custom disabled when proxy check off', async () => {
+            document.body.innerHTML = `
+                <input type="checkbox" id="proxy-check-toggle" checked>
+                <div id="check-site-group">
+                    <select id="check-site-select"><option value="example">example</option><option value="custom">custom</option></select>
+                    <input type="text" id="check-site-custom">
+                </div>`;
+            (Storage.getProxyCheckEnabled as jest.Mock).mockResolvedValue(false);
+            (Storage.getProxyCheckSite as jest.Mock).mockResolvedValue('example');
+            await Settings.init();
+            const toggle = document.getElementById('proxy-check-toggle') as HTMLInputElement;
+            const select = document.getElementById('check-site-select') as HTMLSelectElement;
+            const custom = document.getElementById('check-site-custom') as HTMLInputElement;
+            toggle.checked = false;
+            toggle.dispatchEvent(new Event('change'));
+            await new Promise(r => setTimeout(r, 50));
+            expect(select.disabled).toBe(true);
+            expect(custom.disabled).toBe(true);
+        });
+
+        it('select and custom enabled when proxy check on', async () => {
+            document.body.innerHTML = `
+                <input type="checkbox" id="proxy-check-toggle">
+                <div id="check-site-group">
+                    <select id="check-site-select"><option value="example">example</option></select>
+                    <input type="text" id="check-site-custom">
+                </div>`;
+            (Storage.getProxyCheckEnabled as jest.Mock).mockResolvedValue(true);
+            await Settings.init();
+            const toggle = document.getElementById('proxy-check-toggle') as HTMLInputElement;
+            const select = document.getElementById('check-site-select') as HTMLSelectElement;
+            const custom = document.getElementById('check-site-custom') as HTMLInputElement;
+            toggle.checked = true;
+            toggle.dispatchEvent(new Event('change'));
+            await new Promise(r => setTimeout(r, 50));
+            expect(select.disabled).toBe(false);
+            expect(custom.disabled).toBe(false);
+        });
+    });
+
+    it('should handle file input without files', async () => {
             await Settings.init();
 
             const fileInput = document.getElementById('import-file-input') as HTMLInputElement;

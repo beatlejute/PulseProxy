@@ -62,7 +62,8 @@ export function resolvePoolMembers(
     config: PublicPoolConfig,
     catalog: NormalizedPublicProxy[],
     results: PublicProxyCheckResults,
-    now: number
+    now: number,
+    siteResults?: PublicProxyCheckResults
 ): PoolResolution {
     // 1. Фильтр по протоколу, стране, типу соединения, мин. рейтингу.
     const protocols =
@@ -84,7 +85,7 @@ export function resolvePoolMembers(
     });
 
     // 2. Исключаем прокси со статусом 'dead'.
-    const members = candidates.filter((proxy) => {
+    let members = candidates.filter((proxy) => {
         const key = poolMemberKey(proxy);
         const entry = results[key];
         return !entry || entry.status !== 'dead';
@@ -98,6 +99,12 @@ export function resolvePoolMembers(
         return ka < kb ? -1 : ka > kb ? 1 : 0;
     });
 
+    if (siteResults) {
+        const siteMembers = members.filter(proxy => siteResults[poolMemberKey(proxy)]?.status !== 'dead');
+        // A site failure must not remove the last step-one candidate.
+        members = siteMembers.length > 0 ? siteMembers : members.slice(0, 1);
+    }
+
     if (members.length > PublicPoolCheckConfig.MAX_MEMBERS) {
         members.length = PublicPoolCheckConfig.MAX_MEMBERS;
     }
@@ -105,7 +112,7 @@ export function resolvePoolMembers(
     // 4. needsCheck: нет результата или результат старше RECHECK_INTERVAL_MS.
     const needsCheck = members.filter((proxy) => {
         const key = poolMemberKey(proxy);
-        const entry = results[key];
+        const entry = siteResults ? siteResults[key] : results[key];
         if (!entry || typeof entry.checkedAt !== 'number') return true;
         return now - entry.checkedAt >= PublicPoolCheckConfig.RECHECK_INTERVAL_MS;
     });

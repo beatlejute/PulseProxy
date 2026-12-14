@@ -9,6 +9,7 @@ import { trackEvent, buildAffiliateUrl } from '../shared/analytics';
 import { parseProxyString } from '../shared/proxy-parser';
 import { PublicProxyCheckSession, publicProxyCacheKey, sortByLiveStatus } from './public-proxy-check';
 import { PublicProxyCatalog } from '../shared/public-proxy-catalog';
+import { resolveCheckSite } from '../shared/check-site';
 
 export { normalizeProxies } from '../shared/public-proxy-catalog';
 
@@ -235,9 +236,12 @@ async function loadAndRenderPublicProxies(
         // Фоновая проверка живости: статусы из кеша (TTL сутки) + live-сессия.
         // Управляется той же настройкой, что и проверка перед добавлением.
         const autoCheckEnabled = await Storage.getProxyCheckEnabled();
+        const checkSite = autoCheckEnabled
+            ? resolveCheckSite(await Storage.getProxyCheckSite(), await Storage.getProxyCheckCustomUrl())
+            : resolveCheckSite('example');
         const liveStatuses = new Map<string, PublicProxyLiveStatus>();
         if (autoCheckEnabled) {
-            const cachedResults = await Storage.getPublicProxyCheckResults();
+            const cachedResults = await Storage.getCheckResultsBySite(checkSite.siteId === 'example' ? 'example' : checkSite.key);
             for (const [key, entry] of Object.entries(cachedResults)) {
                 liveStatuses.set(key, entry.status);
             }
@@ -292,6 +296,7 @@ async function loadAndRenderPublicProxies(
 
         if (autoCheckEnabled) {
             checkSession = new PublicProxyCheckSession({
+                checkSite,
                 proxies,
                 statuses: liveStatuses,
                 // Матчер читает актуальные фильтры перед каждым батчем —

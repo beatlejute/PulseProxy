@@ -658,6 +658,26 @@
     "message": "因地理封锁而移除: $1",
     "description": "Public pool geo removed message"
   },
+  "labelCheckSite": {
+    "message": "代理检查站点",
+    "description": "代理检查站点"
+  },
+  "checkSiteCustom": {
+    "message": "自定义地址",
+    "description": "自定义检查地址"
+  },
+  "checkSiteCustomPlaceholder": {
+    "message": "https://example.org/",
+    "description": "自定义URL占位符"
+  },
+  "checkSiteCustomHint": {
+    "message": "请使用您不会在标签页中打开的地址: 检查期间它通过被测试的代理",
+    "description": "自定义地址提示"
+  },
+  "checkSiteInvalid": {
+    "message": "输入公共网站的https地址",
+    "description": "无效URL错误"
+  },
   "publicPoolGeoRestore": {
     "message": "恢复移除",
     "description": "Public pool geo restore message"

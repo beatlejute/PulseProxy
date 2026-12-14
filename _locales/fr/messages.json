@@ -658,6 +658,26 @@
     "message": "Supprimé après blocage géographique: $1",
     "description": "Public pool geo removed message"
   },
+  "labelCheckSite": {
+    "message": "Site de vérification du proxy",
+    "description": "Site de vérification du proxy"
+  },
+  "checkSiteCustom": {
+    "message": "Adresse personnalisée",
+    "description": "Adresse personnalisée de vérification"
+  },
+  "checkSiteCustomPlaceholder": {
+    "message": "https://example.org/",
+    "description": "Espace réservé pour URL personnalisée"
+  },
+  "checkSiteCustomHint": {
+    "message": "Utilisez une adresse que vous n'ouvrez pas dans des onglets : pendant la vérification elle passe par le proxy testé",
+    "description": "Conseil pour adresse personnalisée"
+  },
+  "checkSiteInvalid": {
+    "message": "Entrez une adresse https d'un site public",
+    "description": "Erreur pour URL invalide"
+  },
   "publicPoolGeoRestore": {
     "message": "Rétablir supprimé",
     "description": "Public pool geo restore message"

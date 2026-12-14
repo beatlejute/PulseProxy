@@ -630,6 +630,26 @@
     "message": "Removed after geo-block: $1",
     "description": "Public pool geo removed message"
   },
+  "labelCheckSite": {
+    "message": "Proxy check site",
+    "description": "Site for proxy verification"
+  },
+  "checkSiteCustom": {
+    "message": "Custom address",
+    "description": "Custom verification address"
+  },
+  "checkSiteCustomPlaceholder": {
+    "message": "https://example.org/",
+    "description": "Placeholder for custom URL"
+  },
+  "checkSiteCustomHint": {
+    "message": "Use an address you do not open in tabs: during a check it goes through the proxy being tested",
+    "description": "Hint for custom address"
+  },
+  "checkSiteInvalid": {
+    "message": "Enter an https address of a public site",
+    "description": "Error for invalid URL"
+  },
   "publicPoolGeoRestore": {
     "message": "Restore removed",
     "description": "Public pool geo restore message"

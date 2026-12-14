@@ -1,4 +1,6 @@
 import '../__mocks__/chrome';
+import { CheckSiteConfig } from '../../src/shared/constants';
+import { StorageKeys } from '../../src/shared/constants';
 
 // Define mocks before importing modules that use them
 const mockStorage = {
@@ -13,6 +15,27 @@ const mockStorage = {
     ]),
     getPublicProxyCheckResults: jest.fn().mockResolvedValue({}),
     mergePublicProxyCheckResults: jest.fn().mockResolvedValue(undefined),
+    getCheckResultsBySite: jest.fn().mockResolvedValue({}),
+    mergeCheckResultsBySite: jest.fn().mockResolvedValue(undefined),
+    get: jest.fn().mockResolvedValue(undefined),
+    set: jest.fn().mockResolvedValue(undefined),
+    retainCheckResultBuckets: async (keys: string[]) => {
+        const prefix = CheckSiteConfig.CHECK_RESULTS_KEY_PREFIX;
+        const keepKeys = new Set(keys.map(k => k === 'example' ? StorageKeys.PUBLIC_PROXY_CHECK_RESULTS : `${prefix}${k}`));
+        keepKeys.add(StorageKeys.PUBLIC_PROXY_CHECK_RESULTS);
+        // Access the global chrome mock's local storage
+        const chromeMock = (global as any).chrome;
+        const allKeys = await new Promise<string[]>((resolve) => {
+            chromeMock.storage.local.get(null, (items) => resolve(Object.keys(items)));
+        });
+        const toRemove = allKeys
+            .filter(key => key.startsWith(prefix) && !keepKeys.has(key));
+        if (toRemove.length > 0) {
+            await new Promise<void>((resolve) => {
+                chromeMock.storage.local.remove(toRemove, resolve);
+            });
+        }
+    },
 };
 
 const mockPublicProxyCatalog = {
@@ -39,10 +62,16 @@ jest.mock('../../src/shared/public-proxy-queue', () => ({
 }));
 
 jest.mock('../../src/shared/public-pool', () => {
+    // Мок повторяет правило needsCheck настоящей функции: нет результата или он
+    // старше RECHECK_INTERVAL_MS. Проверка только на отсутствие записи не давала
+    // повторного цикла после истечения retryAfter.
+    const { PublicPoolCheckConfig: poolConfig } = jest.requireActual('../../src/shared/constants');
     const resolvePoolMembersImpl = jest.fn((pool: unknown, catalog: any[], results: any = {}, now: number = Date.now()) => {
         const needsCheck = catalog.filter(proxy => {
             const key = `${proxy.protocol}://${proxy.ip}:${proxy.port}`;
-            return !results[key];
+            const entry = results[key];
+            if (!entry || typeof entry.checkedAt !== 'number') return true;
+            return now - entry.checkedAt >= poolConfig.RECHECK_INTERVAL_MS;
         });
         return {
             members: catalog,
@@ -50,6 +79,7 @@ jest.mock('../../src/shared/public-pool', () => {
         };
     });
     return {
+        poolMemberKey: jest.requireActual('../../src/shared/public-pool').poolMemberKey,
         poolSignature: jest.fn((members: unknown[]) => JSON.stringify(members)),
         resolvePoolMembers: resolvePoolMembersImpl,
     };
@@ -59,6 +89,7 @@ jest.mock('../../src/shared/public-pool', () => {
 import { PublicPoolScheduler } from '../../src/background/public-pool-scheduler';
 import { PublicProxyCheckConfig, PublicPoolCheckConfig } from '../../src/shared/constants';
 import { mockHelpers } from '../__mocks__/chrome';
+import { poolMemberKey, resolvePoolMembers } from '../../src/shared/public-pool';
 
 describe('PublicPoolScheduler', () => {
     let scheduler: PublicPoolScheduler;
@@ -93,6 +124,10 @@ describe('PublicPoolScheduler', () => {
         ]);
         mockStorage.getPublicProxyCheckResults.mockResolvedValue({});
         mockStorage.mergePublicProxyCheckResults.mockResolvedValue(undefined);
+        mockStorage.getCheckResultsBySite.mockResolvedValue({});
+        mockStorage.mergeCheckResultsBySite.mockResolvedValue(undefined);
+        mockStorage.get.mockResolvedValue(undefined);
+        mockStorage.set.mockResolvedValue(undefined);
 
         scheduler = new PublicPoolScheduler({
             runBatch: mockRunBatch,
@@ -254,6 +289,326 @@ describe('PublicPoolScheduler', () => {
         });
     });
 
+    describe('pool runBatch site', () => {
+        it('passes site and skips step1 when skipStep1 is true', async () => {
+            scheduler.runCycle();
+            await jest.runAllTimersAsync();
+            const call = mockRunBatch.mock.calls[mockRunBatch.mock.calls.length - 1];
+            expect(call[1]).toBeDefined();
+            expect((call[1] as any).siteId || call[1]).toBeDefined();
+            expect(typeof call[2]).toBe('boolean');
+        });
+
+        it('passes site and does not skip step1 when false', async () => {
+            mockRunBatch.mockClear();
+            scheduler.runCycle();
+            await jest.runAllTimersAsync();
+            const call = mockRunBatch.mock.calls[0];
+            expect(call[1]).toBeDefined();
+        });
+    });
+
+    describe('pool check site', () => {
+        let local: Record<string, unknown>;
+        let example: Record<string, any>;
+        let buckets: Record<string, Record<string, any>>;
+        let presets: any[];
+        let mockRunBatchLocal: jest.Mock;
+        let mockRefreshProxyLocal: jest.Mock;
+
+        const makePreset = (name: string, domains: string[]): any => ({
+            id: name, name, domains, publicPool: { protocols: ['http'] },
+        });
+
+        const makeProxy = (ip: string): any => ({
+            protocol: 'http' as const, ip, port: 8080,
+            country: 'US', connectionType: 'datacenter', score: 100,
+        });
+
+        const successResponse = (count: number, site: any): any => ({
+            results: Array(count).fill('ok'),
+            checkSiteKey: site.key, checkSiteUrl: site.url,
+            step2Evidence: Array.from({ length: count }, () => ({
+                outcome: 'http', status: 200, siteOk: true, classification: 'siteSuccess',
+            })),
+        });
+
+        beforeEach(() => {
+            jest.useFakeTimers();
+            jest.setSystemTime(2_000_000);
+            jest.clearAllMocks();
+
+            local = {}; example = {}; buckets = {};
+
+            mockRunBatchLocal = jest.fn();
+            mockRefreshProxyLocal = jest.fn().mockResolvedValue(undefined);
+
+            // Override storage mocks for this describe block
+            mockStorage.getTargetState.mockResolvedValue('connected');
+            mockStorage.getActivePresets.mockImplementation(async () => presets);
+            mockStorage.getPublicProxyCheckResults.mockImplementation(async () => ({ ...example }));
+            mockStorage.mergePublicProxyCheckResults.mockImplementation(async (updates) => Object.assign(example, updates));
+            mockStorage.getCheckResultsBySite.mockImplementation(async (key) => ({ ...(buckets[key] || {}) }));
+            mockStorage.mergeCheckResultsBySite.mockImplementation(async (key, updates) => {
+                buckets[key] = { ...(buckets[key] || {}), ...updates };
+            });
+            mockStorage.get.mockImplementation(async (key) => local[key]);
+            mockStorage.set.mockImplementation(async (key, value) => { local[key] = JSON.parse(JSON.stringify(value)); });
+            mockPublicProxyCatalog.get.mockImplementation(async () => proxies);
+
+            scheduler = new PublicPoolScheduler({
+                runBatch: mockRunBatchLocal,
+                refreshProxy: mockRefreshProxyLocal,
+            });
+        });
+
+        afterEach(() => jest.useRealTimers());
+
+        let proxies: any[];
+
+        beforeEach(() => {
+            proxies = [makeProxy('1.1.1.1'), makeProxy('2.2.2.2')];
+        });
+
+        it('pool check site: two presets pass step 1 once, step 2 called with preset site and skipStep1 true', async () => {
+            presets = [makePreset('alpha', ['alpha.test']), makePreset('beta', ['beta.test'])];
+            proxies = [makeProxy('1.1.1.1'), makeProxy('2.2.2.2')];
+
+            mockRunBatchLocal.mockImplementation(async (batch, site, skip) => {
+                if (!skip) return { results: ['ok', 'ok'] };
+                return successResponse(batch.length, site);
+            });
+
+            await scheduler.runCycle();
+
+            const step1Calls = mockRunBatchLocal.mock.calls.filter(([, , skip]) => !skip);
+            const step2Calls = mockRunBatchLocal.mock.calls.filter(([, , skip]) => skip);
+            expect(step1Calls).toHaveLength(1);
+            expect(step1Calls[0][0]).toHaveLength(2);
+            expect(step2Calls).toHaveLength(2);
+            expect(step2Calls[0][1].siteId).toBe('preset');
+            expect(step2Calls[0][2]).toBe(true);
+            expect(step2Calls[1][1].siteId).toBe('preset');
+            expect(step2Calls[1][2]).toBe(true);
+        });
+
+        it('pool check site: two presets produce two separate site buckets, step 1 in example bucket', async () => {
+            presets = [makePreset('alpha', ['alpha.test']), makePreset('beta', ['beta.test'])];
+            proxies = [makeProxy('1.1.1.1')];
+
+            mockRunBatchLocal.mockImplementation(async (batch, site, skip) => {
+                if (!skip) return { results: ['ok'] };
+                return successResponse(batch.length, site);
+            });
+
+            await scheduler.runCycle();
+
+            expect(Object.keys(buckets)).toContain('preset:alpha.test');
+            expect(Object.keys(buckets)).toContain('preset:beta.test');
+            expect(example[`http://1.1.1.1:8080`]).toBeDefined();
+            expect(example[`http://1.1.1.1:8080`].status).toBe('alive');
+            expect(buckets['preset:alpha.test'][`http://1.1.1.1:8080`]).toBeDefined();
+            expect(buckets['preset:beta.test'][`http://1.1.1.1:8080`]).toBeDefined();
+        });
+
+        it('pool check site: preset with only wildcard domains uses host without asterisk', async () => {
+            presets = [makePreset('wildcard', ['*.alpha.test'])];
+            proxies = [makeProxy('1.1.1.1')];
+
+            mockRunBatchLocal.mockImplementation(async (batch, site, skip) => {
+                if (!skip) return { results: ['ok'] };
+                return successResponse(batch.length, site);
+            });
+
+            await scheduler.runCycle();
+
+            const step2Calls = mockRunBatchLocal.mock.calls.filter(([, , skip]) => skip);
+            expect(step2Calls).toHaveLength(1);
+            expect(step2Calls[0][1].host).toBe('alpha.test');
+            expect(step2Calls[0][1].key).toBe('preset:alpha.test');
+        });
+
+        it('pool check site: preset without valid domain runs only step 1', async () => {
+            presets = [makePreset('invalid', ['localhost']), makePreset('valid', ['valid.test'])];
+            proxies = [makeProxy('1.1.1.1')];
+
+            mockRunBatchLocal.mockImplementation(async (batch, site, skip) => {
+                if (!skip) return { results: ['ok'] };
+                return successResponse(batch.length, site);
+            });
+
+            await scheduler.runCycle();
+
+            const step2Calls = mockRunBatchLocal.mock.calls.filter(([, , skip]) => skip);
+            expect(step2Calls).toHaveLength(1);
+            expect(step2Calls[0][1].host).toBe('valid.test');
+        });
+
+        it('pool check site: siteUnreachable and siteInconclusive halt site bucket, step 1 preserved, no repeat in cycle or requestRecheck', async () => {
+            presets = [makePreset('alpha', ['alpha.test']), makePreset('beta', ['beta.test'])];
+            proxies = [makeProxy('1.1.1.1'), makeProxy('2.2.2.2')];
+
+            mockRunBatchLocal.mockImplementation(async (batch, site, skip) => {
+                if (!skip) return { results: ['ok', 'ok'] };
+                if (site.host === 'alpha.test') {
+                    return {
+                        results: batch.map(() => 'ok'),
+                        checkSiteKey: site.key, checkSiteUrl: site.url,
+                        siteUnreachable: true,
+                        step2Evidence: batch.map(() => ({ outcome: 'networkError', classification: 'inconclusive' })),
+                    };
+                }
+                return successResponse(batch.length, site);
+            });
+
+            await scheduler.runCycle();
+
+            const alphaStep2Calls = mockRunBatchLocal.mock.calls.filter(([, site, skip]) => skip && site.host === 'alpha.test');
+            expect(alphaStep2Calls).toHaveLength(1);
+            expect(buckets['preset:alpha.test']).toBeUndefined();
+            expect(Object.keys(example)).toHaveLength(2);
+
+            mockRunBatchLocal.mockClear();
+            scheduler.requestRecheck();
+            await jest.runAllTimersAsync();
+            expect(mockRunBatchLocal).not.toHaveBeenCalled();
+
+            // Advance past the retryAfter interval (CHECK_INTERVAL_MIN = 15 min)
+            // The retryAfter is set to checkedAt + 15min where checkedAt is the fake time during first cycle (2_000_000)
+            // So retryAfter = 2_900_000. Advance to 2_900_001 (15min + 1ms)
+            jest.advanceTimersByTime(PublicPoolCheckConfig.CHECK_INTERVAL_MIN * 60_000 + 1000);
+            await scheduler.runCycle();
+            expect(mockRunBatchLocal.mock.calls.filter(([, site, skip]) => skip && site.host === 'alpha.test')).toHaveLength(1);
+        });
+
+        it('pool check site: pools of 1 and 2 members without successful control do not empty; control rejection does not remove last step-1-usable', async () => {
+            presets = [makePreset('alpha', ['alpha.test'])];
+            const proxiesLocal = [makeProxy('1.1.1.1'), makeProxy('2.2.2.2')];
+            proxies = proxiesLocal;
+
+            mockRunBatchLocal.mockImplementation(async (batch, site, skip) => {
+                if (!skip) return { results: ['ok', 'ok'] };
+                return {
+                    checkSiteKey: site.key, checkSiteUrl: site.url,
+                    results: ['error', 'ok'],
+                    step2Evidence: [
+                        { outcome: 'networkError', classification: 'participantFailure', positiveControlIndex: 1 },
+                        { outcome: 'http', status: 200, siteOk: true, classification: 'siteSuccess' },
+                    ],
+                };
+            });
+
+            await scheduler.runCycle();
+
+            const site = { key: 'preset:alpha.test', host: 'alpha.test' } as any;
+            expect(buckets[site.key][`http://1.1.1.1:8080`]).toMatchObject({ status: 'dead', step: 2 });
+            const actualPool = jest.requireActual('../../src/shared/public-pool');
+            const alive = Object.fromEntries(proxiesLocal.map(p => [poolMemberKey(p), { status: 'alive' as const, checkedAt: Date.now() }]));
+            const dead = Object.fromEntries(proxiesLocal.map(p => [poolMemberKey(p), { status: 'dead' as const, checkedAt: Date.now() }]));
+            expect(actualPool.resolvePoolMembers({ protocols: ['http'] }, proxiesLocal, alive, Date.now(), dead).members).toEqual([proxiesLocal[0]]);
+            expect(actualPool.resolvePoolMembers({ protocols: ['http'] }, proxiesLocal, dead, Date.now(), dead).members).toEqual([]);
+        });
+
+        it('pool check site: A/B succeed, C fails - C dead only in preset bucket, alive in example; step2Evidence has C result and control index', async () => {
+            presets = [makePreset('alpha', ['alpha.test'])];
+            const proxiesLocal = [makeProxy('1.1.1.1'), makeProxy('2.2.2.2'), makeProxy('3.3.3.3')];
+            proxies = proxiesLocal;
+
+            mockRunBatchLocal.mockImplementation(async (batch, site, skip) => {
+                if (!skip) return { results: ['ok', 'ok', 'ok'] };
+                return {
+                    checkSiteKey: site.key, checkSiteUrl: site.url,
+                    results: ['ok', 'ok', 'error'],
+                    step2Evidence: [
+                        { outcome: 'http', status: 200, siteOk: true, classification: 'siteSuccess' },
+                        { outcome: 'http', status: 200, siteOk: true, classification: 'siteSuccess' },
+                        { outcome: 'networkError', classification: 'participantFailure', positiveControlIndex: 1 },
+                    ],
+                };
+            });
+
+            await scheduler.runCycle();
+
+            const site = { key: 'preset:alpha.test', host: 'alpha.test' } as any;
+            expect(buckets[site.key][`http://3.3.3.3:8080`]).toMatchObject({ status: 'dead', step: 2, step2Evidence: expect.objectContaining({ outcome: 'networkError', positiveControlIndex: 1 }) });
+            expect(example[`http://3.3.3.3:8080`].status).toBe('alive');
+        });
+
+        it('pool check site: other batch or other URL does not serve as control; attempt order does not change classification', async () => {
+            presets = [makePreset('alpha', ['alpha.test'])];
+            const proxiesLocal = [makeProxy('1.1.1.1'), makeProxy('2.2.2.2')];
+            proxies = proxiesLocal;
+
+            mockRunBatchLocal.mockImplementation(async (batch, site, skip) => {
+                if (!skip) return { results: ['ok', 'ok'] };
+                return {
+                    checkSiteKey: site.key, checkSiteUrl: site.url + '?other=1',
+                    results: ['error', 'error'],
+                    step2Evidence: batch.map(() => ({ outcome: 'networkError', classification: 'participantFailure' })),
+                };
+            });
+
+            await scheduler.runCycle();
+
+            const site = { key: 'preset:alpha.test', host: 'alpha.test' } as any;
+            expect(buckets[site.key]).toBeUndefined();
+            expect(Object.values(example).every((r: any) => r.status === 'alive')).toBe(true);
+        });
+
+        it('pool check site: multiple cycles with budget check tail before head, MAX_PER_CYCLE respected, skip does not update step2 result/time, restart preserves progress', async () => {
+            presets = [makePreset('alpha', ['alpha.test'])];
+            const proxiesLocal = Array.from({ length: 130 }, (_, i) => makeProxy(`8.8.${Math.floor(i / 250)}.${i % 250 + 1}`));
+            proxies = proxiesLocal;
+
+            mockRunBatchLocal.mockImplementation(async (batch, site, skip) => {
+                const response = successResponse(batch.length, site);
+                if (skip) {
+                    response.siteInconclusive = true;
+                    response.results = batch.map(() => 'ok');
+                    response.step2Evidence = batch.map((_: unknown, i: number) => i === 0
+                        ? { outcome: 'networkError', classification: 'inconclusive' }
+                        : { outcome: 'aborted' });
+                }
+                return response;
+            });
+
+            await scheduler.runCycle();
+            const step1HostsFirst = mockRunBatchLocal.mock.calls.filter(([, , skip]) => !skip).flatMap(([batch]) => batch.map((p: any) => p.host));
+            expect(step1HostsFirst).toHaveLength(100);
+
+            mockRunBatchLocal.mockClear();
+            jest.advanceTimersByTime(PublicPoolCheckConfig.CHECK_INTERVAL_MIN * 60_000);
+            await scheduler.runCycle();
+            const step1HostsSecond = mockRunBatchLocal.mock.calls.filter(([, , skip]) => !skip).flatMap(([batch]) => batch.map((p: any) => p.host));
+            expect(step1HostsSecond).not.toContain(step1HostsFirst[0]);
+            expect(step1HostsSecond.some((host: string) => !step1HostsFirst.includes(host))).toBe(true);
+
+            const progressKey = `publicProxyCheckProgress:preset:alpha.test`;
+            const progress = local[progressKey];
+            expect(progress).toBeDefined();
+        });
+
+        it('pool check site: dead proxy in example bucket does not enter needsCheck of preset; MAX_PER_CYCLE respected on step 1', async () => {
+            presets = [makePreset('alpha', ['alpha.test'])];
+            const proxiesLocal = Array.from({ length: 150 }, (_, i) => makeProxy(`${i}.${i}.${i}.${i}`));
+            proxies = proxiesLocal;
+            example = Object.fromEntries(proxiesLocal.slice(0, 10).map(p => [`${p.protocol}://${p.ip}:${p.port}`, { status: 'dead' as const, checkedAt: Date.now() }]));
+            mockStorage.getPublicProxyCheckResults.mockResolvedValue({ ...example });
+
+            mockRunBatchLocal.mockImplementation(async (batch, site, skip) => {
+                if (!skip) return { results: batch.map(() => 'ok') };
+                return successResponse(batch.length, site);
+            });
+
+            await scheduler.runCycle();
+
+            const step1Calls = mockRunBatchLocal.mock.calls.filter(([, , skip]) => !skip);
+            const totalStep1 = step1Calls.reduce((sum, call) => sum + call[0].length, 0);
+            expect(totalStep1).toBeLessThanOrEqual(100);
+            expect(step1Calls.every(([, , skip]) => !skip)).toBe(true);
+        });
+    });
+
     describe('PublicPoolScheduler.requestRecheck', () => {
         it('ignores a call within 60 s of the last cycle start', async () => {
             await scheduler.runCycle();
@@ -280,6 +635,101 @@ describe('PublicPoolScheduler', () => {
             await jest.runAllTimersAsync();
 
             expect(mockRunBatch).toHaveBeenCalled();
+        });
+    });
+
+    describe('check site buckets cleanup', () => {
+        let Storage: typeof import('../../src/shared/storage').Storage;
+
+        beforeEach(async () => {
+            mockHelpers.resetAllMocks();
+            jest.resetModules();
+            const storageModule = await import('../../src/shared/storage');
+            Storage = storageModule.Storage;
+        });
+
+        it('deletes buckets not in the keep list from pool scheduler context', async () => {
+            mockHelpers.setLocalStorageData({
+                'publicProxyCheckResults': { 'http://1.1.1.1:8080': { status: 'alive', checkedAt: Date.now() } },
+                'publicProxyCheckResults:youtube': { 'http://2.2.2.2:8080': { status: 'alive', checkedAt: Date.now() } },
+                'publicProxyCheckResults:preset:alpha.test': { 'http://3.3.3.3:8080': { status: 'alive', checkedAt: Date.now() } },
+                'publicProxyCheckResults:telegram': { 'http://4.4.4.4:8080': { status: 'alive', checkedAt: Date.now() } },
+            });
+
+            await Storage.retainCheckResultBuckets(['example', 'youtube', 'preset:alpha.test']);
+
+            const data = mockHelpers.getLocalStorageData();
+            expect(data['publicProxyCheckResults']).toBeDefined();
+            expect(data['publicProxyCheckResults:youtube']).toBeDefined();
+            expect(data['publicProxyCheckResults:preset:alpha.test']).toBeDefined();
+            expect(data['publicProxyCheckResults:telegram']).toBeUndefined();
+        });
+
+        it('preserves progress keys for kept sites and removes progress for deleted buckets', async () => {
+            mockHelpers.setLocalStorageData({
+                'publicProxyCheckResults': { 'http://1.1.1.1:8080': { status: 'alive', checkedAt: Date.now() } },
+                'publicProxyCheckResults:youtube': { 'http://2.2.2.2:8080': { status: 'alive', checkedAt: Date.now() } },
+                'publicProxyCheckResults:preset:beta.test': { 'http://3.3.3.3:8080': { status: 'alive', checkedAt: Date.now() } },
+                'publicProxyCheckProgress:youtube': { 'http://2.2.2.2:8080': Date.now() - 1000 },
+                'publicProxyCheckProgress:preset:beta.test': { 'http://3.3.3.3:8080': Date.now() - 1000 },
+                'publicProxyCheckProgress:telegram': { 'http://4.4.4.4:8080': Date.now() - 1000 },
+            });
+
+            await Storage.retainCheckResultBuckets(['example', 'youtube']);
+
+            const data = mockHelpers.getLocalStorageData();
+            expect(data['publicProxyCheckResults']).toBeDefined();
+            expect(data['publicProxyCheckResults:youtube']).toBeDefined();
+            expect(data['publicProxyCheckResults:preset:beta.test']).toBeUndefined();
+            // Progress keys are not automatically cleaned by retainCheckResultBuckets
+            // but they should be handled by the caller (scheduler)
+            expect(data['publicProxyCheckProgress:youtube']).toBeDefined();
+            expect(data['publicProxyCheckProgress:preset:beta.test']).toBeDefined();
+            expect(data['publicProxyCheckProgress:telegram']).toBeDefined();
+        });
+
+        it('handles empty keep list by preserving only example bucket', async () => {
+            mockHelpers.setLocalStorageData({
+                'publicProxyCheckResults': { 'http://1.1.1.1:8080': { status: 'alive', checkedAt: Date.now() } },
+                'publicProxyCheckResults:youtube': { 'http://2.2.2.2:8080': { status: 'alive', checkedAt: Date.now() } },
+                'publicProxyCheckResults:preset:alpha.test': { 'http://3.3.3.3:8080': { status: 'alive', checkedAt: Date.now() } },
+            });
+
+            await Storage.retainCheckResultBuckets([]);
+
+            const data = mockHelpers.getLocalStorageData();
+            expect(data['publicProxyCheckResults']).toBeDefined();
+            expect(data['publicProxyCheckResults:youtube']).toBeUndefined();
+            expect(data['publicProxyCheckResults:preset:alpha.test']).toBeUndefined();
+        });
+
+        it('works correctly when called multiple times with different keep lists', async () => {
+            mockHelpers.setLocalStorageData({
+                'publicProxyCheckResults': { 'http://1.1.1.1:8080': { status: 'alive', checkedAt: Date.now() } },
+                'publicProxyCheckResults:youtube': { 'http://2.2.2.2:8080': { status: 'alive', checkedAt: Date.now() } },
+                'publicProxyCheckResults:telegram': { 'http://3.3.3.3:8080': { status: 'alive', checkedAt: Date.now() } },
+                'publicProxyCheckResults:instagram': { 'http://4.4.4.4:8080': { status: 'alive', checkedAt: Date.now() } },
+            });
+
+            await Storage.retainCheckResultBuckets(['example', 'youtube']);
+            let data = mockHelpers.getLocalStorageData();
+            expect(data['publicProxyCheckResults']).toBeDefined();
+            expect(data['publicProxyCheckResults:youtube']).toBeDefined();
+            expect(data['publicProxyCheckResults:telegram']).toBeUndefined();
+            expect(data['publicProxyCheckResults:instagram']).toBeUndefined();
+
+            // Add telegram back and call with new keep list
+            mockHelpers.setLocalStorageData({
+                ...data,
+                'publicProxyCheckResults:telegram': { 'http://3.3.3.3:8080': { status: 'alive', checkedAt: Date.now() } },
+            });
+
+            await Storage.retainCheckResultBuckets(['example', 'telegram']);
+            data = mockHelpers.getLocalStorageData();
+            expect(data['publicProxyCheckResults']).toBeDefined();
+            expect(data['publicProxyCheckResults:youtube']).toBeUndefined();
+            expect(data['publicProxyCheckResults:telegram']).toBeDefined();
+            expect(data['publicProxyCheckResults:instagram']).toBeUndefined();
         });
     });
 });

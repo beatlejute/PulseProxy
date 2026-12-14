@@ -658,6 +658,26 @@
     "message": "ジオブロック後に削除: $1",
     "description": "Public pool geo removed message"
   },
+  "labelCheckSite": {
+    "message": "プロキシ確認サイト",
+    "description": "プロキシ確認用サイト"
+  },
+  "checkSiteCustom": {
+    "message": "カスタムアドレス",
+    "description": "カスタム確認アドレス"
+  },
+  "checkSiteCustomPlaceholder": {
+    "message": "https://example.org/",
+    "description": "カスタムURLのプレースホルダー"
+  },
+  "checkSiteCustomHint": {
+    "message": "タブで開かないアドレスを使用してください: 確認中はテスト対象のプロキシを経由します",
+    "description": "カスタムアドレスのヒント"
+  },
+  "checkSiteInvalid": {
+    "message": "公開サイトのhttpsアドレスを入力してください",
+    "description": "無効なURLのエラー"
+  },
   "publicPoolGeoRestore": {
     "message": "削除を復元",
     "description": "Public pool geo restore message"

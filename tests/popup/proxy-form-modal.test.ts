@@ -28,6 +28,8 @@ jest.mock('../../src/popup/dialog', () => ({
 jest.mock('../../src/shared/storage', () => ({
     Storage: {
         getProxyCheckEnabled: jest.fn().mockResolvedValue(false),
+        getProxyCheckSite: jest.fn().mockResolvedValue('example'),
+        getProxyCheckCustomUrl: jest.fn().mockResolvedValue(''),
         getProxies: jest.fn().mockResolvedValue([]),
         addProxy: jest.fn().mockResolvedValue(undefined),
         updateProxy: jest.fn().mockResolvedValue(undefined),
@@ -64,7 +66,7 @@ describe('proxy-form-modal.ts', () => {
             const result = await checkProxyBeforeAdd('http', 'proxy.com', 8080);
 
             expect(result).toBe(true);
-            expect(trackEvent).toHaveBeenCalledWith('proxy_test_success', expect.any(Object));
+            expect(trackEvent).toHaveBeenCalledWith('proxy_test_success', expect.objectContaining({ check_site: 'example' }));
         });
 
         it('should show confirm dialog when proxy check fails', async () => {
@@ -74,7 +76,7 @@ describe('proxy-form-modal.ts', () => {
             const result = await checkProxyBeforeAdd('http', 'proxy.com', 8080);
 
             expect(result).toBe(false);
-            expect(trackEvent).toHaveBeenCalledWith('proxy_test_failure', expect.any(Object));
+            expect(trackEvent).toHaveBeenCalledWith('proxy_test_failure', expect.objectContaining({ check_site: 'example' }));
             expect(showConfirm).toHaveBeenCalled();
         });
 
@@ -96,6 +98,55 @@ describe('proxy-form-modal.ts', () => {
                 action: 'checkProxy',
                 proxy: { type: 'socks5', host: 'host.com', port: 1080, username: 'user', password: 'pass' },
             });
+        });
+    });
+
+    describe('check site analytics', () => {
+        it('tracks youtube on successful proxy check', async () => {
+            const { Storage } = await import('../../src/shared/storage');
+            (Storage.getProxyCheckSite as jest.Mock).mockResolvedValue('youtube');
+            (Storage.getProxyCheckCustomUrl as jest.Mock).mockResolvedValue('');
+            (chrome.runtime.sendMessage as jest.Mock).mockResolvedValue('ok');
+
+            await checkProxyBeforeAdd('http', 'proxy.example', 8080);
+
+            expect(trackEvent).toHaveBeenCalledWith('proxy_test_success', expect.objectContaining({ check_site: 'youtube' }));
+        });
+
+        it('tracks custom on failed check when custom URL is valid', async () => {
+            const { Storage } = await import('../../src/shared/storage');
+            (Storage.getProxyCheckSite as jest.Mock).mockResolvedValue('custom');
+            (Storage.getProxyCheckCustomUrl as jest.Mock).mockResolvedValue('https://health.example.org/status');
+            (chrome.runtime.sendMessage as jest.Mock).mockResolvedValue('timeout');
+
+            await checkProxyBeforeAdd('http', 'proxy.example', 8080);
+
+            expect(trackEvent).toHaveBeenCalledWith('proxy_test_failure', expect.objectContaining({ check_site: 'custom' }));
+        });
+
+        it('falls back to example when custom URL is empty', async () => {
+            const { Storage } = await import('../../src/shared/storage');
+            (Storage.getProxyCheckSite as jest.Mock).mockResolvedValue('custom');
+            (Storage.getProxyCheckCustomUrl as jest.Mock).mockResolvedValue('');
+            (chrome.runtime.sendMessage as jest.Mock).mockResolvedValue('ok');
+
+            await checkProxyBeforeAdd('http', 'proxy.example', 8080);
+
+            expect(trackEvent).toHaveBeenCalledWith('proxy_test_success', expect.objectContaining({ check_site: 'example' }));
+        });
+
+        it('never includes the custom site address in analytics event parameters', async () => {
+            const { Storage } = await import('../../src/shared/storage');
+            const customSiteUrl = 'https://health.example.org/private-check';
+            (Storage.getProxyCheckSite as jest.Mock).mockResolvedValue('custom');
+            (Storage.getProxyCheckCustomUrl as jest.Mock).mockResolvedValue(customSiteUrl);
+            (chrome.runtime.sendMessage as jest.Mock).mockResolvedValue('ok');
+
+            await checkProxyBeforeAdd('http', 'proxy.example', 8080);
+
+            const [, parameters] = (trackEvent as jest.Mock).mock.calls[0];
+            expect(parameters.check_site).toBe('custom');
+            expect(JSON.stringify(parameters)).not.toContain(customSiteUrl);
         });
     });
 

@@ -658,6 +658,26 @@
     "message": "Eliminado después de bloqueo geográfico: $1",
     "description": "Public pool geo removed message"
   },
+  "labelCheckSite": {
+    "message": "Sitio de comprobación de proxy",
+    "description": "Sitio para verificación de proxy"
+  },
+  "checkSiteCustom": {
+    "message": "Dirección personalizada",
+    "description": "Dirección personalizada de verificación"
+  },
+  "checkSiteCustomPlaceholder": {
+    "message": "https://example.org/",
+    "description": "Marcador para URL personalizada"
+  },
+  "checkSiteCustomHint": {
+    "message": "Use una dirección que no abra en pestañas: durante la comprobación pasa por el proxy probado",
+    "description": "Consejo para dirección personalizada"
+  },
+  "checkSiteInvalid": {
+    "message": "Introduzca una dirección https de un sitio público",
+    "description": "Error por URL inválida"
+  },
   "publicPoolGeoRestore": {
     "message": "Restaurar eliminado",
     "description": "Public pool geo restore message"

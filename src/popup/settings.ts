@@ -5,6 +5,7 @@ import { SupportedLanguage, I18nKey, ThemeType } from '../types';
 import { showAlert, showConfirm } from './dialog';
 import { trackEvent, buildAffiliateUrl } from '../shared/analytics';
 import { RemoteConfig } from '../shared/remote-config';
+import { validateCustomCheckUrl } from '../shared/check-site';
 import { UI } from './ui';
 import { resolveEffectiveTheme } from './theme-resolver';
 
@@ -12,6 +13,9 @@ class SettingsService {
     private languageSelect: HTMLSelectElement | null = null;
     private syncToggle: HTMLInputElement | null = null;
     private proxyCheckToggle: HTMLInputElement | null = null;
+    private checkSiteSelect: HTMLSelectElement | null = null;
+    private checkSiteCustom: HTMLInputElement | null = null;
+    private checkSiteGroup: HTMLElement | null = null;
     private themeToggle: HTMLInputElement | null = null;
     private exportButton: HTMLButtonElement | null = null;
     private importButton: HTMLButtonElement | null = null;
@@ -24,6 +28,9 @@ class SettingsService {
         this.languageSelect = document.getElementById('language-select') as HTMLSelectElement;
         this.syncToggle = document.getElementById('sync-toggle') as HTMLInputElement;
         this.proxyCheckToggle = document.getElementById('proxy-check-toggle') as HTMLInputElement;
+        this.checkSiteSelect = document.getElementById('check-site-select') as HTMLSelectElement;
+        this.checkSiteCustom = document.getElementById('check-site-custom') as HTMLInputElement;
+        this.checkSiteGroup = document.getElementById('check-site-group');
         this.themeToggle = document.getElementById('theme-toggle') as HTMLInputElement;
         this.exportButton = document.getElementById('export-button') as HTMLButtonElement;
         this.importButton = document.getElementById('import-button') as HTMLButtonElement;
@@ -32,6 +39,7 @@ class SettingsService {
         this.initLanguageSelector();
         await this.initSyncToggle();
         await this.initProxyCheckToggle();
+        await this.initCheckSite();
         await this.initThemeToggle();
         this.initImportExport();
         this.initVersion();
@@ -144,6 +152,66 @@ class SettingsService {
             const enabled = this.proxyCheckToggle!.checked;
             await Storage.setProxyCheckEnabled(enabled);
         });
+    }
+
+    private async initCheckSite(): Promise<void> {
+        if (!this.checkSiteSelect || !this.checkSiteCustom || !this.checkSiteGroup) return;
+
+        const site = await Storage.getProxyCheckSite();
+        const customUrl = await Storage.getProxyCheckCustomUrl();
+        this.checkSiteSelect.value = site;
+        this.checkSiteCustom.value = customUrl;
+
+        const updateVisibility = () => {
+            const enabled = this.proxyCheckToggle ? this.proxyCheckToggle.checked : false;
+            this.checkSiteGroup!.style.display = enabled ? 'block' : 'none';
+            this.checkSiteSelect!.disabled = !enabled;
+            this.checkSiteCustom!.disabled = !enabled;
+            const isCustom = this.checkSiteSelect!.value === 'custom';
+            this.checkSiteCustom!.style.display = isCustom ? 'block' : 'none';
+            const hint = this.checkSiteGroup!.querySelector('.check-site-hint') as HTMLElement | null;
+            if (hint) hint.style.display = isCustom ? 'block' : 'none';
+        };
+
+        updateVisibility();
+
+        this.checkSiteSelect.addEventListener('change', async () => {
+            const value = this.checkSiteSelect!.value;
+            if (value === 'custom') {
+                this.checkSiteCustom!.style.display = 'block';
+                const hint = this.checkSiteGroup!.querySelector('.check-site-hint') as HTMLElement | null;
+                if (hint) hint.style.display = 'block';
+                // If valid custom URL already saved, write custom immediately
+                if (this.checkSiteCustom!.value.trim().length > 0) {
+                    const res = validateCustomCheckUrl(this.checkSiteCustom!.value);
+                    if (res.ok) {
+                        await Storage.setProxyCheckCustomUrl(res.url);
+                        await Storage.setProxyCheckSite('custom');
+                    } else {
+                        await showAlert(I18n.getMessage('checkSiteInvalid'), 'settings');
+                    }
+                }
+            } else {
+                this.checkSiteCustom!.style.display = 'none';
+                const hint = this.checkSiteGroup!.querySelector('.check-site-hint') as HTMLElement | null;
+                if (hint) hint.style.display = 'none';
+                await Storage.setProxyCheckSite(value);
+            }
+        });
+
+        this.checkSiteCustom.addEventListener('change', async () => {
+            const res = validateCustomCheckUrl(this.checkSiteCustom!.value);
+            if (res.ok) {
+                await Storage.setProxyCheckCustomUrl(res.url);
+                await Storage.setProxyCheckSite('custom');
+            } else {
+                await showAlert(I18n.getMessage('checkSiteInvalid'), 'settings');
+            }
+        });
+
+        if (this.proxyCheckToggle) {
+            this.proxyCheckToggle.addEventListener('change', () => updateVisibility());
+        }
     }
 
     private async initThemeToggle(): Promise<void> {

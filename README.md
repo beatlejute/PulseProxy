@@ -6,7 +6,7 @@
 
 A Chrome/Chromium (Manifest V3) browser extension for easy proxy management: multiple proxy servers, per-domain presets, a catalog of public proxies, and settings sync.
 
-Current version: **1.5.0**
+Current version: **1.5.1**
 
 📖 [Privacy Policy](PRIVACY_POLICY.md) | 📝 [Changelog](CHANGELOG.md) | 🐛 [Report Issues](https://github.com/beatlejute/PulseProxy/issues)
 
@@ -64,7 +64,7 @@ Rendezvous hashing: each site gets a stable chain of 3 proxies from the pool. Re
 - **Themes**: Light and dark, following the OS setting by default
 - **Settings Import/Export**: Save proxies, presets, and settings to a JSON file and restore them
 - **Settings Sync**: Synchronize settings across devices via `chrome.storage.sync`
-- **Multi-language Support**: Available in 8 languages — English, Deutsch, Español, Français, 日本語, Português, Русский, 中文
+- **Multi-language Support**: Available in 9 languages — English, Deutsch, Español, فارسی, Français, 日本語, Português, Русский, 中文
 
 ## Installation
 
@@ -198,7 +198,7 @@ PulseProxy/
 │   ├── background/, popup/, storage/, shared/, welcome/   # Unit tests (Jest)
 │   ├── integration/                             # Integration tests (Jest)
 │   └── e2e/                                     # E2E tests (Playwright, with snapshots)
-├── _locales/                 # Internationalization files (8 locales)
+├── _locales/                 # Internationalization files (9 locales)
 ├── sources/                  # Public data: proxys.json, presets.json, config.json
 ├── icons/                    # Extension icons
 ├── manifest.json             # Extension manifest (MV3)

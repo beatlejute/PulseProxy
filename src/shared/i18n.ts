@@ -9,6 +9,9 @@ interface MessageEntry {
 
 type MessagesData = Record<string, MessageEntry>;
 
+// Языки с письмом справа налево: для них документ получает dir="rtl"
+const RTL_LANGUAGES: SupportedLanguage[] = ['fa'];
+
 class I18nService {
     private currentLanguage: SupportedLanguage = DEFAULT_LANGUAGE;
     private messages: MessagesData = {};
@@ -28,6 +31,14 @@ class I18nService {
             // getMessage продолжил бы отдавать каталог прежнего языка.
             this.messages = this.fallbackMessages;
         }
+        this.applyDocumentDirection();
+    }
+
+    // Направление письма текущего языка на всех страницах расширения
+    private applyDocumentDirection(): void {
+        if (typeof document === 'undefined' || !document.documentElement) return;
+        document.documentElement.lang = this.currentLanguage;
+        document.documentElement.dir = RTL_LANGUAGES.includes(this.currentLanguage) ? 'rtl' : 'ltr';
     }
 
     private detectBrowserLanguage(): SupportedLanguage {
@@ -67,6 +78,7 @@ class I18nService {
             this.messages = this.fallbackMessages;
             console.log(`I18n: Set language to: ${lang}`);
         }
+        this.applyDocumentDirection();
     }
 
     getMessage(key: I18nKey, substitutions?: string[]): string {

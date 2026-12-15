@@ -2,9 +2,10 @@
 
 All notable changes to PulseProxy VPN will be documented in this file.
 
-## [Unreleased]
+## [1.5.1] - 2026-12-15
 
 ### Added
+- Persian (فارسی) interface, with right-to-left layout for the popup and welcome page
 - Geo-block detection: when a site answers "not available in your country", the blocked proxy is removed from the pool and replaced with another one automatically
 - **"Restore removed" button**: returns proxies removed after a geo-block back to the pool
 - Tab badge `⛔` for a geo-block on your own proxy

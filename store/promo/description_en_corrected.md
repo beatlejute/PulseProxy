@@ -51,7 +51,7 @@ After configuration, the extension will automatically apply the necessary proxy 
 
 - Full integration with Chrome proxy settings
 - Settings synchronization between devices via Chrome Sync
-- Support for 8 interface languages
+- Support for 9 interface languages
 - Mode for all sites when needed
 - Import and export of settings
 

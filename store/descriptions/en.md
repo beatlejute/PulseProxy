@@ -16,7 +16,7 @@ PulseProxy VPN is a powerful yet simple browser extension that helps you manage 
 • **Ignore List** - Define domains that should bypass the proxy
 • **Proxy All Sites** - Option to route all traffic through proxy
 • **Settings Sync** - Synchronize your settings across devices using Chrome sync
-• **Multi-language** - Available in 8 languages: English, German, Spanish, French, Japanese, Portuguese, Russian, and Chinese
+• **Multi-language** - Available in 9 languages: English, German, Spanish, Persian, French, Japanese, Portuguese, Russian, and Chinese
 
 ### 🎯 Perfect For
 

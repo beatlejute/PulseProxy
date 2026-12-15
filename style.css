@@ -256,7 +256,7 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  text-align: left;
+  text-align: start;
   width: 100%;
 }
 
@@ -1049,7 +1049,7 @@ button.support-project {
   font-size: 12px;
   font-weight: 500;
   white-space: nowrap;
-  text-align: left;
+  text-align: start;
   overflow: hidden;
   text-overflow: ellipsis;
   max-width: 100%;
@@ -1428,7 +1428,7 @@ button.support-project {
   margin-top: 8px;
   padding-top: 8px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
-  text-align: left;
+  text-align: start;
 }
 
 /* Чекбоксы протоколов в строку с переносом */
@@ -1476,7 +1476,7 @@ button.support-project {
   color: var(--initial-color);
   font-size: 10px;
   line-height: 1.4;
-  text-align: left;
+  text-align: start;
 }
 
 /* Статус пула: кандидаты и живые */
@@ -1544,7 +1544,7 @@ button.support-project {
   color: var(--main-text-color);
   cursor: pointer;
   transition: border-color 0.2s ease, background-color 0.2s ease;
-  text-align: left;
+  text-align: start;
 }
 
 .preset-type-option:hover {
@@ -1744,7 +1744,7 @@ button.support-project {
   color: var(--main-text-color);
   cursor: pointer;
   transition: border-color 0.2s ease, background-color 0.2s ease;
-  text-align: left;
+  text-align: start;
 }
 
 .proxy-type-option:hover {
@@ -1875,7 +1875,7 @@ button.support-project {
   font-size: 11px;
   line-height: 1.4;
   color: var(--error-color);
-  text-align: left;
+  text-align: start;
 }
 
 .public-proxies-warning .warning-icon {
@@ -1919,7 +1919,7 @@ button.support-project {
   width: 18px;
   height: 18px;
   min-width: 18px;
-  margin-left: auto;
+  margin-inline-start: auto;
   padding: 0;
   border: none;
   border-radius: 4px;
@@ -1995,7 +1995,7 @@ button.support-project {
   font-size: 11px;
   color: var(--initial-color);
   margin-top: 4px;
-  padding-left: 4px;
+  padding-inline-start: 4px;
   display: none;
 }
 
@@ -2063,7 +2063,7 @@ button.support-project {
 .public-proxy-item .proxy-check-now-btn {
   grid-area: status;
   justify-self: end;
-  margin-left: 0;
+  margin-inline-start: 0;
 }
 
 .public-proxy-item:hover {
@@ -2096,7 +2096,7 @@ button.support-project {
   overflow-wrap: anywhere;
   line-height: 1.35;
   /* .container задаёт text-align: center — для многострочного адреса это разъезжается */
-  text-align: left;
+  text-align: start;
 }
 
 .public-proxy-item .proxy-item-info {
@@ -2114,7 +2114,7 @@ button.support-project {
   height: 10px;
   border-radius: 50%;
   flex-shrink: 0;
-  margin-left: 8px;
+  margin-inline-start: 8px;
 }
 
 .proxy-live-status.alive {
@@ -2137,7 +2137,7 @@ button.support-project {
 
 /* Кнопка «Проверить» у непроверенных прокси */
 .proxy-check-now-btn {
-  margin-left: 8px;
+  margin-inline-start: 8px;
   padding: 3px 8px;
   font-size: 10px;
   border-radius: 4px;
@@ -2299,7 +2299,7 @@ button.support-project {
 .open-in-tab-button {
   position: absolute;
   top: 8px;
-  right: 8px;
+  inset-inline-end: 8px;
   width: 28px;
   height: 28px;
   padding: 6px;
@@ -2469,7 +2469,7 @@ html.page-view body {
   border: 1px solid var(--action-color);
   border-radius: 12px;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
-  text-align: left;
+  text-align: start;
   font-family: Arial, sans-serif;
 }
 
@@ -2558,7 +2558,7 @@ html.page-view body {
 .tour-arrow--top {
   bottom: -16px;
   left: 50%;
-  margin-left: -8px;
+  margin-inline-start: -8px;
   border-top-color: var(--action-color);
 }
 

@@ -25,7 +25,7 @@ export interface ProxyServer {
 export type ThemeType = 'light' | 'dark';
 
 // Поддерживаемые языки
-export type SupportedLanguage = 'en' | 'ru' | 'de' | 'fr' | 'es' | 'zh' | 'ja' | 'pt';
+export type SupportedLanguage = 'en' | 'ru' | 'de' | 'fr' | 'es' | 'zh' | 'ja' | 'pt' | 'fa';
 
 // Идентификаторы вкладок
 export type TabId = 'proxy' | 'presets' | 'settings';

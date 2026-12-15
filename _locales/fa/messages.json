@@ -1,0 +1,733 @@
+{
+  "extensionName": {
+    "message": "PulseProxy VPN",
+    "description": "Extension name"
+  },
+  "extensionDescription": {
+    "message": "افزونه ساده برای تغییر پروکسی",
+    "description": "Extension description"
+  },
+  "buttonConnect": {
+    "message": "اتصال",
+    "description": "Connect button text"
+  },
+  "buttonConnected": {
+    "message": "متصل",
+    "description": "Connected button text"
+  },
+  "buttonConnecting": {
+    "message": "در حال اتصال...",
+    "description": "Connecting button text"
+  },
+  "buttonError": {
+    "message": "خطا",
+    "description": "Error button text"
+  },
+  "labelDomains": {
+    "message": "دامنه‌ها (هر کدام در یک خط):",
+    "description": "Label for domains textarea"
+  },
+  "labelProxy": {
+    "message": "پروکسی (host:port):",
+    "description": "Label for proxy input"
+  },
+  "buttonSaveDomains": {
+    "message": "ذخیره دامنه‌ها",
+    "description": "Save domains button text"
+  },
+  "buttonSaveProxy": {
+    "message": "ذخیره پروکسی",
+    "description": "Save proxy button text"
+  },
+  "statusSaved": {
+    "message": "ذخیره شد",
+    "description": "Saved status text"
+  },
+  "labelLanguage": {
+    "message": "زبان:",
+    "description": "Label for language selector"
+  },
+  "placeholderDomain": {
+    "message": "example.com (تطابق دقیق)\n*.example.com (همه زیردامنه‌ها)",
+    "description": "Placeholder for domain input showing format examples: exact domain match, wildcard for all subdomains"
+  },
+  "placeholderProxy": {
+    "message": "127.0.0.1:8080",
+    "description": "Placeholder for proxy input"
+  },
+  "labelSync": {
+    "message": "همگام‌سازی تنظیمات",
+    "description": "Label for sync toggle"
+  },
+  "labelProxyCheck": {
+    "message": "بررسی پروکسی قبل از افزودن",
+    "description": "Label for proxy check toggle"
+  },
+  "publicProxyStatusAlive": {
+    "message": "کار می‌کند",
+    "description": "Tooltip for working public proxy status icon"
+  },
+  "publicProxyStatusDead": {
+    "message": "کار نمی‌کند",
+    "description": "Tooltip for dead public proxy status icon"
+  },
+  "publicProxyCheckNow": {
+    "message": "بررسی",
+    "description": "Button to check a single public proxy"
+  },
+  "syncEnableConfirm": {
+    "message": "همگام‌سازی فعال شود؟ تنظیمات محلی با داده‌های ابری ادغام می‌شوند (بدون موارد تکراری) و در همه دستگاه‌های این حساب در دسترس خواهند بود.",
+    "description": "Confirmation message when enabling sync"
+  },
+  "syncEnabledStats": {
+    "message": "همگام‌سازی فعال شد. دریافتی از ابر: $1، ارسال‌شده به ابر: $2.",
+    "description": "Info message after enabling sync: how many entries were received from cloud and added to cloud"
+  },
+  "syncDisableConfirm": {
+    "message": "همگام‌سازی غیرفعال شود؟ تنظیمات فقط در این دستگاه ذخیره می‌شوند.",
+    "description": "Confirmation message when disabling sync"
+  },
+  "syncEnabled": {
+    "message": "همگام‌سازی فعال شد",
+    "description": "Status message when sync is enabled"
+  },
+  "syncDisabled": {
+    "message": "همگام‌سازی غیرفعال شد",
+    "description": "Status message when sync is disabled"
+  },
+  "labelPresets": {
+    "message": "پیش‌تنظیم‌ها:",
+    "description": "Label for presets section"
+  },
+  "buttonAddPreset": {
+    "message": "+ افزودن پیش‌تنظیم",
+    "description": "Add preset button text"
+  },
+  "presetNamePlaceholder": {
+    "message": "نام پیش‌تنظیم",
+    "description": "Placeholder for preset name input"
+  },
+  "presetDefault": {
+    "message": "پیش‌فرض",
+    "description": "Badge for default preset"
+  },
+  "buttonDeletePreset": {
+    "message": "حذف",
+    "description": "Delete preset button text"
+  },
+  "confirmDeletePreset": {
+    "message": "این پیش‌تنظیم حذف شود؟",
+    "description": "Confirmation message when deleting preset"
+  },
+  "tabProxy": {
+    "message": "پروکسی",
+    "description": "Tab label for proxy settings"
+  },
+  "tabPresets": {
+    "message": "پیش‌تنظیم‌ها",
+    "description": "Tab label for presets"
+  },
+  "tabSettings": {
+    "message": "تنظیمات",
+    "description": "Tab label for settings"
+  },
+  "buttonOpenInTab": {
+    "message": "باز کردن در تب",
+    "description": "Tooltip and aria-label for the open-in-tab button"
+  },
+  "buttonAddProxy": {
+    "message": "افزودن پروکسی",
+    "description": "Add proxy button text"
+  },
+  "labelProxyType": {
+    "message": "نوع:",
+    "description": "Label for proxy type selector"
+  },
+  "labelProxyHost": {
+    "message": "میزبان:",
+    "description": "Label for proxy host input"
+  },
+  "labelProxyPort": {
+    "message": "پورت:",
+    "description": "Label for proxy port input"
+  },
+  "labelProxyUsername": {
+    "message": "نام کاربری:",
+    "description": "Label for proxy username input"
+  },
+  "labelProxyPassword": {
+    "message": "رمز عبور:",
+    "description": "Label for proxy password input"
+  },
+  "labelProxyName": {
+    "message": "نام:",
+    "description": "Label for proxy name input"
+  },
+  "labelSelectProxy": {
+    "message": "پروکسی:",
+    "description": "Label for proxy selector in preset"
+  },
+  "proxyDefault": {
+    "message": "پیش‌فرض",
+    "description": "Default proxy option"
+  },
+  "proxyNone": {
+    "message": "انتخاب نشده",
+    "description": "No proxy selected option"
+  },
+  "buttonSetDefault": {
+    "message": "تعیین به‌عنوان پیش‌فرض",
+    "description": "Set as default proxy button"
+  },
+  "confirmDeleteProxy": {
+    "message": "این پروکسی حذف شود؟",
+    "description": "Confirmation message when deleting proxy"
+  },
+  "proxyTypeHttp": {
+    "message": "HTTP",
+    "description": "HTTP proxy type label"
+  },
+  "proxyTypeHttps": {
+    "message": "HTTPS",
+    "description": "HTTPS proxy type label"
+  },
+  "proxyTypeSocks4": {
+    "message": "SOCKS4",
+    "description": "SOCKS4 proxy type label"
+  },
+  "proxyTypeSocks5": {
+    "message": "SOCKS5",
+    "description": "SOCKS5 proxy type label"
+  },
+  "buttonSaveProxyServer": {
+    "message": "ذخیره",
+    "description": "Save proxy server button"
+  },
+  "buttonCancelProxy": {
+    "message": "لغو",
+    "description": "Cancel proxy form button"
+  },
+  "buttonEditProxy": {
+    "message": "ویرایش",
+    "description": "Edit proxy button"
+  },
+  "buttonDeleteProxy": {
+    "message": "حذف",
+    "description": "Delete proxy button"
+  },
+  "editProxy": {
+    "message": "ویرایش پروکسی",
+    "description": "Edit proxy modal title"
+  },
+  "addProxy": {
+    "message": "افزودن پروکسی",
+    "description": "Add proxy modal title"
+  },
+  "proxyValidationError": {
+    "message": "میزبان و پورت معتبر وارد کنید (1-65535)",
+    "description": "Proxy validation error message"
+  },
+  "deleteProxyConfirm": {
+    "message": "حذف پروکسی",
+    "description": "Delete proxy confirmation prefix"
+  },
+  "proxyServersTitle": {
+    "message": "سرورهای پروکسی",
+    "description": "Proxy servers list title"
+  },
+  "defaultProxy": {
+    "message": "پیش‌فرض",
+    "description": "Default proxy badge"
+  },
+  "setDefault": {
+    "message": "تعیین پیش‌فرض",
+    "description": "Set as default button"
+  },
+  "proxyName": {
+    "message": "نام (اختیاری)",
+    "description": "Proxy name field label"
+  },
+  "proxyColor": {
+    "message": "رنگ",
+    "description": "Proxy color marker label"
+  },
+  "proxyType": {
+    "message": "نوع",
+    "description": "Proxy type field label"
+  },
+  "proxyHost": {
+    "message": "میزبان",
+    "description": "Proxy host field label"
+  },
+  "proxyPort": {
+    "message": "پورت",
+    "description": "Proxy port field label"
+  },
+  "proxyAuth": {
+    "message": "احراز هویت",
+    "description": "Proxy auth checkbox label"
+  },
+  "proxyUsername": {
+    "message": "نام کاربری",
+    "description": "Proxy username field label"
+  },
+  "proxyPassword": {
+    "message": "رمز عبور",
+    "description": "Proxy password field label"
+  },
+  "cancel": {
+    "message": "لغو",
+    "description": "Cancel button"
+  },
+  "continue": {
+    "message": "ادامه",
+    "description": "Continue button"
+  },
+  "save": {
+    "message": "ذخیره",
+    "description": "Save button"
+  },
+  "noProxiesConfigured": {
+    "message": "هیچ سرور پروکسی تنظیم نشده است. می‌خواهید یکی اضافه کنید؟",
+    "description": "Message shown when trying to enable proxy without any configured"
+  },
+  "labelProxyByDefault": {
+    "message": "همه سایت‌ها به‌صورت پیش‌فرض از پروکسی عبور کنند",
+    "description": "Label for toggle that enables proxying all sites not in presets"
+  },
+  "labelProxyByDefaultActive": {
+    "message": "اکنون همه سایت‌ها به‌صورت پیش‌فرض از پروکسی عبور می‌کنند",
+    "description": "Label for toggle when proxying all sites by default is enabled"
+  },
+  "ignoreListName": {
+    "message": "فهرست استثنا",
+    "description": "Name for the ignore list preset that bypasses proxy"
+  },
+  "placeholderIgnoreList": {
+    "message": "example.com (تطابق دقیق)\n*.example.com (همه زیردامنه‌ها)\n\nاین دامنه‌ها از پروکسی عبور نمی‌کنند",
+    "description": "Placeholder for ignore list domains input"
+  },
+  "labelImportExport": {
+    "message": "وارد کردن/صادر کردن",
+    "description": "Label for import/export section"
+  },
+  "buttonExport": {
+    "message": "صادر کردن تنظیمات",
+    "description": "Export settings button text"
+  },
+  "buttonImport": {
+    "message": "وارد کردن تنظیمات",
+    "description": "Import settings button text"
+  },
+  "exportError": {
+    "message": "صادر کردن تنظیمات ناموفق بود",
+    "description": "Error message when export fails"
+  },
+  "importValidationError": {
+    "message": "قالب فایل نامعتبر است",
+    "description": "Error message when import validation fails"
+  },
+  "importConfirm": {
+    "message": "تنظیمات وارد شود؟ همه تنظیمات فعلی جایگزین می‌شوند.",
+    "description": "Confirmation message before importing settings"
+  },
+  "importSuccess": {
+    "message": "تنظیمات با موفقیت وارد شد",
+    "description": "Success message after importing settings"
+  },
+  "invalidJson": {
+    "message": "قالب JSON نامعتبر است",
+    "description": "Error when JSON parsing fails"
+  },
+  "invalidStructure": {
+    "message": "ساختار فایل نامعتبر است",
+    "description": "Error when file structure is invalid"
+  },
+  "missingVersion": {
+    "message": "اطلاعات نسخه موجود نیست",
+    "description": "Error when version is missing"
+  },
+  "newerVersion": {
+    "message": "فایل با نسخه جدیدتری ساخته شده است",
+    "description": "Warning when file version is newer"
+  },
+  "newerVersionConfirm": {
+    "message": "این فایل با نسخه جدیدتری از افزونه ساخته شده است. برخی داده‌ها ممکن است ناسازگار باشند. وارد کردن ادامه یابد؟",
+    "description": "Confirmation dialog when importing file from newer version"
+  },
+  "missingData": {
+    "message": "بخش داده‌ها موجود نیست",
+    "description": "Error when data section is missing"
+  },
+  "invalidPresets": {
+    "message": "قالب پیش‌تنظیم‌ها نامعتبر است",
+    "description": "Error when presets format is invalid"
+  },
+  "invalidPresetStructure": {
+    "message": "ساختار پیش‌تنظیم نامعتبر است",
+    "description": "Error when preset structure is invalid"
+  },
+  "invalidProxies": {
+    "message": "قالب پروکسی‌ها نامعتبر است",
+    "description": "Error when proxies format is invalid"
+  },
+  "invalidProxyStructure": {
+    "message": "ساختار پروکسی نامعتبر است",
+    "description": "Error when proxy structure is invalid"
+  },
+  "presetTypeDialogTitle": {
+    "message": "افزودن پیش‌تنظیم",
+    "description": "Title for preset type selection dialog"
+  },
+  "presetTypeCreateOwn": {
+    "message": "ساخت سفارشی",
+    "description": "Option to create custom preset"
+  },
+  "presetTypeSelectPreset": {
+    "message": "انتخاب از قالب‌ها",
+    "description": "Option to select from preset templates"
+  },
+  "presetListTitle": {
+    "message": "قالب‌های پیش‌تنظیم",
+    "description": "Title for preset templates list modal"
+  },
+  "presetSearchPlaceholder": {
+    "message": "جستجو بر اساس نام...",
+    "description": "Placeholder for preset search input"
+  },
+  "presetListLoading": {
+    "message": "در حال بارگذاری...",
+    "description": "Loading state text for preset list"
+  },
+  "presetListError": {
+    "message": "بارگذاری پیش‌تنظیم‌ها ناموفق بود",
+    "description": "Error message when preset loading fails"
+  },
+  "presetListEmpty": {
+    "message": "پیش‌تنظیمی پیدا نشد",
+    "description": "Message when no presets found"
+  },
+  "presetListRetry": {
+    "message": "تلاش دوباره",
+    "description": "Retry button text"
+  },
+  "presetDomainsCount": {
+    "message": "$COUNT$ دامنه",
+    "description": "Domains count label"
+  },
+  "proxyTypeDialogTitle": {
+    "message": "افزودن پروکسی",
+    "description": "Title for proxy type selection dialog"
+  },
+  "proxyTypeAddOwn": {
+    "message": "افزودن سفارشی",
+    "description": "Option to add custom proxy"
+  },
+  "proxyTypeSelectPublic": {
+    "message": "انتخاب از پروکسی‌های عمومی",
+    "description": "Option to select from public proxies"
+  },
+  "publicProxiesTitle": {
+    "message": "پروکسی‌های عمومی",
+    "description": "Title for public proxies modal"
+  },
+  "filterProtocol": {
+    "message": "پروتکل",
+    "description": "Protocol filter label"
+  },
+  "filterConnectionType": {
+    "message": "نوع",
+    "description": "Connection type filter label"
+  },
+  "filterCountry": {
+    "message": "کشور",
+    "description": "Country filter label"
+  },
+  "filterMinScore": {
+    "message": "حداقل امتیاز",
+    "description": "Minimum score filter label"
+  },
+  "filterAll": {
+    "message": "همه",
+    "description": "All filter option"
+  },
+  "publicProxiesShowFilters": {
+    "message": "نمایش فیلترها",
+    "description": "Toggle button label to show public proxy filters"
+  },
+  "publicProxiesHideFilters": {
+    "message": "پنهان کردن فیلترها",
+    "description": "Toggle button label to hide public proxy filters"
+  },
+  "connectionTypeResidential": {
+    "message": "مسکونی",
+    "description": "Residential connection type"
+  },
+  "connectionTypeCorporate": {
+    "message": "سازمانی",
+    "description": "Corporate connection type"
+  },
+  "connectionTypeMobile": {
+    "message": "موبایل",
+    "description": "Mobile connection type"
+  },
+  "publicProxySearchPlaceholder": {
+    "message": "جستجو بر اساس IP:Port...",
+    "description": "Placeholder for public proxy search input"
+  },
+  "publicProxySearchHint": {
+    "message": "به قالب IP:Port وارد کنید (مثلاً 1.2.3.4:8080)",
+    "description": "Validation hint for public proxy search input"
+  },
+  "publicProxiesLoading": {
+    "message": "در حال بارگذاری...",
+    "description": "Loading state for public proxies"
+  },
+  "publicProxiesError": {
+    "message": "بارگذاری پروکسی‌ها ناموفق بود",
+    "description": "Error message when loading public proxies fails"
+  },
+  "publicProxiesEmpty": {
+    "message": "پروکسی‌ای پیدا نشد",
+    "description": "Message when no public proxies found"
+  },
+  "publicProxiesRetry": {
+    "message": "تلاش دوباره",
+    "description": "Retry button text"
+  },
+  "publicProxiesWarning": {
+    "message": "پروکسی‌های عمومی ممکن است کند، ناپایدار و ناامن باشند. با مسئولیت خودتان استفاده کنید.",
+    "description": "Warning message about public proxies"
+  },
+  "publicProxiesRecommendation": {
+    "message": "توصیه می‌کنیم پروکسی‌های مطمئن و مقرون‌به‌صرفه بخرید",
+    "description": "Recommendation to buy reliable proxies"
+  },
+  "proxyFormRecommendation": {
+    "message": "به پروکسی‌های مطمئن و مقرون‌به‌صرفه نیاز دارید؟",
+    "description": "Recommendation link in proxy form"
+  },
+  "promoLink": {
+    "message": "خرید پروکسی",
+    "description": "Promo link text at the bottom of popup"
+  },
+  "alertTitle": {
+    "message": "هشدار",
+    "description": "Title for alert dialog"
+  },
+  "confirmTitle": {
+    "message": "تأیید",
+    "description": "Title for confirmation dialog"
+  },
+  "ok": {
+    "message": "باشه",
+    "description": "OK button text"
+  },
+  "proxyErrorTitle": {
+    "message": "اتصال ناموفق بود",
+    "description": "Error banner title when proxy connection fails"
+  },
+  "ariaProxyOn": {
+    "message": "پروکسی روشن",
+    "description": "ARIA label for main toggle button when proxy is connected"
+  },
+  "ariaProxyOff": {
+    "message": "پروکسی خاموش",
+    "description": "ARIA label when proxy is disconnected"
+  },
+  "ariaProxyConnecting": {
+    "message": "در حال اتصال",
+    "description": "ARIA label when proxy is connecting"
+  },
+  "ariaProxyError": {
+    "message": "خطای اتصال",
+    "description": "ARIA label when proxy connection failed"
+  },
+  "checkProxy": {
+    "message": "بررسی"
+  },
+  "checkProxyChecking": {
+    "message": "در حال بررسی..."
+  },
+  "checkProxyOk": {
+    "message": "متصل"
+  },
+  "checkProxyError": {
+    "message": "ناموفق"
+  },
+  "checkProxyTimeout": {
+    "message": "زمان تمام شد"
+  },
+  "proxyCheckFailedTitle": {
+    "message": "به نظر می‌رسد پروکسی کار نمی‌کند"
+  },
+  "saveAnyway": {
+    "message": "به‌هرحال ذخیره شود"
+  },
+  "labelVersion": {
+    "message": "نسخه",
+    "description": "Label for version display in settings"
+  },
+  "welcomeTitle": {
+    "message": "به PulseProxy خوش آمدید!"
+  },
+  "welcomeSubtitle": {
+    "message": "مدیریت ساده و سریع پروکسی برای مرورگر شما"
+  },
+  "welcomeStep1Title": {
+    "message": "یک پروکسی اضافه کنید"
+  },
+  "welcomeStep1Desc": {
+    "message": "روی آیکون افزونه کلیک کنید و سرور پروکسی خود را اضافه کنید"
+  },
+  "welcomeStep2Title": {
+    "message": "پیش‌تنظیم‌ها را تنظیم کنید"
+  },
+  "welcomeStep2Desc": {
+    "message": "انتخاب کنید کدام سایت‌ها از پروکسی استفاده کنند"
+  },
+  "welcomeStep3Title": {
+    "message": "اتصال"
+  },
+  "welcomeStep3Desc": {
+    "message": "برای فعال کردن پروکسی روی دکمه سپر کلیک کنید"
+  },
+  "welcomeGetStarted": {
+    "message": "شروع"
+  },
+  "welcomeChooseTitle": {
+    "message": "چگونه می‌خواهید شروع کنید؟"
+  },
+  "welcomeOptionWizard": {
+    "message": "جعبه راهنمای راه‌اندازی"
+  },
+  "welcomeOptionWizardDesc": {
+    "message": "راه‌اندازی گام‌به‌گام با راهنمایی"
+  },
+  "welcomeOptionSync": {
+    "message": "همگام‌سازی تنظیمات"
+  },
+  "welcomeOptionSyncDesc": {
+    "message": "همگام‌سازی را فعال کنید و تنظیمات ذخیره‌شده خود را دریافت کنید"
+  },
+  "welcomeOptionImport": {
+    "message": "وارد کردن تنظیمات"
+  },
+  "welcomeOptionImportDesc": {
+    "message": "بارگذاری تنظیمات از فایل"
+  },
+  "welcomeOptionSkip": {
+    "message": "رد کردن"
+  },
+  "welcomeSyncError": {
+    "message": "فعال کردن همگام‌سازی ممکن نشد"
+  },
+  "tourStepCounter": {
+    "message": "گام $1 از $2"
+  },
+  "tourStepAddProxyTitle": {
+    "message": "یک پروکسی اضافه کنید"
+  },
+  "tourStepAddProxyText": {
+    "message": "در این ستون روی «افزودن پروکسی» کلیک کنید و جزئیات سرور پروکسی خود را وارد کنید."
+  },
+  "tourStepModeTitle": {
+    "message": "چه چیزی از پروکسی عبور کند؟"
+  },
+  "tourStepModeText": {
+    "message": "همه سایت‌ها — هر درخواست از پروکسی عبور می‌کند. سایت‌های انتخابی — فقط دامنه‌های پیش‌تنظیم‌های شما."
+  },
+  "tourChoiceAllSites": {
+    "message": "همه سایت‌ها"
+  },
+  "tourChoiceSelectedSites": {
+    "message": "سایت‌های انتخابی"
+  },
+  "tourStepPresetsTitle": {
+    "message": "یک پیش‌تنظیم اضافه کنید"
+  },
+  "tourStepPresetsText": {
+    "message": "پیش‌تنظیمی با دامنه‌هایی بسازید که باید از پروکسی عبور کنند."
+  },
+  "tourStepConnectTitle": {
+    "message": "پروکسی را فعال کنید"
+  },
+  "tourStepConnectText": {
+    "message": "برای اتصال روی دکمه سپر کلیک کنید."
+  },
+  "tourStepPinTitle": {
+    "message": "افزونه را پین کنید"
+  },
+  "tourStepPinText": {
+    "message": "آیکون افزونه در نوار ابزار بالا سمت راست است. آن را پین کنید تا با یک کلیک در دسترس باشد."
+  },
+  "tourNext": {
+    "message": "بعدی"
+  },
+  "tourDone": {
+    "message": "تمام"
+  },
+  "tourSkip": {
+    "message": "رد کردن آموزش"
+  },
+  "labelTheme": {
+    "message": "تم تیره",
+    "description": "Label for dark theme toggle checkbox"
+  },
+  "presetProxyPublicPool": {
+    "message": "استخر عمومی",
+    "description": "Label for public pool option in proxy selector"
+  },
+  "publicPoolHint": {
+    "message": "هر سایت پروکسی عمومی تصادفی خودش را از فهرست می‌گیرد. پروکسی‌های از کار افتاده به‌صورت خودکار حذف می‌شوند. پروکسی‌های عمومی کند و غیرقابل‌اعتمادند — برای ورود به حساب و پرداخت استفاده نکنید.",
+    "description": "Hint for public pool preset option"
+  },
+  "publicPoolProtocols": {
+    "message": "پروتکل‌ها",
+    "description": "Label for protocol checkboxes in public pool settings"
+  },
+  "publicPoolStatus": {
+    "message": "نامزدها: $1 · فعال: $2",
+    "description": "Public pool status with candidate and alive counts"
+  },
+  "publicPoolEmpty": {
+    "message": "هیچ پروکسی فعالی با این فیلترها وجود ندارد",
+    "description": "Public pool status when no live proxies match the filters"
+  },
+  "publicPoolHttpHint": {
+    "message": "پروکسی‌های HTTP سایت‌های HTTPS را باز نمی‌کنند",
+    "description": "Hint warning about HTTP proxies in public pool"
+  },
+  "geoBlockedTitle": {
+    "message": "سایت اعلام می‌کند در کشور پروکسی در دسترس نیست",
+    "description": "Geo-blocked title"
+  },
+  "publicPoolGeoRemoved": {
+    "message": "پس از مسدودسازی جغرافیایی حذف شد: $1",
+    "description": "Public pool geo removed message"
+  },
+  "labelCheckSite": {
+    "message": "سایت بررسی پروکسی",
+    "description": "Site for proxy verification"
+  },
+  "checkSiteCustom": {
+    "message": "آدرس سفارشی",
+    "description": "Custom verification address"
+  },
+  "checkSiteCustomPlaceholder": {
+    "message": "https://example.org/",
+    "description": "Placeholder for custom URL"
+  },
+  "checkSiteCustomHint": {
+    "message": "آدرسی را وارد کنید که در تب‌ها باز نمی‌کنید: در زمان بررسی از طریق پروکسی در حال آزمایش عبور می‌کند",
+    "description": "Hint for custom address"
+  },
+  "checkSiteInvalid": {
+    "message": "آدرس https یک سایت عمومی را وارد کنید",
+    "description": "Error for invalid URL"
+  },
+  "publicPoolGeoRestore": {
+    "message": "بازگرداندن حذف‌شده‌ها",
+    "description": "Public pool geo restore message"
+  }
+}

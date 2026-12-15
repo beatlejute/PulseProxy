@@ -4,7 +4,7 @@ import { ProxyStateType, ProxyType, SupportedLanguage } from '../types';
 export const PROXY_TYPES: ProxyType[] = ['http', 'https', 'socks4', 'socks5'];
 
 // Поддерживаемые языки
-export const SUPPORTED_LANGUAGES: SupportedLanguage[] = ['en', 'ru', 'de', 'fr', 'es', 'zh', 'ja', 'pt'];
+export const SUPPORTED_LANGUAGES: SupportedLanguage[] = ['en', 'ru', 'de', 'fr', 'es', 'zh', 'ja', 'pt', 'fa'];
 export const DEFAULT_LANGUAGE: SupportedLanguage = 'en';
 
 export const LANGUAGE_NAMES: Record<SupportedLanguage, string> = {
@@ -16,6 +16,7 @@ export const LANGUAGE_NAMES: Record<SupportedLanguage, string> = {
     zh: '中文',
     ja: '日本語',
     pt: 'Português',
+    fa: 'فارسی',
 };
 
 // Состояния прокси

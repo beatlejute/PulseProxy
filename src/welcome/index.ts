@@ -109,6 +109,8 @@ async function importSettings(file: File): Promise<void> {
 }
 
 export function initWelcome(): void {
+    // Направление письма языка браузера: @@bidi_dir даёт rtl для персидского и т. п.
+    document.documentElement.dir = chrome.i18n.getMessage('@@bidi_dir') === 'rtl' ? 'rtl' : 'ltr';
     applyTranslations();
 
     document.querySelector<HTMLButtonElement>('.welcome-button')

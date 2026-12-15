@@ -193,9 +193,9 @@ test.describe('Settings — popup configuration', () => {
         expect(await themeToggleAfterReload.isChecked()).toBe(false);
     });
 
-    test('language: all 8 locales render without __MSG_ keys', async () => {
+    test('language: all 9 locales render without __MSG_ keys', async () => {
         const languageSelect = popup.locator('#language-select');
-        const languages = ['en', 'ru', 'de', 'fr', 'es', 'zh', 'ja', 'pt'];
+        const languages = ['en', 'ru', 'de', 'fr', 'es', 'zh', 'ja', 'pt', 'fa'];
 
         for (const lang of languages) {
             await languageSelect.selectOption({ value: lang });
@@ -380,8 +380,8 @@ test.describe('Settings — popup configuration', () => {
         expect(afterSecond.proxyCheckEnabled).toBe(initial);
     });
 
-    // QA-64 TC 4.1–4.3: labelTheme — все 8 локалей содержат «тёмная»/«dark»/эквивалент
-    test('QA-64 TC4.1-4.3: labelTheme all 8 locales show dark qualifier', async () => {
+    // QA-64 TC 4.1–4.3: labelTheme — все 9 локалей содержат «тёмная»/«dark»/эквивалент
+    test('QA-64 TC4.1-4.3: labelTheme all 9 locales show dark qualifier', async () => {
         const languageSelect = popup.locator('#language-select');
 
         const expectedLabels: Record<string, string> = {
@@ -393,6 +393,7 @@ test.describe('Settings — popup configuration', () => {
             zh: '深色主题',
             ja: 'ダークテーマ',
             pt: 'Tema escuro',
+            fa: 'تم تیره',
         };
 
         for (const [lang, expectedLabel] of Object.entries(expectedLabels)) {
@@ -411,10 +412,10 @@ test.describe('Settings — popup configuration', () => {
         await popup.waitForTimeout(300);
     });
 
-    // QA-64 TC 4.5: label не обрезан, нет горизонтального скролла ни в одной из 8 локалей
-    test('QA-64 TC4.5: no horizontal overflow in theme label across all 8 locales', async () => {
+    // QA-64 TC 4.5: label не обрезан, нет горизонтального скролла ни в одной из 9 локалей
+    test('QA-64 TC4.5: no horizontal overflow in theme label across all 9 locales', async () => {
         const languageSelect = popup.locator('#language-select');
-        const languages = ['ru', 'en', 'de', 'fr', 'es', 'zh', 'ja', 'pt'];
+        const languages = ['ru', 'en', 'de', 'fr', 'es', 'zh', 'ja', 'pt', 'fa'];
 
         for (const lang of languages) {
             await languageSelect.selectOption({ value: lang });

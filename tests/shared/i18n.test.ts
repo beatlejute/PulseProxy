@@ -157,6 +157,31 @@ describe('i18n.ts - I18nService', () => {
             const message = I18n.getMessage('buttonConnect');
             expect(message).toBe('Подключить');
         });
+
+        it('should switch document direction to rtl for Persian', async () => {
+            (global.fetch as jest.Mock).mockImplementation((url: string) => {
+                if (url.includes('/fa/')) {
+                    return Promise.resolve({
+                        json: () => Promise.resolve({ buttonConnect: { message: 'اتصال' } }),
+                        ok: true,
+                        status: 200,
+                    });
+                }
+                return Promise.reject(new Error('Language not found'));
+            });
+
+            await I18n.setLanguage('fa');
+
+            expect(document.documentElement.dir).toBe('rtl');
+            expect(document.documentElement.lang).toBe('fa');
+        });
+
+        it('should keep document direction ltr for latin languages', async () => {
+            await I18n.setLanguage('ru');
+
+            expect(document.documentElement.dir).toBe('ltr');
+            expect(document.documentElement.lang).toBe('ru');
+        });
     });
 
     describe('applyTranslations()', () => {

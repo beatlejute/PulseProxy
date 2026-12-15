@@ -3,12 +3,12 @@
  *
  * Scenario 6.4.1: Snapshot-проверка полноты переводов — автоматический тест
  * читает `_locales/en/messages.json` как эталон и сверяет, что в каждом из
- * остальных 7 локалей присутствуют все те же ключи. Дельта ключей
+ * остальных 8 локалях присутствуют все те же ключи. Дельта ключей
  * (отсутствующие/лишние) фиксируется как дефект.
  *
  * Запускается один раз за прогон, не требует UI-навигации по всем языкам.
  *
- * Также re-tests 6.3 (all 8 locales render) and 6.4 (no __MSG_ keys in UI).
+ * Также re-tests 6.3 (all 9 locales render) and 6.4 (no __MSG_ keys in UI).
  */
 
 import { test, expect } from '@playwright/test';
@@ -21,7 +21,7 @@ const __dirname = path.dirname(__filename);
 
 const LOCALES_ROOT = path.resolve(__dirname, '../../_locales');
 const ETALON_LOCALE = 'en';
-const ALL_LOCALES = ['en', 'ru', 'de', 'fr', 'es', 'zh', 'ja', 'pt'];
+const ALL_LOCALES = ['en', 'ru', 'de', 'fr', 'es', 'zh', 'ja', 'pt', 'fa'];
 
 function loadMessages(locale: string): Record<string, any> {
     const filePath = path.join(LOCALES_ROOT, locale, 'messages.json');
@@ -80,7 +80,7 @@ test.describe('Settings i18n тАФ locale completeness (6.3, 6.4, 6.4.1)', () =
         expect(Object.keys(extraReport).length).toBe(0);
     });
 
-    test('6.3: all 8 locale files exist and are valid JSON', () => {
+    test('6.3: all 9 locale files exist and are valid JSON', () => {
         for (const locale of ALL_LOCALES) {
             const filePath = path.join(LOCALES_ROOT, locale, 'messages.json');
             expect(fs.existsSync(filePath), `Locale file ${locale}/messages.json does not exist`).toBe(true);

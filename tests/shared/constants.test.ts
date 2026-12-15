@@ -14,7 +14,7 @@ import {
 describe('constants.ts', () => {
     describe('SUPPORTED_LANGUAGES', () => {
         it('should contain 8 languages', () => {
-            expect(SUPPORTED_LANGUAGES).toHaveLength(8);
+            expect(SUPPORTED_LANGUAGES).toHaveLength(9);
         });
 
         it('should contain expected languages', () => {
@@ -26,6 +26,7 @@ describe('constants.ts', () => {
             expect(SUPPORTED_LANGUAGES).toContain('zh');
             expect(SUPPORTED_LANGUAGES).toContain('ja');
             expect(SUPPORTED_LANGUAGES).toContain('pt');
+            expect(SUPPORTED_LANGUAGES).toContain('fa');
         });
 
         it('should contain default language', () => {
@@ -57,6 +58,7 @@ describe('constants.ts', () => {
             expect(LANGUAGE_NAMES.zh).toBe('中文');
             expect(LANGUAGE_NAMES.ja).toBe('日本語');
             expect(LANGUAGE_NAMES.pt).toBe('Português');
+            expect(LANGUAGE_NAMES.fa).toBe('فارسی');
         });
     });
 

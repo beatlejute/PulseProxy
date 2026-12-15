@@ -413,7 +413,13 @@
   },
   "presetDomainsCount": {
     "message": "$COUNT$ دامنه",
-    "description": "Domains count label"
+    "description": "Domains count label",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
   },
   "proxyTypeDialogTitle": {
     "message": "افزودن پروکسی",
@@ -729,5 +735,81 @@
   "publicPoolGeoRestore": {
     "message": "بازگرداندن حذف‌شده‌ها",
     "description": "Public pool geo restore message"
+  },
+  "presetTypeListen": {
+    "message": "ضبط از زبانه فعلی",
+    "description": "Preset dialog option to record hosts from current tab"
+  },
+  "buttonListenAppend": {
+    "message": "ضبط از زبانه",
+    "description": "Button to record hosts from tab into preset"
+  },
+  "listenDialogTitle": {
+    "message": "ضبط میزبان‌های این زبانه",
+    "description": "Title of listen mode launch dialog"
+  },
+  "listenDurationLabel": {
+    "message": "توقف پس از",
+    "description": "Label for listen timer duration choice"
+  },
+  "listenDurationMinutes": {
+    "message": "$COUNT$ دقیقه",
+    "description": "Duration option in minutes",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "10"
+      }
+    }
+  },
+  "listenDurationNone": {
+    "message": "تا وقتی متوقف کنم",
+    "description": "Duration option without timer"
+  },
+  "buttonListenStart": {
+    "message": "شروع",
+    "description": "Start listening button"
+  },
+  "listenStatusText": {
+    "message": "در حال ضبط در «$PRESET$»: $COUNT$ مورد جدید",
+    "description": "Listen status line with preset name and added count",
+    "placeholders": {
+      "preset": {
+        "content": "$1",
+        "example": "My preset"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "buttonListenStop": {
+    "message": "توقف",
+    "description": "Stop listening button"
+  },
+  "listenTitle": {
+    "message": "میزبان‌های این زبانه در حال ضبط است",
+    "description": "Tab tooltip while its hosts are being recorded"
+  },
+  "listenUnavailablePageView": {
+    "message": "برای ضبط، پنجره افزونه را از زبانه سایت باز کنید",
+    "description": "Hint that recording is unavailable in page view"
+  },
+  "listenNewPreset": {
+    "message": "پیش‌تنظیم جدید",
+    "description": "Label for a new preset target"
+  },
+  "listenErrorIgnoreList": {
+    "message": "نمی‌توان در فهرست نادیده‌گرفته‌شده ضبط کرد",
+    "description": "Refusal: ignore list cannot be recorded"
+  },
+  "listenErrorNotHttp": {
+    "message": "برای ضبط یک وب‌سایت معمولی http(s) باز کنید",
+    "description": "Refusal: tab is not an http(s) page"
+  },
+  "listenErrorPresetMissing": {
+    "message": "این پیش‌تنظیم دیگر وجود ندارد",
+    "description": "Refusal: target preset is gone"
   }
 }

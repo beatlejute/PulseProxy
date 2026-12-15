@@ -381,6 +381,57 @@ describe('icon-manager.ts - IconManagerService', () => {
             });
         });
 
+        describe('listen badge', () => {
+            beforeEach(async () => {
+                mockLocaleFetch();
+                mockHelpers.setLocalStorageData({ language: 'en' });
+                await (await loadI18n()).init();
+            });
+
+            it('listening tab → badge ● color #E53935 title listenTitle', () => {
+                IconManager.setTabProxyBadge(301, null, false, false, true);
+
+                expect(chrome.action.setBadgeText).toHaveBeenCalledWith({ tabId: 301, text: '●' });
+                expect(chrome.action.setBadgeBackgroundColor).toHaveBeenCalledWith({ tabId: 301, color: '#E53935' });
+                expect(chrome.action.setTitle).toHaveBeenCalledWith({ tabId: 301, title: enCatalog.listenTitle.message });
+            });
+
+            it('listening tab with geo-block → still ●', () => {
+                const route = ownRoute({ name: '🇺🇸 US Proxy', host: '1.2.3.4', port: 8080, scheme: 'http' as const });
+
+                IconManager.setTabProxyBadge(302, route, false, true, true);
+
+                expect(chrome.action.setBadgeText).toHaveBeenCalledWith({ tabId: 302, text: '●' });
+                expect(chrome.action.setBadgeBackgroundColor).toHaveBeenCalledWith({ tabId: 302, color: '#E53935' });
+                expect(chrome.action.setTitle).toHaveBeenCalledWith({ tabId: 302, title: enCatalog.listenTitle.message });
+            });
+
+            it('another tab keeps its regular badge', () => {
+                const route = ownRoute({ name: '🇺🇸 US Proxy', host: '1.2.3.4', port: 8080, scheme: 'http' as const });
+
+                IconManager.setTabProxyBadge(303, route, false, false, false);
+
+                expect(chrome.action.setBadgeText).toHaveBeenCalledWith({ tabId: 303, text: '🇺🇸' });
+                expect(chrome.action.setBadgeBackgroundColor).toHaveBeenCalledWith({ tabId: 303, color: '#4CAF50' });
+                expect(chrome.action.setTitle).toHaveBeenCalledWith({ tabId: 303, title: enCatalog.extensionName.message });
+            });
+
+            it('after stop → regular badge and standard title', () => {
+                const route = ownRoute({ name: 'My Proxy', host: '1.2.3.4', port: 8080, scheme: 'http' as const });
+
+                IconManager.setTabProxyBadge(304, route, false, false, true);
+                (chrome.action.setBadgeText as jest.Mock).mockClear();
+                (chrome.action.setBadgeBackgroundColor as jest.Mock).mockClear();
+                (chrome.action.setTitle as jest.Mock).mockClear();
+
+                IconManager.setTabProxyBadge(304, route, false, false, false);
+
+                expect(chrome.action.setBadgeText).toHaveBeenCalledWith({ tabId: 304, text: '✓' });
+                expect(chrome.action.setBadgeBackgroundColor).toHaveBeenCalledWith({ tabId: 304, color: '#4CAF50' });
+                expect(chrome.action.setTitle).toHaveBeenCalledWith({ tabId: 304, title: enCatalog.extensionName.message });
+            });
+        });
+
         it('should set badge with flag emoji when proxy name contains a flag', () => {
             const route = ownRoute({ name: '🇺🇸 US Proxy', host: '1.2.3.4', port: 8080, scheme: 'http' as const });
 

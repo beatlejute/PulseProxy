@@ -35,6 +35,7 @@ const mockStorage = {
     getPresets: jest.fn().mockResolvedValue([]),
     getProxyCheckSite: jest.fn(),
     getProxyCheckCustomUrl: jest.fn(),
+    getListenSession: jest.fn().mockResolvedValue(null),
 };
 
 // background/index.ts на верхнем уровне вызывает SyncService.registerLocalToCloudSync()

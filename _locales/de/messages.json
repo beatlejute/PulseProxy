@@ -685,5 +685,81 @@
   "presetProxyPublicPool": {
     "message": "Public pool",
     "description": "TODO: needs native translation"
+  },
+  "presetTypeListen": {
+    "message": "Von aktuellem Tab aufzeichnen",
+    "description": "Preset dialog option to record hosts from current tab"
+  },
+  "buttonListenAppend": {
+    "message": "Vom Tab aufzeichnen",
+    "description": "Button to record hosts from tab into preset"
+  },
+  "listenDialogTitle": {
+    "message": "Hosts dieses Tabs aufzeichnen",
+    "description": "Title of listen mode launch dialog"
+  },
+  "listenDurationLabel": {
+    "message": "Stopp nach",
+    "description": "Label for listen timer duration choice"
+  },
+  "listenDurationMinutes": {
+    "message": "$COUNT$ Min.",
+    "description": "Duration option in minutes"
+    , "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "10"
+      }
+    }
+  },
+  "listenDurationNone": {
+    "message": "Bis ich stoppe",
+    "description": "Duration option without timer"
+  },
+  "buttonListenStart": {
+    "message": "Starten",
+    "description": "Start listening button"
+  },
+  "listenStatusText": {
+    "message": "Aufzeichnung in „$PRESET$“: $COUNT$ neu",
+    "description": "Listen status line with preset name and added count"
+    , "placeholders": {
+      "preset": {
+        "content": "$1",
+        "example": "My preset"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "buttonListenStop": {
+    "message": "Stoppen",
+    "description": "Stop listening button"
+  },
+  "listenTitle": {
+    "message": "Hosts dieses Tabs werden aufgezeichnet",
+    "description": "Tab tooltip while its hosts are being recorded"
+  },
+  "listenUnavailablePageView": {
+    "message": "Öffnen Sie das Popup im Tab der Website, um aufzuzeichnen",
+    "description": "Hint that recording is unavailable in page view"
+  },
+  "listenNewPreset": {
+    "message": "Neues Preset",
+    "description": "Label for a new preset target"
+  },
+  "listenErrorIgnoreList": {
+    "message": "Die Ignorierliste kann nicht aufgezeichnet werden",
+    "description": "Refusal: ignore list cannot be recorded"
+  },
+  "listenErrorNotHttp": {
+    "message": "Öffnen Sie eine normale http(s)-Website zum Aufzeichnen",
+    "description": "Refusal: tab is not an http(s) page"
+  },
+  "listenErrorPresetMissing": {
+    "message": "Das Preset existiert nicht mehr",
+    "description": "Refusal: target preset is gone"
   }
 }

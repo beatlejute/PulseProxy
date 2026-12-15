@@ -2,13 +2,15 @@ import { I18n } from '../shared/i18n';
 import { PresetTemplate, PresetTemplatesResponse } from '../types';
 import { fetchWithFallback } from '../shared/fetch-with-fallback';
 import { ModalHelper } from './modal-helper';
+import { isPageView } from './view-mode';
 
 const PRESET_TEMPLATES_PRIMARY_URL = 'https://raw.githubusercontent.com/beatlejute/PulseProxy/refs/heads/main/sources/presets.json';
 const PRESET_TEMPLATES_FALLBACK_URL = 'https://cdn.jsdelivr.net/gh/beatlejute/PulseProxy@master/sources/presets.json';
 
 export function showPresetTypeDialog(
     onCreateOwn: () => void,
-    onShowTemplates: () => void
+    onShowTemplates: () => void,
+    onListen: () => void
 ): void {
     const { body, closeModal, build } = ModalHelper.createSimple(
         I18n.getMessage('presetTypeDialogTitle'),
@@ -49,8 +51,29 @@ export function showPresetTypeDialog(
         onShowTemplates();
     });
 
+    const listenOption = document.createElement('button');
+    listenOption.className = 'preset-type-option preset-type-option--listen';
+    const listenOptionIcon = document.createElement('span');
+    listenOptionIcon.className = 'option-icon';
+    listenOptionIcon.textContent = '●';
+    const listenOptionText = document.createElement('span');
+    listenOptionText.className = 'option-text';
+    listenOptionText.textContent = I18n.getMessage('presetTypeListen');
+    listenOption.appendChild(listenOptionIcon);
+    listenOption.appendChild(listenOptionText);
+    if (isPageView()) {
+        listenOption.disabled = true;
+        listenOption.title = I18n.getMessage('listenUnavailablePageView');
+    } else {
+        listenOption.addEventListener('click', () => {
+            closeModal();
+            onListen();
+        });
+    }
+
     options.appendChild(customOption);
     options.appendChild(templateOption);
+    options.appendChild(listenOption);
     body.appendChild(options);
 
     build();

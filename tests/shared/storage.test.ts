@@ -1469,3 +1469,69 @@ describe('storage.ts - StorageService', () => {
         });
     });
 });
+describe('listen session', () => {
+    let ListenStorage: typeof import('../../src/shared/storage').Storage;
+
+    beforeEach(async () => {
+        mockHelpers.resetAllMocks();
+        jest.resetModules();
+        const storageModule = await import('../../src/shared/storage');
+        ListenStorage = storageModule.Storage;
+    });
+
+    it('returns null when no session stored', async () => {
+        expect(await ListenStorage.getListenSession()).toBeNull();
+    });
+
+    it('writes and reads the same session object', async () => {
+        const session = {
+            tabId: 7,
+            presetId: 'preset-1',
+            startedAt: 1000,
+            endsAt: 2000,
+            addedCount: 2,
+        };
+
+        await ListenStorage.setListenSession(session);
+
+        expect(await ListenStorage.getListenSession()).toEqual(session);
+    });
+
+    it('null deletes the key from storage.session', async () => {
+        await ListenStorage.setListenSession({
+            tabId: 7,
+            presetId: 'preset-1',
+            startedAt: 1000,
+            endsAt: null,
+            addedCount: 0,
+        });
+
+        await ListenStorage.setListenSession(null);
+
+        expect(await ListenStorage.getListenSession()).toBeNull();
+        expect(chrome.storage.session.remove).toHaveBeenCalledWith('listenSession', expect.any(Function));
+    });
+
+    it('writes through chrome.storage.session.set with listenSession key', async () => {
+        const session = {
+            tabId: 3,
+            presetId: 'preset-2',
+            startedAt: 10,
+            endsAt: null,
+            addedCount: 0,
+        };
+
+        await ListenStorage.setListenSession(session);
+
+        expect(chrome.storage.session.set).toHaveBeenCalledWith(
+            { listenSession: session },
+            expect.any(Function)
+        );
+    });
+
+    it('reads through chrome.storage.session.get with listenSession key', async () => {
+        await ListenStorage.getListenSession();
+
+        expect(chrome.storage.session.get).toHaveBeenCalledWith('listenSession', expect.any(Function));
+    });
+});

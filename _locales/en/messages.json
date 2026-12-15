@@ -653,5 +653,81 @@
   "publicPoolGeoRestore": {
     "message": "Restore removed",
     "description": "Public pool geo restore message"
+  },
+  "presetTypeListen": {
+    "message": "Record from current tab",
+    "description": "Preset dialog option to record hosts from current tab"
+  },
+  "buttonListenAppend": {
+    "message": "Record from tab",
+    "description": "Button to record hosts from tab into preset"
+  },
+  "listenDialogTitle": {
+    "message": "Record hosts of this tab",
+    "description": "Title of listen mode launch dialog"
+  },
+  "listenDurationLabel": {
+    "message": "Stop after",
+    "description": "Label for listen timer duration choice"
+  },
+  "listenDurationMinutes": {
+    "message": "$COUNT$ min",
+    "description": "Duration option in minutes"
+    , "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "10"
+      }
+    }
+  },
+  "listenDurationNone": {
+    "message": "Until I stop it",
+    "description": "Duration option without timer"
+  },
+  "buttonListenStart": {
+    "message": "Start",
+    "description": "Start listening button"
+  },
+  "listenStatusText": {
+    "message": "Recording to “$PRESET$”: $COUNT$ new",
+    "description": "Listen status line with preset name and added count"
+    , "placeholders": {
+      "preset": {
+        "content": "$1",
+        "example": "My preset"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "buttonListenStop": {
+    "message": "Stop",
+    "description": "Stop listening button"
+  },
+  "listenTitle": {
+    "message": "Recording hosts of this tab",
+    "description": "Tab tooltip while its hosts are being recorded"
+  },
+  "listenUnavailablePageView": {
+    "message": "Open the popup from the site's tab to record",
+    "description": "Hint that recording is unavailable in page view"
+  },
+  "listenNewPreset": {
+    "message": "New preset",
+    "description": "Label for a new preset target"
+  },
+  "listenErrorIgnoreList": {
+    "message": "The ignore list can't be recorded",
+    "description": "Refusal: ignore list cannot be recorded"
+  },
+  "listenErrorNotHttp": {
+    "message": "Open a regular http(s) site to record",
+    "description": "Refusal: tab is not an http(s) page"
+  },
+  "listenErrorPresetMissing": {
+    "message": "The preset no longer exists",
+    "description": "Refusal: target preset is gone"
   }
 }

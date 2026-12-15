@@ -88,14 +88,27 @@ export type StorageKey = keyof StorageData;
 export type SyncStorageKey = keyof SyncStorageData;
 export type LocalStorageKey = keyof LocalStorageData;
 
+// Сессия режима прослушивания (хранится в chrome.storage.session)
+export interface ListenSession {
+    tabId: number;          // слушаемая вкладка
+    presetId: string;       // пресет, куда пишем
+    startedAt: number;      // timestamp запуска
+    endsAt: number | null;  // timestamp остановки по таймеру; null — без таймера
+    addedCount: number;     // сколько записей добавлено в пресет за сессию
+}
+
 // Сообщения между popup и background
 export interface ExtensionMessage {
-    action: 'toggleProxy' | 'updateIcon' | 'checkProxy' | 'checkProxyBatch' | 'abortCheckBatch';
+    action: 'toggleProxy' | 'updateIcon' | 'checkProxy' | 'checkProxyBatch' | 'abortCheckBatch'
+        | 'listenStart' | 'listenStop' | 'listenStatus';
     iconPath?: string;
     proxy?: { type: ProxyType; host: string; port: number; username?: string; password?: string };
     proxies?: Array<{ type: ProxyType; host: string; port: number }>;
     checkSite?: CheckSiteDescriptor;
     skipStep1?: boolean;
+    tabId?: number;
+    presetId?: string | null;
+    durationMin?: number | null;
 }
 
 export type CheckProxyResult = 'ok' | 'error' | 'timeout';
@@ -341,7 +354,22 @@ export type I18nKey =
     | 'checkSiteCustom'
     | 'checkSiteCustomPlaceholder'
     | 'checkSiteCustomHint'
-    | 'checkSiteInvalid';
+    | 'checkSiteInvalid'
+    | 'presetTypeListen'
+    | 'buttonListenAppend'
+    | 'listenDialogTitle'
+    | 'listenDurationLabel'
+    | 'listenDurationMinutes'
+    | 'listenDurationNone'
+    | 'buttonListenStart'
+    | 'listenStatusText'
+    | 'buttonListenStop'
+    | 'listenTitle'
+    | 'listenUnavailablePageView'
+    | 'listenNewPreset'
+    | 'listenErrorIgnoreList'
+    | 'listenErrorNotHttp'
+    | 'listenErrorPresetMissing';
 
 // Структура экспортируемых данных
 export interface ExportData {

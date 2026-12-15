@@ -245,11 +245,32 @@ describe('TabsService', () => {
             `;
             Tabs.reset();
             Tabs.init();
-            
+
             const segment = document.querySelector('.segment') as HTMLElement;
             segment.click();
-            
+
             expect(Tabs.getActiveTab()).toBeNull();
+        });
+    });
+
+    describe('openTab()', () => {
+        beforeEach(() => {
+            Tabs.init();
+        });
+
+        it('opens a closed tab', () => {
+            Tabs.openTab('presets');
+
+            expect(Tabs.getActiveTab()).toBe('presets');
+            expect(document.getElementById('tab-presets')?.classList.contains('active')).toBe(true);
+        });
+
+        it('keeps the same tab open on repeated call', () => {
+            Tabs.openTab('presets');
+            Tabs.openTab('presets');
+
+            expect(Tabs.getActiveTab()).toBe('presets');
+            expect(document.getElementById('tab-presets')?.classList.contains('active')).toBe(true);
         });
     });
 });

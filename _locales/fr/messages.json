@@ -685,5 +685,81 @@
   "presetProxyPublicPool": {
     "message": "Public pool",
     "description": "TODO: needs native translation"
+  },
+  "presetTypeListen": {
+    "message": "Enregistrer depuis l'onglet actuel",
+    "description": "Preset dialog option to record hosts from current tab"
+  },
+  "buttonListenAppend": {
+    "message": "Enregistrer depuis l'onglet",
+    "description": "Button to record hosts from tab into preset"
+  },
+  "listenDialogTitle": {
+    "message": "Enregistrer les hôtes de cet onglet",
+    "description": "Title of listen mode launch dialog"
+  },
+  "listenDurationLabel": {
+    "message": "Arrêter après",
+    "description": "Label for listen timer duration choice"
+  },
+  "listenDurationMinutes": {
+    "message": "$COUNT$ min",
+    "description": "Duration option in minutes"
+    , "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "10"
+      }
+    }
+  },
+  "listenDurationNone": {
+    "message": "Jusqu'à ce que j'arrête",
+    "description": "Duration option without timer"
+  },
+  "buttonListenStart": {
+    "message": "Démarrer",
+    "description": "Start listening button"
+  },
+  "listenStatusText": {
+    "message": "Enregistrement dans « $PRESET$ » : $COUNT$ nouveaux",
+    "description": "Listen status line with preset name and added count"
+    , "placeholders": {
+      "preset": {
+        "content": "$1",
+        "example": "My preset"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "buttonListenStop": {
+    "message": "Arrêter",
+    "description": "Stop listening button"
+  },
+  "listenTitle": {
+    "message": "Enregistrement des hôtes de cet onglet",
+    "description": "Tab tooltip while its hosts are being recorded"
+  },
+  "listenUnavailablePageView": {
+    "message": "Ouvrez le popup depuis l'onglet du site pour enregistrer",
+    "description": "Hint that recording is unavailable in page view"
+  },
+  "listenNewPreset": {
+    "message": "Nouveau preset",
+    "description": "Label for a new preset target"
+  },
+  "listenErrorIgnoreList": {
+    "message": "Impossible d'enregistrer dans la liste d'exclusion",
+    "description": "Refusal: ignore list cannot be recorded"
+  },
+  "listenErrorNotHttp": {
+    "message": "Ouvrez un site http(s) normal pour enregistrer",
+    "description": "Refusal: tab is not an http(s) page"
+  },
+  "listenErrorPresetMissing": {
+    "message": "Le preset n'existe plus",
+    "description": "Refusal: target preset is gone"
   }
 }

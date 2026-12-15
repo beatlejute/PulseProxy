@@ -1,12 +1,24 @@
 import { Storage } from '../shared/storage';
 import { I18n } from '../shared/i18n';
+import { ListenConfig } from '../shared/constants';
 import { Preset, PresetTemplate, ProxyServer } from '../types';
 import { adjustContainerHeight } from './dom-utils';
 import { showAlert, showConfirm } from './dialog';
 import { showPresetTypeDialog, showPresetTemplatesModal } from './preset-dialogs';
+import { showListenDialog } from './listen-dialog';
+import { isPageView } from './view-mode';
+import { Tabs } from './tabs';
 import { PresetDragController } from './preset-drag';
 import { createProxyDropdown, PresetProxySelection } from './preset-proxy-dropdown';
 import { createPublicPoolConfigBlock } from './preset-public-pool-config';
+
+interface ListenStatusState {
+    active: boolean;
+    presetId?: string;
+    presetName?: string;
+    addedCount?: number;
+    endsAt?: number | null;
+}
 
 class PresetsService {
     private container: HTMLElement | null = null;
@@ -14,17 +26,38 @@ class PresetsService {
     private addPresetBtn: HTMLButtonElement | null = null;
     private proxyByDefaultToggle: HTMLButtonElement | null = null;
     private proxyByDefault: boolean = false;
+    private listenStatusEl: HTMLElement | null = null;
+    private listenStatusTextEl: HTMLElement | null = null;
+    private listenStopBtn: HTMLButtonElement | null = null;
+    private listenPollTimer: ReturnType<typeof setInterval> | null = null;
+    private listenPageHideHandler: (() => void) | null = null;
+    private recordingPresetId: string | null = null;
+    private recordingAddedCount: number = -1;
     private readonly dragController = new PresetDragController();
 
     async init(): Promise<void> {
+        this.stopListenStatusPolling();
         this.container = document.getElementById('presets-container');
         this.presetsListEl = document.getElementById('presets-list');
         this.addPresetBtn = document.getElementById('add-preset-button') as HTMLButtonElement;
         this.proxyByDefaultToggle = document.getElementById('proxy-by-default-toggle') as HTMLButtonElement;
+        this.listenStatusEl = document.getElementById('listen-status');
+        this.listenStatusTextEl = document.getElementById('listen-status-text');
+        this.listenStopBtn = document.getElementById('listen-stop-button') as HTMLButtonElement | null;
+        this.recordingPresetId = null;
+        this.recordingAddedCount = -1;
 
         if (this.addPresetBtn) {
             this.addPresetBtn.addEventListener('click', () => this.addNewPreset());
         }
+        if (this.listenStopBtn) {
+            this.listenStopBtn.addEventListener('click', () => {
+                void this.stopListeningFromStatus();
+            });
+        }
+
+        await this.refreshListenStatus();
+        this.startListenStatusPolling();
 
         await this.initProxyByDefaultToggle();
         await this.render();
@@ -69,6 +102,9 @@ class PresetsService {
     async render(): Promise<void> {
         if (!this.presetsListEl) return;
 
+        const recordingId = this.recordingPresetId;
+        document.querySelector('.container')?.classList.toggle('listen-recording', recordingId !== null);
+
         const presets = await Storage.getPresets();
         const proxies = await Storage.getProxies();
         console.log('Presets: Rendering presets:', presets);
@@ -77,22 +113,27 @@ class PresetsService {
         const fragment = document.createDocumentFragment();
 
         for (const preset of presets) {
+            if (recordingId !== null && preset.id !== recordingId) continue;
             if (preset.isDefault && !this.proxyByDefault) {
                 console.log('Presets: Skipping Ignore List preset (proxyByDefault is false)');
                 continue;
             }
 
             console.log('Presets: Creating element for preset:', preset.id, 'name:', preset.name);
-            const presetEl = await this.createPresetElement(preset, proxies);
+            const presetEl = await this.createPresetElement(preset, proxies, recordingId !== null && preset.id === recordingId);
             fragment.appendChild(presetEl);
         }
 
         this.presetsListEl.replaceChildren(fragment);
     }
 
-    private async createPresetElement(preset: Preset, proxies: ProxyServer[]): Promise<HTMLElement> {
+    private async createPresetElement(
+        preset: Preset,
+        proxies: ProxyServer[],
+        isRecordingView = false
+    ): Promise<HTMLElement> {
         const presetEl = document.createElement('div');
-        presetEl.className = 'preset-item';
+        presetEl.className = `preset-item${isRecordingView ? ' preset-item--recording' : ''}`;
         presetEl.setAttribute('data-preset-id', preset.id);
 
         const dragHandle = document.createElement('div');
@@ -125,7 +166,7 @@ class PresetsService {
         }
         console.log('Presets: nameEl.textContent =', nameEl.textContent);
 
-        if (preset.isDefault) {
+        if (preset.isDefault || isRecordingView) {
             nameContainer.appendChild(nameEl);
         } else {
             nameEl.contentEditable = 'true';
@@ -145,38 +186,55 @@ class PresetsService {
         expandBtn.addEventListener('click', () => this.toggleExpand(presetEl, expandBtn));
 
         header.appendChild(nameContainer);
-        header.appendChild(expandBtn);
+        if (!isRecordingView) {
+            header.appendChild(expandBtn);
+        }
 
         const content = document.createElement('div');
-        content.className = 'preset-content';
+        content.className = `preset-content${isRecordingView ? ' expanded' : ''}`;
 
         const textarea = document.createElement('textarea');
         textarea.className = 'preset-domains';
         textarea.value = preset.domains.join('\n');
+        textarea.readOnly = isRecordingView;
         textarea.placeholder = preset.isDefault
             ? I18n.getMessage('placeholderIgnoreList')
             : I18n.getMessage('placeholderDomain');
 
-        const buttonsRow = document.createElement('div');
-        buttonsRow.className = 'preset-buttons';
+        let buttonsRow: HTMLDivElement | null = null;
+        if (!isRecordingView) {
+            buttonsRow = document.createElement('div');
+            buttonsRow.className = 'preset-buttons';
 
-        const saveBtn = document.createElement('button');
-        saveBtn.className = 'save-button preset-save-btn';
-        saveBtn.textContent = I18n.getMessage('buttonSaveDomains');
-        saveBtn.addEventListener('click', () => this.saveDomains(preset.id, textarea, saveBtn));
+            const saveBtn = document.createElement('button');
+            saveBtn.className = 'save-button preset-save-btn';
+            saveBtn.textContent = I18n.getMessage('buttonSaveDomains');
+            saveBtn.addEventListener('click', () => this.saveDomains(preset.id, textarea, saveBtn));
 
-        buttonsRow.appendChild(saveBtn);
+            buttonsRow.appendChild(saveBtn);
 
-        if (!preset.isDefault) {
-            const deleteBtn = document.createElement('button');
-            deleteBtn.className = 'delete-button preset-delete-btn';
-            deleteBtn.textContent = '🗑️';
-            deleteBtn.title = I18n.getMessage('buttonDeletePreset');
-            deleteBtn.addEventListener('click', () => this.deletePreset(preset.id));
-            buttonsRow.appendChild(deleteBtn);
+            if (!preset.isDefault) {
+                const listenBtn = document.createElement('button');
+                listenBtn.className = 'secondary-button preset-listen-btn';
+                listenBtn.textContent = I18n.getMessage('buttonListenAppend');
+                if (isPageView()) {
+                    listenBtn.disabled = true;
+                    listenBtn.title = I18n.getMessage('listenUnavailablePageView');
+                } else {
+                    listenBtn.addEventListener('click', () => showListenDialog(preset.id));
+                }
+                buttonsRow.appendChild(listenBtn);
+
+                const deleteBtn = document.createElement('button');
+                deleteBtn.className = 'delete-button preset-delete-btn';
+                deleteBtn.textContent = '🗑️';
+                deleteBtn.title = I18n.getMessage('buttonDeletePreset');
+                deleteBtn.addEventListener('click', () => this.deletePreset(preset.id));
+                buttonsRow.appendChild(deleteBtn);
+            }
         }
 
-        if (!preset.isDefault) {
+        if (!preset.isDefault && !isRecordingView) {
             const proxySelector = await createProxyDropdown(preset, proxies, async (selection: PresetProxySelection) => {
                 if (selection.publicPool !== null) {
                     await Storage.setPresetPublicPool(preset.id, selection.publicPool);
@@ -217,18 +275,22 @@ class PresetsService {
         }
 
         content.appendChild(textarea);
-        content.appendChild(buttonsRow);
+        if (buttonsRow) {
+            content.appendChild(buttonsRow);
+        }
 
         const row = document.createElement('div');
         row.className = 'preset-row';
-        row.appendChild(dragHandle);
-        row.appendChild(checkbox);
+        if (!isRecordingView) {
+            row.appendChild(dragHandle);
+            row.appendChild(checkbox);
+        }
         row.appendChild(header);
 
         presetEl.appendChild(row);
         presetEl.appendChild(content);
 
-        if (!preset.isDefault) {
+        if (!preset.isDefault && !isRecordingView) {
             this.dragController.init(presetEl, preset.id);
         }
 
@@ -283,8 +345,112 @@ class PresetsService {
             () => this.createEmptyPreset(),
             () => showPresetTemplatesModal(async (template) => {
                 await this.createPresetFromTemplate(template);
-            })
+            }),
+            () => showListenDialog(null)
         );
+    }
+
+    private startListenStatusPolling(): void {
+        if (!this.listenStatusEl || this.listenPollTimer !== null) return;
+        this.listenPollTimer = setInterval(() => {
+            void this.refreshListenStatus();
+        }, ListenConfig.STATUS_POLL_MS);
+        this.listenPageHideHandler = () => this.stopListenStatusPolling();
+        window.addEventListener('pagehide', this.listenPageHideHandler);
+    }
+
+    private stopListenStatusPolling(): void {
+        if (this.listenPollTimer !== null) {
+            clearInterval(this.listenPollTimer);
+            this.listenPollTimer = null;
+        }
+        if (this.listenPageHideHandler) {
+            window.removeEventListener('pagehide', this.listenPageHideHandler);
+            this.listenPageHideHandler = null;
+        }
+    }
+
+    private async refreshListenStatus(): Promise<void> {
+        if (!this.listenStatusEl) return;
+
+        let status: ListenStatusState | undefined;
+        try {
+            status = await chrome.runtime.sendMessage({ action: 'listenStatus' }) as ListenStatusState | undefined;
+        } catch {
+            return;
+        }
+        if (!status || !status.active) {
+            this.listenStatusEl.style.display = 'none';
+            await this.clearRecordingView();
+            return;
+        }
+
+        let text = I18n.getMessage('listenStatusText', [
+            status.presetName ?? '',
+            String(status.addedCount ?? 0),
+        ]);
+        if (typeof status.endsAt === 'number') {
+            const totalSeconds = Math.max(0, Math.ceil((status.endsAt - Date.now()) / 1000));
+            const minutes = String(Math.floor(totalSeconds / 60)).padStart(2, '0');
+            const seconds = String(totalSeconds % 60).padStart(2, '0');
+            text = `${text} ${minutes}:${seconds}`;
+        }
+
+        if (this.listenStatusTextEl) {
+            this.listenStatusTextEl.textContent = text;
+        }
+        if (this.listenStopBtn) {
+            this.listenStopBtn.textContent = I18n.getMessage('buttonListenStop');
+        }
+        this.listenStatusEl.style.display = '';
+
+        const presetId = status.presetId ?? null;
+        if (presetId === null) return;
+        const addedCount = status.addedCount ?? 0;
+        const recordingChanged = this.recordingPresetId !== presetId;
+        this.recordingPresetId = presetId;
+        document.querySelector('.container')?.classList.add('listen-recording');
+        if (this.listenStatusEl) {
+            Tabs.openTab('presets');
+        }
+        if (recordingChanged) {
+            this.recordingAddedCount = addedCount;
+            await this.render();
+        } else if (this.recordingAddedCount !== addedCount) {
+            this.recordingAddedCount = addedCount;
+            await this.updateRecordingDomains(presetId);
+        }
+    }
+
+    private async clearRecordingView(): Promise<void> {
+        const wasRecording = this.recordingPresetId !== null;
+        this.recordingPresetId = null;
+        this.recordingAddedCount = -1;
+        document.querySelector('.container')?.classList.remove('listen-recording');
+        if (wasRecording) {
+            await this.render();
+        }
+    }
+
+    private async updateRecordingDomains(presetId: string): Promise<void> {
+        const preset = await Storage.getPreset(presetId);
+        if (!preset) return;
+        const textarea = this.presetsListEl?.querySelector('.preset-item--recording .preset-domains') as HTMLTextAreaElement | null;
+        if (textarea) {
+            textarea.value = preset.domains.join('\n');
+        }
+    }
+
+    private async stopListeningFromStatus(): Promise<void> {
+        try {
+            await chrome.runtime.sendMessage({ action: 'listenStop' });
+        } catch {
+            // Сессия могла уже остановиться
+        }
+        if (this.listenStatusEl) {
+            this.listenStatusEl.style.display = 'none';
+        }
+        await this.clearRecordingView();
     }
 
     private async createEmptyPreset(): Promise<void> {

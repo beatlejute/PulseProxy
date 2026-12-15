@@ -685,5 +685,81 @@
   "presetProxyPublicPool": {
     "message": "Public pool",
     "description": "TODO: needs native translation"
+  },
+  "presetTypeListen": {
+    "message": "从当前标签页录制",
+    "description": "Preset dialog option to record hosts from current tab"
+  },
+  "buttonListenAppend": {
+    "message": "从标签页录制",
+    "description": "Button to record hosts from tab into preset"
+  },
+  "listenDialogTitle": {
+    "message": "录制此标签页的主机",
+    "description": "Title of listen mode launch dialog"
+  },
+  "listenDurationLabel": {
+    "message": "停止于",
+    "description": "Label for listen timer duration choice"
+  },
+  "listenDurationMinutes": {
+    "message": "$COUNT$ 分钟",
+    "description": "Duration option in minutes"
+    , "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "10"
+      }
+    }
+  },
+  "listenDurationNone": {
+    "message": "直到我停止",
+    "description": "Duration option without timer"
+  },
+  "buttonListenStart": {
+    "message": "开始",
+    "description": "Start listening button"
+  },
+  "listenStatusText": {
+    "message": "正在录制到“$PRESET$”：新增 $COUNT$ 个",
+    "description": "Listen status line with preset name and added count"
+    , "placeholders": {
+      "preset": {
+        "content": "$1",
+        "example": "My preset"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "buttonListenStop": {
+    "message": "停止",
+    "description": "Stop listening button"
+  },
+  "listenTitle": {
+    "message": "正在录制此标签页的主机",
+    "description": "Tab tooltip while its hosts are being recorded"
+  },
+  "listenUnavailablePageView": {
+    "message": "请从网站的标签页打开弹窗以录制",
+    "description": "Hint that recording is unavailable in page view"
+  },
+  "listenNewPreset": {
+    "message": "新预设",
+    "description": "Label for a new preset target"
+  },
+  "listenErrorIgnoreList": {
+    "message": "无法录制到忽略列表",
+    "description": "Refusal: ignore list cannot be recorded"
+  },
+  "listenErrorNotHttp": {
+    "message": "请打开普通的 http(s) 网站以录制",
+    "description": "Refusal: tab is not an http(s) page"
+  },
+  "listenErrorPresetMissing": {
+    "message": "该预设已不存在",
+    "description": "Refusal: target preset is gone"
   }
 }

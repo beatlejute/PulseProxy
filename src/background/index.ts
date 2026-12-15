@@ -3,10 +3,21 @@ import { IconManager } from './icon-manager';
 import { getMark } from './geo-block-marks';
 import { handleGeoBlockResponse, handleGeoBlockRedirect } from './geo-block-handler';
 import { PublicPoolScheduler } from './public-pool-scheduler';
+import {
+    handleListenRequest,
+    startListening,
+    stopListening,
+    getListenStatus,
+    getListeningTabId,
+    loadListenSession,
+    handleListenTabRemoved,
+    handleListenAlarm,
+    setListenBadgeHook,
+} from './listen-session';
 import { Storage } from '../shared/storage';
 import { I18n } from '../shared/i18n';
 import { SyncService } from '../storage/sync-service';
-import { StorageKeys, SYNC_STORAGE_KEYS, ProxyState, PublicPoolCheckConfig, CheckSiteConfig } from '../shared/constants';
+import { StorageKeys, SYNC_STORAGE_KEYS, ProxyState, PublicPoolCheckConfig, CheckSiteConfig, ListenConfig } from '../shared/constants';
 import { ExtensionMessage, StorageChanges, CheckProxyResult, CheckProxyBatchItemResult, CheckProxyBatchResponse, CheckProxyBatchStep2Evidence, ProxyServer } from '../types';
 import { trackEvent, sendGA4Event } from '../shared/analytics';
 import { isHostInWindow, isCheckUrl, openWindow, closeWindow } from './check-window';
@@ -165,10 +176,41 @@ chrome.runtime.onMessage.addListener((message: any, sender, sendResponse) => {
                 .then(() => sendResponse({ success: true }))
                 .catch((e: unknown) => sendResponse({ success: false, error: String(e) }));
             return true;
+        case 'listenStart':
+            startListening({
+                tabId: message.tabId,
+                presetId: message.presetId ?? null,
+                durationMin: message.durationMin ?? null,
+            })
+                .then(sendResponse)
+                .catch(() => sendResponse({ ok: false, reason: 'presetMissing' }));
+            return true;
+        case 'listenStop':
+            stopListening()
+                .then(sendResponse)
+                .catch(() => sendResponse({ ok: true }));
+            return true;
+        case 'listenStatus':
+            getListenStatus()
+                .then(sendResponse)
+                .catch(() => sendResponse({ active: false }));
+            return true;
         default:
             console.log('Background: Unknown action:', message.action);
     }
 });
+
+// Слушатель регистрируется на верхнем уровне, чтобы событие будило service worker;
+// вкладку фильтрует обработчик по сессии из chrome.storage.session.
+if (chrome.webRequest.onBeforeRequest) {
+    chrome.webRequest.onBeforeRequest.addListener(
+        (details) => {
+            void handleListenRequest(details);
+            return undefined;
+        },
+        { urls: ['<all_urls>'] }
+    );
+}
 
 // Proxy error detection
 const PROXY_ERRORS = [
@@ -534,6 +576,11 @@ async function checkProxyBatch(
 // Per-tab proxy badge: update badge when navigating to a new page
 async function updateTabBadge(tabId: number, url: string | undefined): Promise<void> {
     try {
+        if (getListeningTabId() === tabId) {
+            IconManager.setTabProxyBadge(tabId, null, false, false, true);
+            return;
+        }
+
         const mark = getMark(tabId);
         if (mark) {
             IconManager.setTabProxyBadge(tabId, null, false, true);
@@ -612,9 +659,32 @@ Storage.onChange(async (changes: StorageChanges, area: string) => {
     }
 });
 
+// Бейдж слушаемой вкладки пересчитывает тот же updateTabBadge: он знает маршрут вкладки
+setListenBadgeHook((tabId) => {
+    void (async () => {
+        try {
+            const tab = await chrome.tabs.get(tabId);
+            await updateTabBadge(tabId, tab.url);
+        } catch {
+            await updateTabBadge(tabId, undefined);
+        }
+    })();
+});
+
+// Остановка прослушивания при закрытии слушаемой вкладки
+if (chrome.tabs.onRemoved) {
+    chrome.tabs.onRemoved.addListener((tabId) => {
+        void handleListenTabRemoved(tabId);
+    });
+}
+
 chrome.alarms.onAlarm.addListener(async (alarm) => {
     if (alarm.name === PublicPoolCheckConfig.ALARM_NAME) {
         publicPoolScheduler.runCycle();
+        return;
+    }
+    if (alarm.name === ListenConfig.ALARM_NAME) {
+        await handleListenAlarm(alarm.name);
         return;
     }
     if (alarm.name !== HEARTBEAT_ALARM) return;
@@ -639,6 +709,7 @@ chrome.alarms.onAlarm.addListener(async (alarm) => {
 // Инициализация
 async function init() {
     await Storage.init();
+    await loadListenSession();
     console.log('Background: Storage initialized');
     // Каталог нужного языка готов до первой подсказки вкладки
     await I18n.init();

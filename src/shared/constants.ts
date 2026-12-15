@@ -97,6 +97,18 @@ export const PublicPoolCheckConfig = {
     BADGE_COLOR: '#845EF7',
 } as const;
 
+// Режим прослушивания: запись хостов вкладки в пресет
+export const ListenConfig = {
+    STORAGE_KEY: 'listenSession',
+    ALARM_NAME: 'listen-stop',
+    FLUSH_DELAY_MS: 2000,
+    DURATIONS_MIN: [5, 10, 30] as number[],
+    DEFAULT_DURATION_MIN: 10,
+    BADGE_TEXT: '●',
+    BADGE_COLOR: '#E53935',
+    STATUS_POLL_MS: 1000,
+} as const;
+
 // Пути к иконкам
 export const IconPaths = {
     ENABLED: 'icons/icon128.png',

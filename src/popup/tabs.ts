@@ -21,6 +21,11 @@ class TabsService {
         });
     }
 
+    openTab(tabId: TabId): void {
+        if (this.activeTab === tabId) return;
+        this.toggleTab(tabId);
+    }
+
     toggleTab(tabId: TabId): void {
         // Если кликнули на уже активную вкладку - закрываем её
         if (this.activeTab === tabId) {

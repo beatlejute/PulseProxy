@@ -566,6 +566,118 @@ button.support-project {
   border-color: var(--action-color);
 }
 
+/* Listen mode status bar */
+.listen-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid #E53935;
+  background-color: rgba(229, 57, 53, 0.1);
+  color: var(--main-text-color);
+  font-size: 11px;
+  text-align: left;
+}
+
+.listen-status-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.listen-stop-button {
+  flex: 0 0 auto;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid #E53935;
+  background-color: #E53935;
+  color: #ffffff;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.listen-stop-button:hover {
+  opacity: 0.9;
+}
+
+/* Listen mode launch dialog */
+.listen-dialog-modal .listen-target {
+  font-weight: 600;
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+
+.listen-duration-label {
+  font-size: 12px;
+  color: var(--initial-color);
+  margin-bottom: 6px;
+  text-align: left;
+}
+
+.listen-duration-options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+  text-align: left;
+}
+
+.listen-duration-option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--main-text-color);
+  cursor: pointer;
+}
+
+.preset-buttons .preset-listen-btn {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  width: 100%;
+  padding: 8px 12px;
+  white-space: nowrap;
+}
+
+.preset-buttons .preset-listen-btn:disabled,
+.preset-type-option:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Recording view: только индикатор записи и записываемый пресет */
+.container.listen-recording .main-button,
+.container.listen-recording #proxy-by-default-toggle,
+.container.listen-recording .segmented-control,
+.container.listen-recording .open-in-tab-button,
+.container.listen-recording .promo-link,
+.container.listen-recording #add-preset-button,
+.container.listen-recording #tab-proxy,
+.container.listen-recording #tab-settings {
+  display: none !important;
+}
+
+.container.listen-recording #tab-presets {
+  display: block !important;
+}
+
+.container.listen-recording .tab-contents {
+  display: block;
+}
+
+.container.listen-recording .preset-item--recording .preset-content {
+  display: block;
+}
+
+.preset-item--recording .preset-domains {
+  resize: none;
+  cursor: default;
+}
+
 #presets-container {
   flex: 1;
   min-height: 0;
@@ -602,8 +714,8 @@ button.support-project {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 10px;
+  gap: 4px;
+  padding: 6px;
   background-color: var(--secondary-color);
   border-radius: 8px;
   transition: transform 0.2s ease, opacity 0.2s ease;
@@ -728,7 +840,7 @@ button.support-project {
   width: 100%;
   display: none;
   flex-direction: column;
-  gap: 10px;
+  gap: 6px;
 }
 
 .preset-content.expanded {
@@ -738,9 +850,9 @@ button.support-project {
 /* Preset domains textarea - Modern styled */
 .preset-domains {
   width: 100%;
-  min-height: 80px;
+  min-height: 54px;
   max-height: 200px;
-  padding: 12px 14px;
+  padding: 8px 12px;
   border-radius: 10px;
   border: 2px solid transparent;
   background-color: rgba(0, 0, 0, 0.3);
@@ -800,20 +912,25 @@ button.support-project {
 
 /* Preset buttons */
 .preset-buttons {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 8px;
   width: 100%;
+  align-items: stretch;
 }
 
 .preset-buttons .save-button {
-  flex: 1;
-  padding: 10px 16px;
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+  padding: 8px 12px;
   border-radius: 8px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   font-size: 11px;
-  transition: 
+  white-space: nowrap;
+  transition:
     transform 0.15s ease,
     box-shadow 0.2s ease,
     background-color 0.2s ease;
@@ -830,7 +947,8 @@ button.support-project {
 }
 
 .preset-buttons .delete-button {
-  flex: 0 0 auto;
+  grid-column: 2;
+  grid-row: 1;
   width: 36px;
   padding: 10px;
   border-radius: 8px;
@@ -1378,8 +1496,8 @@ button.support-project {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  margin-top: 8px;
-  padding-top: 8px;
+  margin-top: 4px;
+  padding-top: 4px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 

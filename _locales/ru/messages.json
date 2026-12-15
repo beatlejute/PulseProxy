@@ -685,5 +685,81 @@
   "publicPoolGeoRestore": {
     "message": "Вернуть убранные",
     "description": "Public pool geo restore message"
+  },
+  "presetTypeListen": {
+    "message": "Записать с текущей вкладки",
+    "description": "Preset dialog option to record hosts from current tab"
+  },
+  "buttonListenAppend": {
+    "message": "Дописать с вкладки",
+    "description": "Button to record hosts from tab into preset"
+  },
+  "listenDialogTitle": {
+    "message": "Запись хостов вкладки",
+    "description": "Title of listen mode launch dialog"
+  },
+  "listenDurationLabel": {
+    "message": "Остановить через",
+    "description": "Label for listen timer duration choice"
+  },
+  "listenDurationMinutes": {
+    "message": "$COUNT$ мин",
+    "description": "Duration option in minutes"
+    , "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "10"
+      }
+    }
+  },
+  "listenDurationNone": {
+    "message": "Пока не остановлю",
+    "description": "Duration option without timer"
+  },
+  "buttonListenStart": {
+    "message": "Начать",
+    "description": "Start listening button"
+  },
+  "listenStatusText": {
+    "message": "Запись в «$PRESET$»: новых — $COUNT$",
+    "description": "Listen status line with preset name and added count"
+    , "placeholders": {
+      "preset": {
+        "content": "$1",
+        "example": "My preset"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "buttonListenStop": {
+    "message": "Остановить",
+    "description": "Stop listening button"
+  },
+  "listenTitle": {
+    "message": "Идёт запись хостов этой вкладки",
+    "description": "Tab tooltip while its hosts are being recorded"
+  },
+  "listenUnavailablePageView": {
+    "message": "Откройте попап на вкладке сайта, чтобы записывать",
+    "description": "Hint that recording is unavailable in page view"
+  },
+  "listenNewPreset": {
+    "message": "Новый пресет",
+    "description": "Label for a new preset target"
+  },
+  "listenErrorIgnoreList": {
+    "message": "В список игнорирования записывать нельзя",
+    "description": "Refusal: ignore list cannot be recorded"
+  },
+  "listenErrorNotHttp": {
+    "message": "Откройте обычный http(s) сайт, чтобы записывать",
+    "description": "Refusal: tab is not an http(s) page"
+  },
+  "listenErrorPresetMissing": {
+    "message": "Пресет больше не существует",
+    "description": "Refusal: target preset is gone"
   }
 }

@@ -685,5 +685,81 @@
   "presetProxyPublicPool": {
     "message": "Public pool",
     "description": "TODO: needs native translation"
+  },
+  "presetTypeListen": {
+    "message": "現在のタブから記録",
+    "description": "Preset dialog option to record hosts from current tab"
+  },
+  "buttonListenAppend": {
+    "message": "タブから記録",
+    "description": "Button to record hosts from tab into preset"
+  },
+  "listenDialogTitle": {
+    "message": "このタブのホストを記録",
+    "description": "Title of listen mode launch dialog"
+  },
+  "listenDurationLabel": {
+    "message": "停止までの時間",
+    "description": "Label for listen timer duration choice"
+  },
+  "listenDurationMinutes": {
+    "message": "$COUNT$ 分",
+    "description": "Duration option in minutes"
+    , "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "10"
+      }
+    }
+  },
+  "listenDurationNone": {
+    "message": "停止するまで",
+    "description": "Duration option without timer"
+  },
+  "buttonListenStart": {
+    "message": "開始",
+    "description": "Start listening button"
+  },
+  "listenStatusText": {
+    "message": "「$PRESET$」に記録中: 新規 $COUNT$ 件",
+    "description": "Listen status line with preset name and added count"
+    , "placeholders": {
+      "preset": {
+        "content": "$1",
+        "example": "My preset"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "buttonListenStop": {
+    "message": "停止",
+    "description": "Stop listening button"
+  },
+  "listenTitle": {
+    "message": "このタブのホストを記録中",
+    "description": "Tab tooltip while its hosts are being recorded"
+  },
+  "listenUnavailablePageView": {
+    "message": "記録するにはサイトのタブからポップアップを開いてください",
+    "description": "Hint that recording is unavailable in page view"
+  },
+  "listenNewPreset": {
+    "message": "新しいプリセット",
+    "description": "Label for a new preset target"
+  },
+  "listenErrorIgnoreList": {
+    "message": "無視リストには記録できません",
+    "description": "Refusal: ignore list cannot be recorded"
+  },
+  "listenErrorNotHttp": {
+    "message": "記録するには通常の http(s) サイトを開いてください",
+    "description": "Refusal: tab is not an http(s) page"
+  },
+  "listenErrorPresetMissing": {
+    "message": "プリセットはもう存在しません",
+    "description": "Refusal: target preset is gone"
   }
 }

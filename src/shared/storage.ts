@@ -1,7 +1,7 @@
-import { StorageData, StorageKey, ProxyStateType, ThemeType, SupportedLanguage, StorageChanges, Preset, ProxyServer, ExportData, ImportValidationResult, PublicProxyCheckResults, PublicPoolConfig, PublicProxyCatalogCache, PublicPoolGeoExclusions, PublicPoolGeoSite, PublicPoolGeoSites, PublicPoolGeoSiteState } from '../types';
+import { StorageData, StorageKey, ProxyStateType, ThemeType, SupportedLanguage, StorageChanges, Preset, ProxyServer, ExportData, ImportValidationResult, PublicProxyCheckResults, PublicPoolConfig, PublicProxyCatalogCache, PublicPoolGeoExclusions, PublicPoolGeoSite, PublicPoolGeoSites, PublicPoolGeoSiteState, ListenSession } from '../types';
 import { pruneCheckResults, mergeCheckResults } from '../storage/public-proxy-check-cache';
 import { IStorageBackend, ISettingsRepository, SyncMergeStats } from '../types/storage';
-import { StorageKeys, ProxyState, SYNC_STORAGE_KEYS, DEFAULT_PRESET_ID, GeoBlockConfig, PROXY_CHECK_SITE_IDS, CheckSiteConfig } from './constants';
+import { StorageKeys, ProxyState, SYNC_STORAGE_KEYS, DEFAULT_PRESET_ID, GeoBlockConfig, PROXY_CHECK_SITE_IDS, CheckSiteConfig, ListenConfig } from './constants';
 import { PresetRepository, ChromeStorageBackend, StorageBackend } from '../storage/preset-repository';
 import { MigrationService } from '../storage/migration-service';
 import { ProxyRepository } from '../storage/proxy-repository';
@@ -537,6 +537,29 @@ class StorageService implements IStorageBackend, ISettingsRepository {
 
     async setPublicProxiesFiltersCollapsed(collapsed: boolean): Promise<void> {
         return this.setTyped(StorageKeys.PUBLIC_PROXIES_FILTERS_COLLAPSED as StorageKey, collapsed);
+    }
+
+    // === Сессия режима прослушивания ===
+    // Только chrome.storage.session: переживает перезапуск service worker,
+    // пропадает при перезапуске браузера. null удаляет ключ.
+
+    async getListenSession(): Promise<ListenSession | null> {
+        return new Promise((resolve) => {
+            chrome.storage.session.get(ListenConfig.STORAGE_KEY, (result) => {
+                const session = result[ListenConfig.STORAGE_KEY] as ListenSession | undefined;
+                resolve(session ?? null);
+            });
+        });
+    }
+
+    async setListenSession(session: ListenSession | null): Promise<void> {
+        return new Promise((resolve) => {
+            if (session === null) {
+                chrome.storage.session.remove(ListenConfig.STORAGE_KEY, resolve);
+            } else {
+                chrome.storage.session.set({ [ListenConfig.STORAGE_KEY]: session }, resolve);
+            }
+        });
     }
 
     // === Подписки на изменения ===

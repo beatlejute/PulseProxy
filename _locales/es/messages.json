@@ -685,5 +685,81 @@
   "presetProxyPublicPool": {
     "message": "Public pool",
     "description": "TODO: needs native translation"
+  },
+  "presetTypeListen": {
+    "message": "Grabar desde la pestaña actual",
+    "description": "Preset dialog option to record hosts from current tab"
+  },
+  "buttonListenAppend": {
+    "message": "Grabar desde la pestaña",
+    "description": "Button to record hosts from tab into preset"
+  },
+  "listenDialogTitle": {
+    "message": "Grabar hosts de esta pestaña",
+    "description": "Title of listen mode launch dialog"
+  },
+  "listenDurationLabel": {
+    "message": "Detener después de",
+    "description": "Label for listen timer duration choice"
+  },
+  "listenDurationMinutes": {
+    "message": "$COUNT$ min",
+    "description": "Duration option in minutes"
+    , "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "10"
+      }
+    }
+  },
+  "listenDurationNone": {
+    "message": "Hasta que lo detenga",
+    "description": "Duration option without timer"
+  },
+  "buttonListenStart": {
+    "message": "Iniciar",
+    "description": "Start listening button"
+  },
+  "listenStatusText": {
+    "message": "Grabando en «$PRESET$»: $COUNT$ nuevos",
+    "description": "Listen status line with preset name and added count"
+    , "placeholders": {
+      "preset": {
+        "content": "$1",
+        "example": "My preset"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "buttonListenStop": {
+    "message": "Detener",
+    "description": "Stop listening button"
+  },
+  "listenTitle": {
+    "message": "Grabando hosts de esta pestaña",
+    "description": "Tab tooltip while its hosts are being recorded"
+  },
+  "listenUnavailablePageView": {
+    "message": "Abra el popup desde la pestaña del sitio para grabar",
+    "description": "Hint that recording is unavailable in page view"
+  },
+  "listenNewPreset": {
+    "message": "Nuevo preset",
+    "description": "Label for a new preset target"
+  },
+  "listenErrorIgnoreList": {
+    "message": "No se puede grabar en la lista de exclusión",
+    "description": "Refusal: ignore list cannot be recorded"
+  },
+  "listenErrorNotHttp": {
+    "message": "Abra un sitio http(s) normal para grabar",
+    "description": "Refusal: tab is not an http(s) page"
+  },
+  "listenErrorPresetMissing": {
+    "message": "El preset ya no existe",
+    "description": "Refusal: target preset is gone"
   }
 }

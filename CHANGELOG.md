@@ -5,6 +5,7 @@ All notable changes to PulseProxy VPN will be documented in this file.
 ## [1.5.1] - 2026-12-15
 
 ### Added
+- Listening mode: records the hosts of the current tab into a new or existing preset (the page host exactly, resource hosts as a registered-domain mask); stops by button, tab close, or a 5/10/30-minute timer. Requests made by a site's own service worker are not recorded.
 - Persian (فارسی) interface, with right-to-left layout for the popup and welcome page
 - Geo-block detection: when a site answers "not available in your country", the blocked proxy is removed from the pool and replaced with another one automatically
 - **"Restore removed" button**: returns proxies removed after a geo-block back to the pool

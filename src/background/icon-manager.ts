@@ -1,7 +1,7 @@
 import type { ProxyRoute } from './proxy-manager';
 import { Storage } from '../shared/storage';
 import { I18n } from '../shared/i18n';
-import { ProxyState, IconPaths, PublicPoolCheckConfig, GeoBlockConfig } from '../shared/constants';
+import { ProxyState, IconPaths, PublicPoolCheckConfig, GeoBlockConfig, ListenConfig } from '../shared/constants';
 import { ProxyStateType, ThemeType, ProxyServer } from '../types';
 
 type IconPathObject = { [size: string]: string };
@@ -42,7 +42,15 @@ class IconManagerService {
      *   Uses the proxy's color marker as badge background if set.
      * - null route: clears the badge.
      */
-    setTabProxyBadge(tabId: number, route: ProxyRoute | null, isError = false, geoBlocked = false): void {
+    setTabProxyBadge(tabId: number, route: ProxyRoute | null, isError = false, geoBlocked = false, isListening = false): void {
+        // Отметка прослушивания важнее всех остальных бейджей вкладки
+        if (isListening) {
+            chrome.action.setBadgeText({ tabId, text: ListenConfig.BADGE_TEXT }).catch(() => {});
+            chrome.action.setBadgeBackgroundColor({ tabId, color: ListenConfig.BADGE_COLOR }).catch(() => {});
+            chrome.action.setTitle({ tabId, title: I18n.getMessage('listenTitle') }).catch(() => {});
+            return;
+        }
+
         if (geoBlocked) {
             chrome.action.setBadgeText({ tabId, text: GeoBlockConfig.BADGE_TEXT }).catch(() => {});
             chrome.action.setBadgeBackgroundColor({ tabId, color: GeoBlockConfig.BADGE_COLOR }).catch(() => {});

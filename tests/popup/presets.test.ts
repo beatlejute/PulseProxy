@@ -13,7 +13,13 @@ jest.mock('../../src/popup/dialog', () => ({
     showAlert: jest.fn(() => Promise.resolve()),
 }));
 
+jest.mock('../../src/popup/listen-dialog', () => ({
+    showListenDialog: jest.fn(),
+}));
+
 import { showConfirm, showAlert } from '../../src/popup/dialog';
+import { showListenDialog } from '../../src/popup/listen-dialog';
+import { I18n } from '../../src/shared/i18n';
 import { PublicProxyCatalog } from '../../src/shared/public-proxy-catalog';
 
 let Presets: typeof import('../../src/popup/presets').Presets;
@@ -474,7 +480,7 @@ describe('presets.ts - PresetsService', () => {
             expect(document.querySelector('.modal-overlay')).not.toBeNull();
         });
 
-        it('should show preset type dialog with two options', async () => {
+        it('should show preset type dialog with three options', async () => {
             mockHelpers.setLocalStorageData({
                 presets: [],
                 proxyByDefault: false,
@@ -486,7 +492,7 @@ describe('presets.ts - PresetsService', () => {
             addBtn.click();
 
             const options = document.querySelectorAll('.preset-type-option');
-            expect(options.length).toBe(2);
+            expect(options.length).toBe(3);
         });
 
         it('should close dialog on overlay click', async () => {
@@ -1731,5 +1737,395 @@ describe('presets.ts - PresetsService', () => {
             const templateItems = document.querySelectorAll('.preset-template-item');
             expect(templateItems.length).toBe(1);
         });
+    });
+});
+
+describe('preset type dialog listen option', () => {
+    beforeEach(async () => {
+        mockHelpers.resetAllMocks();
+        createMinimalDOM();
+        (showListenDialog as jest.Mock).mockClear();
+        const presetsModule = await import('../../src/popup/presets');
+        Presets = presetsModule.Presets;
+    });
+
+    afterEach(() => {
+        document.body.innerHTML = '';
+    });
+
+    it('has three options and the third is the listen option', async () => {
+        mockHelpers.setLocalStorageData({ presets: [], proxyByDefault: false });
+        await Presets.init();
+
+        (document.getElementById('add-preset-button') as HTMLButtonElement).click();
+
+        const options = document.querySelectorAll('.preset-type-option');
+        expect(options.length).toBe(3);
+        expect(options[2].textContent).toContain('presetTypeListen');
+    });
+
+    it('clicking the listen option closes the dialog and opens the launch dialog for a new preset', async () => {
+        mockHelpers.setLocalStorageData({ presets: [], proxyByDefault: false });
+        await Presets.init();
+
+        (document.getElementById('add-preset-button') as HTMLButtonElement).click();
+        const listenOption = document.querySelectorAll('.preset-type-option')[2] as HTMLButtonElement;
+        listenOption.click();
+
+        expect(document.querySelector('.modal-overlay')).toBeNull();
+        expect(showListenDialog).toHaveBeenCalledWith(null);
+    });
+});
+
+describe('listen append button', () => {
+    beforeEach(async () => {
+        mockHelpers.resetAllMocks();
+        createMinimalDOM();
+        (showListenDialog as jest.Mock).mockClear();
+        const presetsModule = await import('../../src/popup/presets');
+        Presets = presetsModule.Presets;
+    });
+
+    afterEach(() => {
+        document.body.innerHTML = '';
+    });
+
+    it('is shown for a regular preset', async () => {
+        mockHelpers.setLocalStorageData({
+            presets: [createPreset('p1', 'Test', ['example.com'])],
+            proxyByDefault: false,
+        });
+        await Presets.init();
+
+        const button = document.querySelector('[data-preset-id="p1"] .preset-listen-btn') as HTMLButtonElement | null;
+        expect(button).not.toBeNull();
+        expect(button?.textContent).toBe('buttonListenAppend');
+    });
+
+    it('is absent for the ignore list', async () => {
+        mockHelpers.setLocalStorageData({
+            presets: [createPreset('ign', 'Ignore List', [], true, true)],
+            proxyByDefault: true,
+        });
+        await Presets.init();
+
+        expect(document.querySelector('[data-preset-id="ign"] .preset-listen-btn')).toBeNull();
+    });
+
+    it('clicking it opens the launch dialog with the preset id', async () => {
+        mockHelpers.setLocalStorageData({
+            presets: [createPreset('p1', 'Test', ['example.com'])],
+            proxyByDefault: false,
+        });
+        await Presets.init();
+
+        (document.querySelector('[data-preset-id="p1"] .preset-listen-btn') as HTMLButtonElement).click();
+
+        expect(showListenDialog).toHaveBeenCalledWith('p1');
+    });
+});
+
+describe('listen status bar', () => {
+    const createStatusDOM = () => {
+        document.body.innerHTML = `
+            <div id="presets-container">
+                <button id="proxy-by-default-toggle"></button>
+                <button id="add-preset-button">Add Preset</button>
+                <div id="listen-status" style="display: none;">
+                    <span id="listen-status-text"></span>
+                    <button id="listen-stop-button"></button>
+                </div>
+                <div id="presets-list"></div>
+            </div>
+        `;
+    };
+
+    const flushPromises = async () => {
+        await Promise.resolve();
+        await Promise.resolve();
+    };
+
+    beforeEach(async () => {
+        mockHelpers.resetAllMocks();
+        jest.useFakeTimers();
+        jest.setSystemTime(new Date('2026-01-01T00:00:00Z'));
+        createStatusDOM();
+        (I18n.getMessage as jest.Mock).mockImplementation((key: string, substitutions?: string[]) =>
+            substitutions ? `${key}:${substitutions.join(',')}` : key
+        );
+        (chrome.runtime.sendMessage as jest.Mock).mockResolvedValue({ active: false });
+        const presetsModule = await import('../../src/popup/presets');
+        Presets = presetsModule.Presets;
+    });
+
+    afterEach(() => {
+        jest.useRealTimers();
+        (I18n.getMessage as jest.Mock).mockImplementation((key: string) => key);
+        document.body.innerHTML = '';
+    });
+
+    it('hides the status bar when response is active: false', async () => {
+        await Presets.init();
+        await flushPromises();
+
+        const status = document.getElementById('listen-status') as HTMLElement;
+        expect(status.style.display).toBe('none');
+    });
+
+    it('shows preset name and added count for an active session', async () => {
+        (chrome.runtime.sendMessage as jest.Mock).mockResolvedValue({
+            active: true,
+            presetName: 'Test',
+            addedCount: 2,
+            endsAt: null,
+        });
+
+        await Presets.init();
+        await flushPromises();
+
+        const status = document.getElementById('listen-status') as HTMLElement;
+        const text = document.getElementById('listen-status-text')?.textContent;
+        expect(status.style.display).not.toBe('none');
+        expect(text).toContain('Test');
+        expect(text).toContain('2');
+    });
+
+    it('appends mm:ss remaining time when endsAt is set', async () => {
+        (chrome.runtime.sendMessage as jest.Mock).mockResolvedValue({
+            active: true,
+            presetName: 'Test',
+            addedCount: 1,
+            endsAt: Date.now() + 90_000,
+        });
+
+        await Presets.init();
+        await flushPromises();
+
+        expect(document.getElementById('listen-status-text')?.textContent).toContain('01:30');
+    });
+
+    it('Stop button sends listenStop and hides the bar', async () => {
+        (chrome.runtime.sendMessage as jest.Mock).mockResolvedValue({
+            active: true,
+            presetName: 'Test',
+            addedCount: 1,
+            endsAt: null,
+        });
+
+        await Presets.init();
+        await flushPromises();
+
+        (document.getElementById('listen-stop-button') as HTMLButtonElement).click();
+        await flushPromises();
+
+        expect(chrome.runtime.sendMessage).toHaveBeenCalledWith({ action: 'listenStop' });
+        expect((document.getElementById('listen-status') as HTMLElement).style.display).toBe('none');
+    });
+
+    it('polls listenStatus once per second while the popup is open', async () => {
+        await Presets.init();
+        await flushPromises();
+        (chrome.runtime.sendMessage as jest.Mock).mockClear();
+
+        await jest.advanceTimersByTimeAsync(1000);
+
+        expect(chrome.runtime.sendMessage).toHaveBeenCalledWith({ action: 'listenStatus' });
+    });
+
+    it('stops polling on pagehide', async () => {
+        await Presets.init();
+        await flushPromises();
+        window.dispatchEvent(new Event('pagehide'));
+        (chrome.runtime.sendMessage as jest.Mock).mockClear();
+
+        await jest.advanceTimersByTimeAsync(3000);
+
+        expect(chrome.runtime.sendMessage).not.toHaveBeenCalled();
+    });
+});
+
+describe('listen page view', () => {
+    beforeEach(async () => {
+        mockHelpers.resetAllMocks();
+        createMinimalDOM();
+        (showListenDialog as jest.Mock).mockClear();
+        const presetsModule = await import('../../src/popup/presets');
+        Presets = presetsModule.Presets;
+    });
+
+    afterEach(() => {
+        window.history.pushState({}, '', '/');
+        document.body.innerHTML = '';
+    });
+
+    it('disables the listen option and append button with a hint in page view', async () => {
+        window.history.pushState({}, '', '?view=page');
+        mockHelpers.setLocalStorageData({
+            presets: [createPreset('p1', 'Test', ['example.com'])],
+            proxyByDefault: false,
+        });
+
+        await Presets.init();
+
+        const appendBtn = document.querySelector('[data-preset-id="p1"] .preset-listen-btn') as HTMLButtonElement;
+        expect(appendBtn.disabled).toBe(true);
+        expect(appendBtn.title).toBe('listenUnavailablePageView');
+
+        (document.getElementById('add-preset-button') as HTMLButtonElement).click();
+        const listenOption = document.querySelectorAll('.preset-type-option')[2] as HTMLButtonElement;
+        expect(listenOption.disabled).toBe(true);
+        expect(listenOption.title).toBe('listenUnavailablePageView');
+    });
+
+    it('keeps the listen option and append button available in a normal popup', async () => {
+        mockHelpers.setLocalStorageData({
+            presets: [createPreset('p1', 'Test', ['example.com'])],
+            proxyByDefault: false,
+        });
+
+        await Presets.init();
+
+        const appendBtn = document.querySelector('[data-preset-id="p1"] .preset-listen-btn') as HTMLButtonElement;
+        expect(appendBtn.disabled).toBe(false);
+
+        (document.getElementById('add-preset-button') as HTMLButtonElement).click();
+        const listenOption = document.querySelectorAll('.preset-type-option')[2] as HTMLButtonElement;
+        expect(listenOption.disabled).toBe(false);
+    });
+});
+
+describe('listen recording view', () => {
+    const createRecordingDOM = () => {
+        document.body.innerHTML = `
+            <div class="container">
+                <button class="open-in-tab-button"></button>
+                <button id="main-button"></button>
+                <button id="proxy-by-default-toggle"></button>
+                <div class="segmented-control">
+                    <button class="segment" data-tab="proxy"></button>
+                    <button class="segment" data-tab="presets"></button>
+                </div>
+                <div class="tab-contents">
+                    <div id="tab-proxy" class="tab-content"></div>
+                    <div id="tab-presets" class="tab-content active">
+                        <div id="presets-container">
+                            <button id="add-preset-button"></button>
+                            <div id="listen-status" style="display: none;">
+                                <span id="listen-status-text"></span>
+                                <button id="listen-stop-button"></button>
+                            </div>
+                            <div id="presets-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    };
+
+    beforeEach(async () => {
+        mockHelpers.resetAllMocks();
+        jest.useFakeTimers();
+        createRecordingDOM();
+        const presetsModule = await import('../../src/popup/presets');
+        Presets = presetsModule.Presets;
+    });
+
+    afterEach(() => {
+        jest.useRealTimers();
+        document.body.innerHTML = '';
+    });
+
+    it('shows only the recorded preset, expanded, without extra buttons', async () => {
+        mockHelpers.setLocalStorageData({
+            presets: [
+                createPreset('p-rec', 'Recording', ['site.test']),
+                createPreset('p-other', 'Other', ['other.test']),
+            ],
+            proxyByDefault: false,
+        });
+        (chrome.runtime.sendMessage as jest.Mock).mockResolvedValue({
+            active: true,
+            presetId: 'p-rec',
+            presetName: 'Recording',
+            addedCount: 1,
+            endsAt: null,
+        });
+
+        await Presets.init();
+
+        expect(document.querySelectorAll('.preset-item').length).toBe(1);
+        const item = document.querySelector('[data-preset-id="p-rec"]') as HTMLElement;
+        expect(item).not.toBeNull();
+        expect(item.querySelector('.preset-content')?.classList.contains('expanded')).toBe(true);
+        const textarea = item.querySelector('.preset-domains') as HTMLTextAreaElement;
+        expect(textarea.value).toBe('site.test');
+        expect(textarea.readOnly).toBe(true);
+        expect(item.querySelector('.preset-buttons')).toBeNull();
+        expect(item.querySelector('.preset-save-btn')).toBeNull();
+        expect(item.querySelector('.preset-listen-btn')).toBeNull();
+        expect(item.querySelector('.preset-delete-btn')).toBeNull();
+        expect(item.querySelector('.preset-expand-btn')).toBeNull();
+        expect(item.querySelector('.preset-checkbox')).toBeNull();
+        expect(item.querySelector('.preset-proxy-selector')).toBeNull();
+        expect(document.querySelector('[data-preset-id="p-other"]')).toBeNull();
+        expect(document.querySelector('.container')?.classList.contains('listen-recording')).toBe(true);
+    });
+
+    it('restores the full list when recording stops', async () => {
+        mockHelpers.setLocalStorageData({
+            presets: [
+                createPreset('p-rec', 'Recording', ['site.test']),
+                createPreset('p-other', 'Other', ['other.test']),
+            ],
+            proxyByDefault: false,
+        });
+        (chrome.runtime.sendMessage as jest.Mock).mockResolvedValue({
+            active: true,
+            presetId: 'p-rec',
+            presetName: 'Recording',
+            addedCount: 1,
+            endsAt: null,
+        });
+        await Presets.init();
+        expect(document.querySelectorAll('.preset-item').length).toBe(1);
+
+        (chrome.runtime.sendMessage as jest.Mock).mockResolvedValue({ active: false });
+        await jest.advanceTimersByTimeAsync(1000);
+        await Promise.resolve();
+
+        expect(document.querySelectorAll('.preset-item').length).toBe(2);
+        expect(document.querySelector('.container')?.classList.contains('listen-recording')).toBe(false);
+    });
+
+    it('updates the recorded preset domains when addedCount grows', async () => {
+        mockHelpers.setLocalStorageData({
+            presets: [createPreset('p-rec', 'Recording', ['site.test'])],
+            proxyByDefault: false,
+        });
+        (chrome.runtime.sendMessage as jest.Mock).mockResolvedValue({
+            active: true,
+            presetId: 'p-rec',
+            presetName: 'Recording',
+            addedCount: 1,
+            endsAt: null,
+        });
+        await Presets.init();
+
+        mockHelpers.setLocalStorageData({
+            presets: [createPreset('p-rec', 'Recording', ['site.test', '*.test'])],
+        });
+        (chrome.runtime.sendMessage as jest.Mock).mockResolvedValue({
+            active: true,
+            presetId: 'p-rec',
+            presetName: 'Recording',
+            addedCount: 2,
+            endsAt: null,
+        });
+        await jest.advanceTimersByTimeAsync(1000);
+        await Promise.resolve();
+        await Promise.resolve();
+
+        const textarea = document.querySelector('.preset-item--recording .preset-domains') as HTMLTextAreaElement;
+        expect(textarea.value).toBe('site.test\n*.test');
     });
 });

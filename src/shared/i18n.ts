@@ -5,6 +5,7 @@ import { SUPPORTED_LANGUAGES, DEFAULT_LANGUAGE } from './constants';
 interface MessageEntry {
     message: string;
     description?: string;
+    placeholders?: Record<string, { content: string; example?: string }>;
 }
 
 type MessagesData = Record<string, MessageEntry>;
@@ -90,9 +91,19 @@ class I18nService {
         if (!entry?.message) return key;
         
         let message = entry.message;
-        
+
         // Поддержка placeholders ($1, $2, ... и именованных типа $COUNT$)
         if (substitutions && substitutions.length > 0) {
+            // Именованные плейсхолдеры каталога: $NAME$ → подстановка по content ($1, $2, ...)
+            if (entry.placeholders) {
+                for (const [name, placeholder] of Object.entries(entry.placeholders)) {
+                    const match = /^\$(\d+)$/.exec(placeholder.content.trim());
+                    if (!match) continue;
+                    const value = substitutions[Number(match[1]) - 1] ?? '';
+                    const escapedName = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                    message = message.replace(new RegExp(`\\$${escapedName}\\$`, 'gi'), () => value);
+                }
+            }
             substitutions.forEach((sub, index) => {
                 // Заменяем $1, $2, и т.д.
                 message = message.replace(new RegExp(`\\$${index + 1}`, 'g'), sub);
